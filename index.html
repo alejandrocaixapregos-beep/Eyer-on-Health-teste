@@ -1,0 +1,868 @@
+DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f8b8d"><meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eyer on Health">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Eyer on health</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--txt:#e2e8f0;--mut:#94a3b8;--bd:#334155;--in:#0f172a;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--ac:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding:0 12px 90px}
+header{padding:calc(12px + env(safe-area-inset-top)) 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:.5px;line-height:1.1;color:var(--ac)}.logo .big{font-size:2.4rem;font-weight:900}.logo .on{font-weight:800;font-size:1.7rem}.sub{font-size:.8rem;color:var(--mut);margin-top:2px} header small,small{color:var(--mut);font-size:.75rem}
+section{display:none;max-width:700px;margin:0 auto}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:12px}<!
+.card h2{font-size:1rem;color:var(--ac);margin-bottom:8px}
+.card.ok{border-color:var(--ok);color:var(--ok);font-weight:700}.card.bad{border-color:var(--bad);color:var(--bad);font-weight:700}
+label{display:block;font-size:.8rem;color:var(--mut);margin-top:8px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--in);color:var(--txt);font-size:1rem;margin-top:3px;font-family:inherit}
+button,.btn{display:block;width:100%;padding:11px;margin-top:10px;border:0;border-radius:8px;background:var(--ac);color:#0f172a;font-weight:700;font-size:.95rem;text-align:center;text-decoration:none;cursor:pointer}
+button.sec{background:var(--in);color:var(--txt);border:1px solid var(--bd)}.btn.wa{background:#25d366}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px 4px;text-align:center}
+.mini b{font-size:1.4rem;display:block}.mini.ok b{color:var(--ok)}.mini.bad b{color:var(--bad)}
+.al{background:var(--in);border-left:4px solid var(--bad);border-radius:8px;padding:10px;margin-top:8px}.al b{display:block}
+.it{background:var(--in);border-radius:8px;padding:10px;margin-top:8px;font-size:.85rem}.it a{color:var(--ac)}
+.chips{display:flex;gap:6px;margin-bottom:8px}.chips button{margin:0;padding:7px;font-size:.8rem}.chips button.on{background:var(--ac);color:#0f172a}
+canvas{width:100%;background:var(--in);border-radius:8px}
+#cv{aspect-ratio:16/9;background:#000;border-radius:10px;margin-top:8px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.8rem;text-align:center;overflow:hidden}
+#cv img,#cv video,#cv iframe{width:100%;height:100%;object-fit:cover;border:0}
+nav{position:fixed;z-index:10000;pointer-events:auto;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;margin:0;border-radius:0;background:none;color:var(--mut);font-size:.7rem;padding:9px 2px;font-weight:600}nav button.on{color:var(--ac)}
+nav span{display:block;font-size:1.3rem}
+#toast{position:fixed;left:12px;right:12px;bottom:80px;background:var(--ac);color:#0f172a;padding:12px;border-radius:10px;font-weight:700;display:none;z-index:9;text-align:center}
+
+/* ===== novo visual: verde-água, claro, com modo escuro automático ===== */
+:root{--bg:#f1f6f5;--card:#fff;--txt:#12302c;--mut:#5f7a76;--bd:#d9e5e2;--in:#eef4f2;--ok:#1e9e6a;--warn:#e8920c;--bad:#e5484d;--ac:#0f8b8d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1817;--card:#13282a;--txt:#e6f2f0;--mut:#8fb0ab;--bd:#24403e;--in:#0e2022;--ok:#3ccf91;--warn:#f5a524;--bad:#ff6369;--ac:#3cc9c4}}
+header{background:linear-gradient(135deg,#0f8b8d,#22b58a);margin:0 -12px;padding:calc(16px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 28px 28px;box-shadow:0 8px 20px rgba(15,139,141,.25);align-items:center}
+.logo{color:#fff}.sub,header small{color:rgba(255,255,255,.88)}
+.card{border-radius:18px;box-shadow:0 2px 12px rgba(18,48,44,.08)}
+.card h2{color:var(--ac)}
+.card.ok{background:rgba(30,158,106,.13)}.card.bad{background:rgba(229,72,77,.13)}
+button,.btn{color:#fff;border-radius:12px;background:var(--ac)}
+button.sec{background:var(--in);color:var(--txt);border:1px solid var(--bd)}
+.btn.wa{background:#1faa54;color:#fff}
+.chips button{background:var(--in);color:var(--txt);border:1px solid var(--bd)}.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav{box-shadow:0 -4px 16px rgba(18,48,44,.1)}nav button{background:none;color:var(--mut);border:0}nav button.on{color:var(--ac)}
+#toast{background:#12302c;color:#fff}
+.mini{border-radius:14px}.it,.al{background:var(--in)}
+.logo2{display:flex;align-items:center;gap:12px;color:#fff}.w1{font-size:1.9rem;font-weight:900;letter-spacing:5px;line-height:1}.w2{font-size:.75rem;font-weight:600;letter-spacing:5.5px;opacity:.92;margin-top:3px}
+
+/* ===== temas de cor (Ajustes > Aparência) ===== */
+:root{--g1:#0f8b8d;--g2:#22b58a;--acl:#0f8b8d;--acd:#3cc9c4;--ac:var(--acl)}
+html[data-tema=azul]{--g1:#1d4ed8;--g2:#38a8f8;--acl:#2563eb;--acd:#6ea8ff}
+html[data-tema=roxo]{--g1:#6d28d9;--g2:#a855f7;--acl:#7c3aed;--acd:#b794ff}
+html[data-tema=laranja]{--g1:#c2410c;--g2:#ea580c;--acl:#c2410c;--acd:#ff9a5c}
+html[data-tema=rosa]{--g1:#be185d;--g2:#e11d74;--acl:#be185d;--acd:#ff7eb6}
+html[data-modo=claro]{--bg:#f1f6f5;--card:#fff;--txt:#12302c;--mut:#5f7a76;--bd:#d9e5e2;--in:#eef4f2;--ok:#1e9e6a;--warn:#e8920c;--bad:#e5484d;--ac:var(--acl)}
+html[data-modo=escuro]{--bg:#0b1817;--card:#13282a;--txt:#e6f2f0;--mut:#8fb0ab;--bd:#24403e;--in:#0e2022;--ok:#3ccf91;--warn:#f5a524;--bad:#ff6369;--ac:var(--acd)}
+@media (prefers-color-scheme:dark){html:not([data-modo=claro]){--ac:var(--acd)}}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 20px rgba(0,0,0,.18)}
+
+/* tema AGRESSIVO: preto, vermelho e amarelo, cantos retos, letras fortes */
+html:root[data-tema=agressivo]{--bg:#050505;--card:#121212;--txt:#fff;--mut:#bdbdbd;--bd:#ff2a2a;--in:#1c1c1c;--ok:#00ff88;--warn:#ffd400;--bad:#ff2a2a;--ac:#ff2a2a;--acl:#ff2a2a;--acd:#ff2a2a;--g1:#8f0000;--g2:#ff2a2a}
+html[data-tema=agressivo] body{font-weight:700}
+html[data-tema=agressivo] header{border-radius:0 0 0 40px;border-bottom:4px solid #ffd400}
+html[data-tema=agressivo] .w1{font-size:2.3rem;font-weight:900;letter-spacing:7px;text-shadow:3px 3px 0 #000}
+html[data-tema=agressivo] .card{border-radius:3px;border:2px solid var(--bd);box-shadow:6px 6px 0 rgba(255,42,42,.35)}
+html[data-tema=agressivo] .card h2{color:#ffd400;text-transform:uppercase;letter-spacing:2px;font-weight:900;font-size:1.05rem}
+html[data-tema=agressivo] button,html[data-tema=agressivo] .btn{border-radius:2px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:#fff}
+html[data-tema=agressivo] button.sec{background:#000;border:2px solid #ffd400;color:#ffd400}
+html[data-tema=agressivo] .btn.wa{background:#00c060;color:#000}
+html[data-tema=agressivo] .mini{border-radius:2px;border:2px solid #333}
+html[data-tema=agressivo] .mini b{font-size:1.9rem;font-weight:900}
+html[data-tema=agressivo] .card.ok{background:rgba(0,255,136,.12)}html[data-tema=agressivo] .card.bad{background:rgba(255,42,42,.25)}
+html[data-tema=agressivo] nav{border-top:3px solid #ff2a2a;background:#000}
+html[data-tema=agressivo] nav button.on{color:#ffd400}
+html[data-tema=agressivo] input,html[data-tema=agressivo] select{border:2px solid #444;border-radius:2px;font-weight:700}
+
+/* Refinamento visual responsivo */
+html:not([data-tema=agressivo]) body{background:radial-gradient(ellipse at 50% -12rem,rgba(15,139,141,.11),transparent 34rem),var(--bg);padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+html:not([data-tema=agressivo]) header{min-height:112px;gap:14px}
+html:not([data-tema=agressivo]) .logo2 svg{flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+html:not([data-tema=agressivo]) .w1{letter-spacing:6px}
+html:not([data-tema=agressivo]) .sub{min-height:1.1em}
+html:not([data-tema=agressivo]) section{padding:4px 0 18px}
+html:not([data-tema=agressivo]) .card{padding:16px;margin-top:14px;border-color:color-mix(in srgb,var(--bd),transparent 12%);box-shadow:0 4px 18px rgba(18,48,44,.055)}
+html:not([data-tema=agressivo]) .card h2{display:flex;align-items:center;gap:8px;font-size:1.02rem;line-height:1.35;letter-spacing:.01em;margin-bottom:12px}
+html:not([data-tema=agressivo]) .mini{padding:13px 7px}
+html:not([data-tema=agressivo]) .mini b{font-size:1.55rem;line-height:1.25;margin-bottom:3px}
+html:not([data-tema=agressivo]) input,html:not([data-tema=agressivo]) select,html:not([data-tema=agressivo]) textarea{transition:border-color .16s,box-shadow .16s}
+html:not([data-tema=agressivo]) input:focus,html:not([data-tema=agressivo]) select:focus,html:not([data-tema=agressivo]) textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac),transparent 82%)}
+html:not([data-tema=agressivo]) button,html:not([data-tema=agressivo]) .btn{min-height:44px;box-shadow:0 2px 5px rgba(18,48,44,.08);transition:transform .12s,filter .12s,box-shadow .12s}
+html:not([data-tema=agressivo]) button:active,html:not([data-tema=agressivo]) .btn:active{transform:translateY(1px);filter:brightness(.96);box-shadow:none}
+html:not([data-tema=agressivo]) nav{justify-content:center;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card),transparent 5%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html:not([data-tema=agressivo]) nav button{max-width:116px;border-radius:12px;padding:6px 2px;line-height:1.2}
+html:not([data-tema=agressivo]) nav button.on{background:color-mix(in srgb,var(--ac),transparent 90%)}
+html:not([data-tema=agressivo]) nav span{font-size:1.25rem;margin-bottom:2px}
+@media(min-width:760px){html:not([data-tema=agressivo]) section{padding-top:10px}html:not([data-tema=agressivo]) .card{padding:19px;margin-top:16px}html:not([data-tema=agressivo]) nav{gap:8px}}
+@media(prefers-reduced-motion:reduce){html:not([data-tema=agressivo]) *,html:not([data-tema=agressivo]) *::before,html:not([data-tema=agressivo]) *::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Destaque visual do status principal do painel */
+html:not([data-tema=agressivo]) #t-painel>#stat{min-height:92px;display:flex;align-items:center;padding:22px 24px;border:0;border-radius:22px;font-size:1.18rem;line-height:1.4;font-weight:800;letter-spacing:.01em;box-shadow:0 10px 26px rgba(18,48,44,.13)}
+html:not([data-tema=agressivo]) #t-painel>#stat.ok{color:#fff;background:linear-gradient(120deg,#087f5b,#18a779);border-color:transparent}
+html:not([data-tema=agressivo]) #t-painel>#stat.bad{color:#fff;background:linear-gradient(120deg,#b42335,#e5484d);border-color:transparent}
+html:not([data-tema=agressivo]) #t-painel>#stat::first-letter{font-size:1.4em}
+/* menu com 7 abas */
+nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-events:auto}
+.parTrack{display:flex;width:max-content;animation:parRola var(--d,30s) linear infinite}
+@keyframes parRola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#parBanner:hover .parTrack,#parBanner:active .parTrack{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.parTrack{animation:none}.parView{overflow-x:auto!important}}
+</style>
+</head>
+<body>
+<header><div><div class="logo2"><svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20C8 8 32 8 38 20 32 32 8 32 2 20Z"/><polyline points="9,20 15,20 18,13 22,27 25,20 31,20"/></svg><div><div class="w1">EYER</div><div class="w2">ON HEALTH</div></div></div><div class="sub"><span id="nomePac"></span></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><small id="hora"></small><select id="langSel" aria-label="Idioma" onchange="setLang(this.value)" style="width:auto;min-width:76px;margin:0;padding:5px 6px;font-size:.76rem;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option></select></div></header>
+<div id="parBanner" style="max-width:700px;margin:0 auto"></div>
+
+<!-- PAINEL -->
+<section id="t-painel" class="on">
+  <div id="stat" class="card"></div>
+  <div id="als"></div>
+  <div id="proxRem"></div>
+  <div id="proxVac"></div>
+  <div class="card"><h2>Últimas medições</h2><div class="row3" id="ult" style="grid-template-columns:repeat(2,1fr)"></div></div>
+  <div class="card"><h2>📈 Evolução</h2>
+    <div class="chips" id="chips"><button class="on" data-s="FC">Batimentos</button><button data-s="PA">Pressão (sist.)</button><button data-s="Glicemia">Glicemia</button><button data-s="Sono">Sono</button></div>
+    <canvas id="g" width="640" height="260"></canvas><small>Linhas laranja = limites definidos para o paciente.</small></div>
+  <div class="card"><h2>📅 Consultas</h2><div id="neuro"></div>
+    <div class="row"><select id="espSel"><option>Doutor Cardiologista</option><option>Doutor Endocrinologista</option><option>Doutor Nutricionista</option><option>Doutor Neurologista</option><option>Doutor em Geriatria</option><option>Doutor Clínico Geral</option><option>Doutor Fisioterapeuta</option></select>
+    <button style="margin:3px 0 0" onclick="marcar($('espSel').value)">Solicitar</button></div><div id="cons"></div></div>
+</section>
+
+<!-- MEDIR -->
+<section id="t-medir">
+  <div class="card"><h2>⌚ Smartwatch (batimentos ao vivo)</h2>
+    <div class="row"><div class="mini"><b id="bpm">—</b><small>bpm</small></div><div class="mini"><b id="paV">—</b><small id="paSt">mmHg</small></div></div>
+    <div style="margin-top:8px;font-weight:700" id="btSt">⚪ Desligado</div><small id="btBat"></small>
+    <div class="row"><button onclick="ligarRelogio()">🔗 Conectar relógio</button><button class="sec" onclick="desligarRelogio()">Desconectar</button></div><button class="sec" onclick="ligarRelogio(true)">Não achou o relógio? Listar todos os dispositivos</button>
+    <small>Conexão Bluetooth ativa: se cair, o app tenta reconectar sozinho e avisa o responsável se ficar mais de 5 minutos sem sinal. Mantenha o app aberto, com a tela acesa, e o relógio perto do celular. Precisa de Chrome no Android e de um relógio com transmissão de batimentos por Bluetooth ativada. Apple Watch: veja a opção de importar pelo app Atalhos (link com #fc=…&amp;pas=…&amp;pad=…).</small></div>
+  <div class="card"><h2>🫀 Batimentos</h2><label>bpm</label><input id="mFc" type="number" inputmode="numeric"><button onclick="medFc()">Salvar</button></div>
+  <div class="card"><h2>🩸 Pressão arterial (do relógio)</h2><div class="row"><div><label>Sistólica</label><input id="mPas" type="number" inputmode="numeric"></div><div><label>Diastólica</label><input id="mPad" type="number" inputmode="numeric"></div></div><button onclick="medPa()">Salvar</button></div>
+    <div class="card"><h2>🧪 FreeStyle Libre 2 (automático)</h2>
+    <div class="mini"><b id="libV">—</b><small id="libSt">Não configurado. Veja Ajustes.</small></div>
+    <button onclick="libre(true)">Sincronizar agora</button>
+    <small>O Libre 2 só conversa com o app oficial da Abbott. O caminho é: sensor → app LibreLink no celular do paciente → LibreLinkUp → ponte Nightscout → este app. Configure o endereço do Nightscout em Ajustes. Sincroniza sozinho a cada 2 minutos.</small></div>
+  <div class="card"><h2>🧪 Glicemia (medidor na pele)</h2><label>mg/dL</label><input id="mGl" type="number" inputmode="numeric"><button onclick="medGl()">Salvar</button></div>
+    <div class="card"><h2>😴 Sono</h2>
+    <div class="row"><div class="mini"><b id="sonoV">—</b><small id="sonoSt">última noite</small></div><div class="mini"><b id="sonoM">—</b><small>média de 7 dias (h)</small></div></div>
+    <div class="row"><div><label>Horas dormidas</label><input id="sH" type="number" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5"></div><div><label>Qualidade</label><select id="sQ"><option value="5">Ótima</option><option value="4">Boa</option><option value="3" selected>Regular</option><option value="2">Ruim</option><option value="1">Muito ruim</option></select></div></div>
+    <div class="row"><div><label>Dormiu às</label><input id="sA" type="time"></div><div><label>Acordou às</label><input id="sB" type="time"></div></div>
+    <button onclick="medSono()">Salvar sono</button>
+    <small id="sonoNota"></small>
+    <small>Se não souber as horas dormidas, informe a hora de dormir e a de acordar. Com iPhone e o app Atalhos, o sono pode chegar por link com #sono=7.5&amp;qs=4 (horas e qualidade de 1 a 5). A meta de horas por noite fica em Ajustes e deve ser combinada com o médico.</small></div>
+  <div class="card"><h2>Histórico</h2><div id="hist"></div><label>Enviar resumo para o médico</label><select id="sdR"></select><button onclick="shareResumo()">📤 Compartilhar resumo com o médico</button><button class="sec" onclick="csv()">📥 Exportar CSV</button></div>
+</section>
+
+<section id="t-remedios">
+  <div class="card"><h2>💊 Remédios de hoje</h2><div id="remHoje"></div>
+    <button class="sec" onclick="pedeNotif()">🔔 Ativar notificações</button>
+    <small>O lembrete toca em voz alta na hora marcada, com o app aberto. Se o remédio não for confirmado em 30 minutos, o app avisa o responsável. O aviso toca de novo a cada 5 minutos até você marcar "Já tomei". Com o celular no silencioso o som pode não tocar.</small></div>
+  <div class="card"><button id="remAddBtn" onclick="togRem()" style="margin-top:0">➕ Adicionar remédio</button>
+   <div id="remForm" style="display:none">
+    <label>Nome</label><input id="rN" placeholder="Ex.: Losartana">
+    <label>Dose</label><input id="rD" placeholder="Ex.: 1 comprimido de 50 mg">
+    <label>Horários (separe por vírgula)</label><input id="rH" placeholder="08:00, 20:00">
+    <label>Observação (opcional)</label><input id="rO" placeholder="Ex.: após o café">
+    <label>Som do aviso</label><select id="rS"><option value="suave">Suave</option><option value="forte">Forte</option><option value="sirene">Sirene (bem alto)</option><option value="nenhum">Sem som (só voz)</option></select>
+    <button class="sec" onclick="bipes($('rS').value)">🔊 Testar som</button>
+    <button onclick="addRem()">Salvar remédio</button></div></div>
+  <div class="card"><h2>📋 Lista de medicamentos</h2><div id="remLista"></div>
+    <button class="sec" onclick="shareRem()">📤 Compartilhar lista com o médico</button>
+    <small>Siga sempre a receita do médico. O app só lembra os horários e não indica doses.</small></div>
+</section>
+
+<section id="t-vacinas">
+  <div class="card"><h2>💉 Vacinas para 50 anos ou mais</h2>
+    <small>Baseado no calendário da SBIm 2026/2027 (Sociedade Brasileira de Imunizações) e no que o SUS oferece. Não substitui a orientação médica: a indicação depende do histórico de vacinas e da saúde de cada pessoa. Confirme a disponibilidade no posto de saúde.</small></div>
+  <div class="card"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="vacOn" style="width:auto;margin:0" onchange="S.vacOff=!this.checked;save()" checked> 🔔 Aviso semanal sobre vacinas pendentes</label><small id="vacUlt"></small></div>
+  <div class="card"><h2>Carteira de vacinação</h2><div id="vacLista"></div>
+    <small>Anote a data de cada dose. O app mostra no Painel quando uma dose está chegando.</small></div>
+  <div class="card"><small>Dengue: a vacina Qdenga pode ser usada até 60 anos. Acima dessa idade, as vacinas disponíveis no Brasil ainda não têm indicação aprovada.</small></div>
+</section>
+
+<!-- EXAMES -->
+<section id="t-exames">
+  <div class="card"><h2>👨‍⚕️ Meus médicos</h2><div id="drs"></div>
+    <label>Nome do médico</label><input id="dN" placeholder="Ex.: Dra. Ana Souza">
+    <div class="row"><div><label>Especialidade</label><select id="dE"><option>Doutor Cardiologista</option><option>Doutor Clínico Geral</option><option>Doutor em Geriatria</option><option>Doutor Nutricionista</option><option>Doutor Endocrinologista</option><option>Doutor Fisioterapeuta</option><option>Doutor Neurologista</option></select></div><div><label>WhatsApp</label><input id="dW" type="tel" placeholder="DDD + número"></div></div>
+    <label>E-mail (opcional)</label><input id="dM" type="email"><button onclick="addDr()">Salvar médico</button></div>
+  <div class="card"><h2>📂 Salvar exame</h2>
+    <label>Tipo</label><select id="eCat"><option>Sangue</option><option>Cardiológico</option><option>Alzheimer / neurológico</option><option>Outro</option></select>
+    <div class="row"><div><label>Data do exame</label><input id="eData" type="date"></div><div><label>Arquivo (foto ou PDF)</label><input id="eArq" type="file" accept="image/*,.pdf"></div></div>
+    <label>Observação</label><input id="eObs" placeholder="Ex.: hemograma, ecocardiograma, MEEM…">
+    <button onclick="addEx()">Salvar exame</button></div>
+  <div class="card"><h2>Exames guardados</h2><div id="exs"></div><small>Compartilhe só com o médico do paciente: ao enviar, o arquivo sai deste aparelho. Dados de saúde são sensíveis (LGPD).</small></div>
+  <div class="card"><h2>🧾 Registro de autorizações</h2><div id="autLog"></div></div>
+</section>
+
+<!-- CASA -->
+<section id="t-casa">
+  <div class="card"><h2>🚿 Sensores de movimento (banheiros)</h2><div id="sens"></div>
+    <small>Sem câmera nos banheiros, só sensor. Alerta quando o movimento contínuo passa do tempo definido em Ajustes.</small></div>
+  <div class="card"><h2>📹 Câmeras (sala, cozinha, quarto, corredor)</h2>
+    <div id="camLock"><label>PIN do responsável</label><input id="pin" type="password" inputmode="numeric"><button onclick="abrirCam()">Liberar</button></div>
+    <div id="camBox" style="display:none"><div id="cv">Escolha uma câmera</div><div id="cams"></div>
+    <button class="sec" onclick="somCam()">🔊 Som da câmera: ligar / desligar</button>
+    <button class="sec" onclick="testarG2R()">🔗 Testar go2rtc em nova aba (sala)</button>
+    <small>Digite o nome do stream no go2rtc (ex.: <b>sala</b>) ou cole uma URL http(s). Se deixar vazio, usa o nome da câmera. O endereço base do go2rtc fica em <b>Ajustes</b>. Para acesso remoto em página HTTPS, use o endereço HTTPS fornecido pelo Tailscale Serve (não use HTTP, pois o Safari pode bloquear conteúdo misto). Para HLS, cole a URL completa terminada em .m3u8. O vídeo mostra mensagens de diagnóstico se não iniciar.</small></div></div>
+  <div class="card"><h2>🆘 Escuta de pedido de socorro</h2>
+    <div class="mini"><small id="stEsc">Desligada</small><div style="height:8px;background:var(--bd);border-radius:4px;margin-top:6px;overflow:hidden"><div id="nivel" style="height:100%;width:0;background:var(--ok)"></div></div></div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ruido" style="width:auto;margin:0"> Alertar também por barulho muito forte (queda, grito)</label>
+    <button id="btnEsc" onclick="escuta()">🎙️ Ativar escuta</button>
+    <small>Reconhece: "socorro", "me ajuda", "preciso de ajuda", "caí", "estou passando mal". Escuta pelo microfone deste aparelho: deixe-o em casa, ligado, com a tela acesa e o app aberto.</small></div>
+</section>
+
+<!-- AJUSTES -->
+<section id="t-ajustes">
+  <div class="card"><h2>📲 Instalar no celular</h2><small>iPhone (Safari): toque em Compartilhar › Adicionar à Tela de Início. Android (Chrome): menu ⋮ › Instalar app.</small><button id="btnInst" style="display:none" onclick="instalar()">Instalar app</button></div>
+  <div class="card"><h2>🎨 Aparência</h2><label>Cor do app</label><div id="swatches" style="display:flex;gap:12px;margin-top:8px"></div>
+    <label>Modo</label><select id="modoSel" onchange="setTema(null,this.value)"><option value="auto">Automático (segue o celular)</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></div>
+    <div class="card" id="parCard"><h2>🤝 Empresas que colaboram</h2><div id="parLista"></div>
+    <label>Nome da empresa</label><input id="pN" placeholder="Ex.: Farmácia Bem-Estar">
+    <label>Mensagem curta</label><input id="pM" placeholder="Ex.: 10% de desconto em remédios">
+    <label>Link (site ou WhatsApp)</label><input id="pL" type="url" placeholder="https://…">
+    <label>Logomarca da empresa (imagem PNG ou JPG)</label><input id="pF" type="file" accept="image/png,image/jpeg,image/webp,image/*" onchange="prevLogo()"><div id="pPrev" style="margin-top:6px"></div><input id="pTroca" type="file" accept="image/*" style="display:none" onchange="aplicaTroca(this)">
+    <button onclick="addPar()">Adicionar ao banner</button>
+    <small>O banner passa da direita para a esquerda, em todas as abas, com a logomarca e o nome de cada empresa. Cadastre só empresas que autorizaram o uso do nome e da logo. Nenhum dado do paciente é enviado a elas.</small></div>
+  <div class="card"><h2>⚙️ Paciente e responsável</h2><div id="cfgForm"></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="c_voz" style="width:auto;margin:0"> 🔊 Falar em voz alta os alertas e as indicações de consulta</label><button onclick="cfgSave()">Salvar ajustes</button>
+    <a class="btn wa" id="testWa" target="_blank" rel="noopener">Testar WhatsApp</a></div>
+  <div class="card"><h2>📲 Link de configuração</h2>
+    <small>Para entregar ao cliente: preencha e salve os ajustes acima (paciente, PIN, remédios, médicos, câmeras), gere o link e envie só a ele, em conversa privada. Ao abrir o link no celular dele, tudo fica salvo. O link contém PIN, WhatsApp e os cadastros; não leva leituras, exames, token do Nightscout nem endereços com senha.</small>
+    <button onclick="gerarLinkCfg()">Gerar link</button>
+    <textarea id="cfgLink" readonly rows="4" style="display:none;margin-top:8px;font-size:.7rem"></textarea>
+    <div class="row" id="cfgLinkAc" style="display:none"><button class="sec" onclick="copiarLinkCfg()">Copiar</button><button class="sec" onclick="compartilharLinkCfg()">Compartilhar</button></div>
+    <label style="margin-top:12px">Já recebeu um link? Cole aqui (útil no ícone da tela de início do iPhone)</label>
+    <textarea id="cfgImp" rows="2" style="font-size:.7rem" placeholder="Cole o link ou o código"></textarea>
+    <button class="sec" onclick="importarCfgManual()">Importar configuração</button></div>
+  <p style="margin-top:14px;font-size:.72rem;color:var(--mut)">⚠️ Auxílio de acompanhamento, não substitui avaliação médica. Em emergência, ligue 192 (SAMU). Dados de saúde e imagens exigem consentimento (LGPD). Os dados ficam só neste aparelho.</p>
+</section>
+
+<nav id="nav">
+  <button class="on" data-t="painel"><span>🏠</span>Painel</button>
+  <button data-t="medir"><span>❤️</span>Medir</button>
+  <button data-t="remedios"><span>💊</span>Remédios</button>
+  <button data-t="vacinas"><span>💉</span>Vacinas</button>
+  <button data-t="exames"><span>📂</span>Exames</button>
+  <button data-t="casa"><span>🏡</span>Casa</button>
+  <button data-t="ajustes"><span>⚙️</span>Ajustes</button>
+</nav>
+<script>
+/* Navegacao independente do restante do aplicativo: compatibilidade Safari iPhone */
+(function(){
+  var menu=document.getElementById('nav');
+  if(!menu) return;
+  function abrir(nome){
+    var alvo=document.getElementById('t-'+nome);
+    if(!alvo) return;
+    var botoes=menu.querySelectorAll('button[data-t]');
+    for(var i=0;i<botoes.length;i++){
+      botoes[i].classList.toggle('on',botoes[i].getAttribute('data-t')===nome);
+    }
+    var secoes=document.querySelectorAll('section');
+    for(var j=0;j<secoes.length;j++){
+      secoes[j].classList.toggle('on',secoes[j]===alvo);
+    }
+    window.scrollTo(0,0);
+  }
+  var botoes=menu.querySelectorAll('button[data-t]');
+  for(var k=0;k<botoes.length;k++){
+    (function(b){
+      var nome=b.getAttribute('data-t');
+      b.addEventListener('click',function(ev){ev.preventDefault();abrir(nome);},false);
+      b.addEventListener('touchend',function(ev){ev.preventDefault();abrir(nome);},{passive:false});
+    })(botoes[k]);
+  }
+})();
+</script>
+<div id="aut" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:98;align-items:center;justify-content:center;padding:18px"><div class="card" style="width:100%;max-width:380px;margin:0"><h2>🔒 Autorização do responsável</h2><p id="autTxt" style="font-size:.9rem"></p><label>PIN do responsável</label><input id="autPin" type="password" inputmode="numeric"><button onclick="autFim(true)">✔ Autorizar envio</button><button class="sec" onclick="autFim(false)">Cancelar</button></div></div>
+<div id="sos" style="display:none;position:fixed;inset:0;background:rgba(127,29,29,.97);z-index:99;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center"><div style="font-size:3rem">🆘</div><h2 style="color:#fff;margin:8px 0">PEDIDO DE SOCORRO</h2><p id="sosMsg" style="color:#fecaca;margin-bottom:8px"></p><a id="sosWa" class="btn wa" target="_blank" rel="noopener" style="width:100%;max-width:340px;margin:10px auto 0">💬 Avisar responsável no WhatsApp</a><a class="btn" href="tel:192" style="width:100%;max-width:340px;margin:10px auto 0;background:#fff">📞 Ligar SAMU 192</a><button class="sec" style="max-width:340px;margin:10px auto 0" onclick="$('sos').style.display='none'">Fechar</button></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* armazenamento resiliente: Safari pode restringir localStorage ao abrir HTML local */
+const STORE={get(k){try{return window.localStorage.getItem(k)}catch(e){return Object.prototype.hasOwnProperty.call(this.mem,k)?this.mem[k]:null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){this.mem[k]=String(v)}},mem:Object.create(null)};
+const fmt=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+/* idioma da interface: português, inglês e espanhol */
+const LTXT=`Últimas medições|Latest readings|Últimas mediciones
+Batimentos|Heart rate|Pulso
+Pressão (sist.)|Blood pressure (systolic)|Presión (sistólica)
+Glicemia|Blood glucose|Glucosa
+Linhas laranja = limites definidos para o paciente.|Orange lines = limits set for the patient.|Líneas naranjas = límites definidos para el paciente.
+Consultas|Appointments|Consultas
+Solicitar|Request|Solicitar
+Smartwatch (batimentos ao vivo)|Smartwatch (live heart rate)|Reloj inteligente (pulso en vivo)
+Desligado|Disconnected|Desconectado
+Conectar relógio|Connect watch|Conectar reloj
+Desconectar|Disconnect|Desconectar
+Salvar|Save|Guardar
+Sistólica|Systolic|Sistólica
+Diastólica|Diastolic|Diastólica
+Sincronizar agora|Sync now|Sincronizar ahora
+Não configurado. Veja Ajustes.|Not configured. See Settings.|No configurado. Consulte Ajustes.
+Histórico|History|Historial
+Enviar resumo para o médico|Send summary to doctor|Enviar resumen al médico
+Compartilhar resumo com o médico|Share summary with doctor|Compartir resumen con el médico
+Exportar CSV|Export CSV|Exportar CSV
+Remédios de hoje|Today's medicines|Medicamentos de hoy
+Ativar notificações|Enable notifications|Activar notificaciones
+Adicionar remédio|Add medicine|Añadir medicamento
+Nome do paciente|Patient name|Nombre del paciente
+Nome do responsável|Caregiver name|Nombre del responsable
+Nome do médico|Doctor name|Nombre del médico
+Nome|Name|Nombre
+Dose|Dose|Dosis
+Horários (separe por vírgula)|Times (separate with commas)|Horarios (separe con comas)
+Observação (opcional)|Notes (optional)|Nota (opcional)
+Som do aviso|Reminder sound|Sonido del aviso
+Testar som|Test sound|Probar sonido
+Salvar remédio|Save medicine|Guardar medicamento
+Lista de medicamentos|Medicine list|Lista de medicamentos
+Compartilhar lista com o médico|Share list with doctor|Compartir lista con el médico
+Meus médicos|My doctors|Mis médicos
+Especialidade|Specialty|Especialidad
+WhatsApp|WhatsApp|WhatsApp
+E-mail (opcional)|Email (optional)|Correo (opcional)
+Salvar médico|Save doctor|Guardar médico
+Salvar exame|Save exam|Guardar examen
+Tipo|Type|Tipo
+Data do exame|Exam date|Fecha del examen
+Arquivo (foto ou PDF)|File (photo or PDF)|Archivo (foto o PDF)
+Exames guardados|Saved exams|Exámenes guardados
+Registro de autorizações|Authorization log|Registro de autorizaciones
+Sensores de movimento (banheiros)|Motion sensors (bathrooms)|Sensores de movimiento (baños)
+Câmeras (sala, cozinha, quarto, corredor)|Cameras (living room, kitchen, bedroom, hallway)|Cámaras (sala, cocina, dormitorio, pasillo)
+PIN do responsável|Caregiver PIN|PIN del responsable
+Liberar|Unlock|Desbloquear
+Escolha uma câmera|Choose a camera|Elija una cámara
+Escuta de pedido de socorro|Emergency call listening|Escucha de pedidos de ayuda
+Desligada|Off|Desactivada
+Ativar escuta|Enable listening|Activar escucha
+Instalar no celular|Install on phone|Instalar en el móvil
+Instalar app|Install app|Instalar app
+Aparência|Appearance|Apariencia
+Cor do app|App color|Color de la app
+Modo|Mode|Modo
+Automático (segue o celular)|Automatic (follows phone)|Automático (según el móvil)
+Claro|Light|Claro
+Escuro|Dark|Oscuro
+Paciente e responsável|Patient and caregiver|Paciente y responsable
+Salvar ajustes|Save settings|Guardar ajustes
+Painel|Dashboard|Panel
+Medir|Measure|Medir
+Remédios|Medicines|Medicamentos
+Empresas que colaboram|Partner companies|Empresas colaboradoras
+Adicionar ao banner|Add to banner|Añadir al banner
+Salvar sono|Save sleep|Guardar sueño
+Horas dormidas|Hours slept|Horas dormidas
+Qualidade|Quality|Calidad
+Dormiu às|Fell asleep at|Se durmió a las
+Acordou às|Woke up at|Se despertó a las
+Vacinas|Vaccines|Vacunas
+Exames|Exams|Exámenes
+Casa|Home|Casa
+Ajustes|Settings|Ajustes
+Cancelar|Cancel|Cancelar
+Fechar|Close|Cerrar
+Autorizar envio|Authorize sharing|Autorizar envío
+Atenção|Warning|Atención
+Dados de saúde|Health data|Datos de salud
+Abrir|Open|Abrir
+remover|remove|eliminar
+apagar|delete|borrar`;
+const LANGS=Object.fromEntries(LTXT.split('\n').map(l=>{const a=l.split('|');return [a[0],a]}));
+const LK=Object.keys(LANGS).sort((a,b)=>b.length-a.length);
+const langIndex=()=>({pt:0,en:1,es:2})[STORE.get('eyerLang')||'pt']||0;
+const originalText=new WeakMap(),originalAttrs=new WeakMap();
+function translated(base){const i=langIndex();if(!i)return base;let v=base;for(const k of LK){const tr=LANGS[k][i];if(k!==tr&&v.includes(k))v=v.split(k).join(tr)}return v}
+function translateNode(n){if(n.nodeType!==3)return;if(!originalText.has(n))originalText.set(n,n.nodeValue);const v=translated(originalText.get(n));if(v!==n.nodeValue)n.nodeValue=v}
+function translateElement(e){if(e.tagName==='SCRIPT'||e.tagName==='STYLE')return;e.childNodes.forEach(translateNode);['placeholder','title','aria-label'].forEach(k=>{if(!e.hasAttribute(k))return;let a=originalAttrs.get(e);if(!a){a={};originalAttrs.set(e,a)}if(a[k]===undefined)a[k]=e.getAttribute(k);const v=translated(a[k]);if(v!==e.getAttribute(k))e.setAttribute(k,v)})}
+function applyLang(){const l=STORE.get('eyerLang')||'pt';document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l]||'pt-BR';document.querySelectorAll('body *').forEach(translateElement);const q=$('langSel');if(q)q.value=l}
+function setLang(l){STORE.set('eyerLang',['pt','en','es'].includes(l)?l:'pt');applyLang()}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===3)translateNode(n);else if(n.nodeType===1){translateElement(n);n.querySelectorAll('*').forEach(translateElement)}}))).observe(document.body,{childList:true,subtree:true});
+
+const DEF={cfg:{pac:'',resp:'',wa:'',pin:'1234',fcMin:50,fcMax:110,pasMax:140,pasMin:90,padMax:90,glMin:70,glMax:180,banMin:30,sonoMin:7,voz:true,nsUrl:'',nsTok:'',g2r:'http://127.0.0.1:1984'},med:[],dr:[],aut:[],rem:[],vac:{},par:[],tomou:{},lemb:{},atras:{},al:[],con:[],cam:{},sens:{},neuro:''};
+let S;try{S=Object.assign({},DEF,JSON.parse(STORE.get('cv')||'{}'))}catch(e){S=Object.assign({},DEF)}
+S.cfg=Object.assign({},DEF.cfg,S.cfg);
+const save=()=>{try{STORE.set('cv',JSON.stringify(S));return true}catch(e){return false}};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
+/* ===== LINK DE CONFIGURAÇÃO (#cfg=...) ===== */
+const CFG_KEYS=['pac','resp','wa','pin','fcMin','fcMax','pasMax','pasMin','padMax','glMin','glMax','banMin','sonoMin','voz','g2r'];
+function cfgLimpa(v,d){d=d||0;if(typeof v==='string')return v.slice(0,500);if(typeof v==='number')return isFinite(v)?v:0;if(typeof v==='boolean')return v;if(d>3||v===null||typeof v!=='object')return null;
+ if(Array.isArray(v))return v.slice(0,200).map(x=>cfgLimpa(x,d+1));
+ const o={};Object.keys(v).slice(0,50).forEach(k=>{if(k==='__proto__'||k==='constructor'||k==='prototype')return;o[k]=cfgLimpa(v[k],d+1)});return o}
+function b64uEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64uDec(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+function urlComSenha(u){u=String(u||'');return /^rtsp/i.test(u)||/^[a-z]+:\/\/[^\/?#]*@/i.test(u)}
+function idCfg(c){let h=5381;for(let i=0;i<c.length;i++)h=((h<<5)+h+c.charCodeAt(i))|0;return c.length+':'+h}
+function gerarLinkCfg(){
+ const c={};CFG_KEYS.forEach(k=>{if(S.cfg[k]!==undefined)c[k]=S.cfg[k]});
+ let omit=0,http=0;const cam={},sens={};
+ Object.keys(S.cam||{}).forEach(k=>{const u=S.cam[k];if(!u)return;if(urlComSenha(u)){omit++;return}if(/^http:\/\//i.test(u))http++;cam[k]=u});
+ Object.keys(S.sens||{}).forEach(k=>{const x=S.sens[k];if(x&&x.url&&!urlComSenha(x.url))sens[k]={url:x.url}});
+ if(/^http:\/\//i.test(c.g2r||''))http++;
+ const pkg={v:1,cfg:c,cam,sens,med:S.med||[],dr:S.dr||[],tema:S.tema||'',modo:S.modo||'',lang:STORE.get('eyerLang')||''};
+ const link=location.href.split('#')[0].split('?')[0]+'#cfg='+b64uEnc(pkg);
+ const t=$('cfgLink');t.value=link;t.style.display='block';$('cfgLinkAc').style.display='flex';
+ let av=[];if(S.cfg.pin==='1234')av.push('troque o PIN padrão 1234');if(omit)av.push(omit+' endereço(s) com senha não foram incluídos');if(http)av.push('há endereço http:// que não funciona fora de casa');
+ toast(av.length?'Link gerado. Atenção: '+av.join('; ')+'.':'Link gerado.')}
+function copiarLinkCfg(){const t=$('cfgLink');t.select();t.setSelectionRange(0,99999);try{navigator.clipboard.writeText(t.value).then(()=>toast('Link copiado'),()=>{document.execCommand('copy');toast('Link copiado')})}catch(e){try{document.execCommand('copy');toast('Link copiado')}catch(x){toast('Selecione e copie o texto')}}}
+function compartilharLinkCfg(){const l=$('cfgLink').value;if(navigator.share)navigator.share({title:'Eyer on Health',text:'Abra este link para configurar o app:',url:l}).catch(()=>{});else copiarLinkCfg()}
+function aplicaCfg(code){
+ let p;try{p=b64uDec(code);if(!p||typeof p!=='object'||p.v!==1)throw 0}catch(e){toast('Link de configuração inválido');return false}
+ if((S.cfg.resp||S.cfg.pac||S.med.length||S.dr.length)&&!confirm('Este link vai substituir os ajustes deste aparelho (paciente, remédios, médicos e câmeras). Leituras e exames não serão apagados. Continuar?'))return false;
+ const c=cfgLimpa(p.cfg)||{};CFG_KEYS.forEach(k=>{if(c[k]!==undefined&&typeof c[k]===typeof DEF.cfg[k])S.cfg[k]=c[k]});
+ const cam=cfgLimpa(p.cam)||{},sens=cfgLimpa(p.sens)||{};
+ S.cam={};Object.keys(cam).forEach(k=>{if(typeof cam[k]==='string'&&!urlComSenha(cam[k]))S.cam[k]=cam[k]});
+ S.sens={};Object.keys(sens).forEach(k=>{if(sens[k]&&typeof sens[k].url==='string'&&!urlComSenha(sens[k].url))S.sens[k]={url:sens[k].url}});
+ if(Array.isArray(p.med))S.med=cfgLimpa(p.med).filter(x=>x&&typeof x==='object');
+ if(Array.isArray(p.dr))S.dr=cfgLimpa(p.dr).filter(x=>x&&typeof x==='object');
+ if(/^[a-z]{3,12}$/.test(p.tema||''))S.tema=p.tema;if(/^[a-z]{3,10}$/.test(p.modo||''))S.modo=p.modo;
+ if(['pt','en','es'].includes(p.lang))STORE.set('eyerLang',p.lang);
+ save();STORE.set('cfgId',idCfg(code));toast('Configuração aplicada');return true}
+function importaCfg(){const h=location.hash;if(!/^#cfg=/.test(h))return false;const code=h.slice(5);if(STORE.get('cfgId')===idCfg(code))return false;return aplicaCfg(code)}
+function importarCfgManual(){const m=String($('cfgImp').value||'').match(/(?:cfg=)?([A-Za-z0-9_-]{20,})\s*$/);if(!m)return toast('Cole o link ou código completo');if(aplicaCfg(m[1]))setTimeout(()=>location.reload(),600)}
+importaCfg();
+addEventListener('hashchange',()=>{if(importaCfg())location.reload()});
+
+
+/* limpa service worker antigo para evitar cache da versão velha */
+try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}}catch(e){}
+
+/* abas */
+/* abas: acionamento direto nos botoes, robusto no Safari do iPhone */
+function ativarAba(nome){
+  var alvo=document.getElementById('t-'+nome); if(!alvo) return false;
+  var botoes=document.querySelectorAll('#nav button');
+  for(var i=0;i<botoes.length;i++){botoes[i].classList.toggle('on',botoes[i].getAttribute('data-t')===nome)}
+  var secoes=document.querySelectorAll('section');
+  for(var j=0;j<secoes.length;j++){secoes[j].classList.toggle('on',secoes[j]===alvo)}
+  if(nome==='painel'&&typeof graf==='function')graf();
+  if(nome==='exames'&&typeof listEx==='function')listEx();
+  try{window.scrollTo(0,0)}catch(e){}
+  return false;
+}
+(function(){
+  var nav=document.getElementById('nav'); if(!nav)return;
+  var bs=nav.querySelectorAll('button[data-t]');
+  for(var i=0;i<bs.length;i++){
+    (function(b){var nome=b.getAttribute('data-t');b.setAttribute('type','button');b.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();return ativarAba(nome)};})(bs[i]);
+  }
+})();
+
+
+/* voz */
+function falar(t){try{if(!S.cfg.voz||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+const fraseAl=(m,e)=>'Atenção. '+m+'.'+(e&&e.length?' Recomendo marcar consulta com o '+e.join(' e com o ')+'.':'');
+function ouvirAl(id){const a=S.al.find(x=>x.id==id);if(a){const v=S.cfg.voz;S.cfg.voz=true;falar(fraseAl(a.m,a.e));S.cfg.voz=v}}
+function ouvirNeuro(){const v=S.cfg.voz;S.cfg.voz=true;falar('Sugestão: não há exame neurológico ou de Alzheimer registrado nos últimos doze meses. Considere marcar consulta com o Doutor Neurologista.');S.cfg.voz=v}
+function waN(n,t){n=(n||'').replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)}
+function wa(txt){return waN(S.cfg.wa,txt)}
+const msgAl=a=>'⚠️ *ALERTA DE SAÚDE*\n\n👤 Paciente: '+(S.cfg.pac||'não informado')+'\n📌 O que aconteceu: '+a.m+'\n🕒 Quando: '+new Date(a.t).toLocaleString('pt-BR')+(a.e&&a.e.length?'\n\n🩺 O que fazer: marcar consulta com '+a.e.join(' e com ')+'.':'')+'\n\nPor favor, entre em contato com o paciente.';
+
+/* parâmetros */
+function aval(tipo,v,v2){const c=S.cfg;let m='',e=[];
+ if(tipo=='FC'){if(v<c.fcMin)m='Batimentos baixos: '+v+' bpm (mínimo '+c.fcMin+')';else if(v>c.fcMax)m='Batimentos altos: '+v+' bpm (máximo '+c.fcMax+')';e=['Doutor Cardiologista']}
+ if(tipo=='PA'){if(v>c.pasMax||v2>c.padMax)m='Pressão alta: '+v+'/'+v2+' mmHg (limite '+c.pasMax+'/'+c.padMax+')';else if(v<c.pasMin)m='Pressão baixa: '+v+'/'+v2+' mmHg (mínimo '+c.pasMin+')';e=['Doutor Cardiologista']}
+ if(tipo=='Glicemia'){if(v<c.glMin)m='Glicemia baixa: '+v+' mg/dL (mínimo '+c.glMin+')';else if(v>c.glMax)m='Glicemia alta: '+v+' mg/dL (máximo '+c.glMax+')';e=['Doutor Endocrinologista','Doutor Nutricionista']}
+ return{m,e:m?e:[]}}
+function alerta(tipo,m,e){if(S.al.find(a=>a.tipo==tipo&&!a.ok&&Date.now()-a.t<(tipo=='socorro'?120000:600000)))return;
+ S.al.unshift({id:Date.now(),t:Date.now(),tipo,m,e});if(tipo!='socorro')falar(fraseAl(m,e));S.al=S.al.slice(0,60);navigator.vibrate&&navigator.vibrate([300,150,300])}
+function add(tipo,v,v2){const r=aval(tipo,v,v2);S.med.push({t:Date.now(),tipo,v,v2,fora:!!r.m});if(S.med.length>500)S.med.shift();
+ if(r.m)alerta(tipo,r.m,r.e);save();render();toast(r.m?'⚠️ '+r.m+' — avise o responsável no Painel':'✔ Dentro dos parâmetros');return r}
+const num=id=>{const v=parseFloat($(id).value);$(id).value='';return v};
+function medFc(){const v=num('mFc');if(!(v>20&&v<250))return toast('Valor inválido');add('FC',v)}
+function medPa(){const a=num('mPas'),b=num('mPad');if(!(a>50&&b>30))return toast('Valores inválidos');add('PA',a,b)}
+function medGl(){const v=num('mGl');if(!(v>20&&v<800))return toast('Valor inválido');add('Glicemia',v)}
+
+/* smartwatch via Bluetooth */
+let lastFc=0,bt=null,btOn=false,btTry=0,btLost=0;
+const btSt=(t,c)=>{$('btSt').textContent=t;$('btSt').style.color=c};
+const sf=(dv,o)=>{const r=dv.getUint16(o,true);let m=r&0xFFF,x=r>>12;if(m>=0x800)m-=0x1000;if(x>=8)x-=16;return m*Math.pow(10,x)};
+function hrEv(e){const v=e.target.value,b=(v.getUint8(0)&1)?v.getUint16(1,true):v.getUint8(1);$('bpm').textContent=b;if(Date.now()-lastFc>30000&&b>20){lastFc=Date.now();add('FC',b)}}
+function bpEv(e){const v=e.target.value;let a=sf(v,1),b=sf(v,3);if(v.getUint8(0)&1){a*=7.50062;b*=7.50062}a=Math.round(a);b=Math.round(b);if(a>50&&b>30){$('paV').textContent=a+'/'+b;add('PA',a,b)}}
+async function btLigar(d){try{btSt('🟡 Conectando…','var(--warn)');
+ const g=await d.gatt.connect();let hs;
+ try{hs=await g.getPrimaryService('heart_rate')}catch(e){if(e.name=='NotFoundError'){btOn=false;btSt('🟠 Conectou, mas este relógio não transmite batimentos pelo Bluetooth padrão. Ative o modo de transmitir batimentos no relógio ou veja outro modelo.','var(--warn)');try{d.gatt.disconnect()}catch(x){}return}throw e}
+ const c=await hs.getCharacteristic('heart_rate_measurement');
+ await c.startNotifications();c.oncharacteristicvaluechanged=hrEv;
+ try{const bc=await(await g.getPrimaryService('blood_pressure')).getCharacteristic('blood_pressure_measurement');await bc.startNotifications();bc.oncharacteristicvaluechanged=bpEv;$('paSt').textContent='mmHg · aguardando medição'}catch(e){$('paSt').textContent='sem pressão pelo Bluetooth: digite abaixo'}
+ try{const v=await(await(await g.getPrimaryService('battery_service')).getCharacteristic('battery_level')).readValue();$('btBat').textContent='🔋 Bateria do relógio: '+v.getUint8(0)+'%'}catch(e){}
+ btTry=0;btLost=0;btSt('🟢 Relógio conectado','var(--ok)')}catch(e){btFalha()}}
+function btFalha(){if(!btOn||!bt)return;if(!btLost)btLost=Date.now();btTry++;const w=Math.min(60000,3000*btTry);
+ btSt('🔴 Sem sinal — nova tentativa em '+Math.round(w/1000)+'s','var(--bad)');
+ if(Date.now()-btLost>300000){alerta('relogio','Relógio sem conexão há mais de 5 minutos. Verifique se o paciente está com o relógio e se o Bluetooth está ligado.',[]);save();render()}
+ setTimeout(()=>{if(btOn)btLigar(bt)},w)}
+async function ligarRelogio(todos){if(!navigator.bluetooth)return toast('Bluetooth não disponível. Use o Chrome no Android.');
+ try{bt=await navigator.bluetooth.requestDevice(todos===true?{acceptAllDevices:true,optionalServices:['heart_rate','blood_pressure','battery_service']}:{filters:[{services:['heart_rate']}],optionalServices:['blood_pressure','battery_service']});
+  bt.addEventListener('gattserverdisconnected',btFalha);btOn=true;S.btNome=bt.name||'';save();btLigar(bt);
+  try{navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+ }catch(e){toast(e&&e.name=='NotFoundError'?'Nenhum relógio escolhido. Toque em "Listar todos os dispositivos" e escolha o seu.':'Não foi possível conectar. Deixe o relógio perto do celular e tente de novo.')}}
+function desligarRelogio(){btOn=false;try{bt&&bt.gatt.disconnect()}catch(e){}btSt('⚪ Desligado','var(--mut)');$('btBat').textContent=''}
+try{navigator.bluetooth&&navigator.bluetooth.getDevices&&navigator.bluetooth.getDevices().then(l=>{const d=l.find(x=>x.name==S.btNome);if(d){bt=d;bt.addEventListener('gattserverdisconnected',btFalha);btOn=true;btLigar(bt)}}).catch(()=>{})}catch(e){}
+
+/* painel */
+function resolver(id){const a=S.al.find(x=>x.id==id);if(a)a.ok=1;save();render()}
+function marcar(esp,id){const a=S.al.find(x=>x.id==id),mot=a?a.m:'Consulta de rotina';
+ S.con.unshift({id:Date.now(),esp,mot,st:'Pendente',t:Date.now()});save();render();falar('Pedido de consulta com o '+esp+' enviado. Toque em enviar no WhatsApp para avisar o responsável.');
+ window.open(wa('📅 *PEDIDO DE CONSULTA*\n\n👤 Paciente: '+(S.cfg.pac||'não informado')+'\n🩺 Marcar com: '+esp+'\n📌 Motivo: '+mot+'\n\nPor favor, agende a consulta e avise a família da data e do horário.'),'_blank')}
+function stCon(id,st){const c=S.con.find(x=>x.id==id);if(c)c.st=st;save();render()}
+function render(){
+ $('nomePac').textContent=S.cfg.pac||'Monitor de Saúde';
+ const ab=S.al.filter(a=>!a.ok);
+ if((ab.length>0)!==parK){parK=ab.length>0;parBanner()}
+ $('stat').className='card '+(ab.length?'bad':'ok');$('stat').textContent=ab.length?'🚨 '+ab.length+' alerta(s) ativo(s)':'✅ Tudo dentro dos parâmetros';
+ $('ult').innerHTML=['FC','PA','Glicemia','Sono'].map(t=>{const m=[...S.med].reverse().find(x=>x.tipo==t);return '<div class="mini '+(m?(m.fora?'bad':'ok'):'')+'"><b>'+(m?(t=='PA'?m.v+'/'+m.v2:m.v):'—')+'</b><small>'+({FC:'bpm',PA:'mmHg',Glicemia:'mg/dL',Sono:'h de sono'})[t]+'<br>'+t+'</small></div>'}).join('');
+ $('als').innerHTML=ab.map(a=>'<div class="al"><b>'+esc(a.m)+'</b><small>'+fmt(a.t)+'</small><a class="btn wa" target="_blank" rel="noopener" href="'+wa(msgAl(a))+'">💬 Avisar responsável no WhatsApp</a>'+(a.e||[]).map(e=>'<button onclick="marcar(\''+e+'\','+a.id+')">📅 Marcar '+e+'</button>').join('')+'<button class="sec" onclick="ouvirAl('+a.id+')">🔊 Ouvir indicação</button><button class="sec" onclick="resolver('+a.id+')">✔ Resolvido</button></div>').join('');
+ $('cons').innerHTML=S.con.slice(0,8).map(c=>'<div class="it"><b>'+esc(c.esp)+'</b> — '+esc(c.st)+'<br><small>'+fmt(c.t)+' · '+esc(c.mot)+'</small>'+(c.st=='Pendente'?'<div class="row"><button style="background:var(--ok)" onclick="stCon('+c.id+',\'Confirmada\')">Confirmar</button><button class="sec" onclick="stCon('+c.id+',\'Cancelada\')">Cancelar</button></div>':'')+'</div>').join('');
+ const velho=!S.neuro||(Date.now()-new Date(S.neuro))>365*864e5;
+ $('neuro').innerHTML=velho?'<div class="it">🧠 Sem exame neurológico/Alzheimer registrado nos últimos 12 meses. Considere marcar consulta com o <b>Doutor Neurologista</b>.<button class="sec" onclick="ouvirNeuro()">🔊 Ouvir</button></div>':'';
+ $('hist').innerHTML=[...S.med].reverse().slice(0,10).map(m=>'<div class="it" style="border-left:4px solid '+(m.fora?'var(--bad)':'var(--ok)')+'">'+fmt(m.t)+' · <b>'+m.tipo+'</b> '+(m.tipo=='PA'?m.v+'/'+m.v2:m.v+(m.tipo=='Sono'?' h':''))+'</div>').join('')||'<small>Sem medições.</small>';
+ graf()}
+function csv(){if(!S.med.length)return toast('Sem dados');const l=[['Data/Hora','Sinal','Valor','Valor2','Fora']].concat(S.med.map(m=>[new Date(m.t).toLocaleString('pt-BR'),m.tipo,m.v,m.v2||'',m.fora?'sim':'não']));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+l.map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='sinais-vitais.csv';a.click()}
+let gs='FC';
+$('chips').onclick=e=>{if(!e.target.dataset.s)return;document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');gs=e.target.dataset.s;graf()};
+const cor=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function graf(){const c=$('g'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);const d=S.med.filter(m=>m.tipo==gs).slice(-40);
+ if(!d.length){x.fillStyle=cor('--mut');x.font='16px system-ui';x.textAlign='center';x.fillText('Sem medições ainda',W/2,H/2);return}
+ const C=S.cfg,lim=gs=='FC'?[C.fcMin,C.fcMax]:gs=='PA'?[C.pasMin,C.pasMax]:gs=='Sono'?[C.sonoMin||7,9]:[C.glMin,C.glMax],vs=d.map(m=>m.v),mn=Math.min(...vs,lim[0])-5,mx=Math.max(...vs,lim[1])+5;
+ const X=i=>40+(d.length>1?i*(W-55)/(d.length-1):(W-55)/2),Y=v=>H-20-(v-mn)/(mx-mn)*(H-40);
+ x.setLineDash([6,5]);x.strokeStyle=cor('--warn');x.lineWidth=1;lim.forEach(l=>{x.beginPath();x.moveTo(40,Y(l));x.lineTo(W-10,Y(l));x.stroke()});x.setLineDash([]);
+ x.strokeStyle=cor('--ac');x.lineWidth=2;x.beginPath();d.forEach((m,i)=>i?x.lineTo(X(i),Y(m.v)):x.moveTo(X(i),Y(m.v)));x.stroke();
+ d.forEach((m,i)=>{x.fillStyle=m.fora?cor('--bad'):cor('--ok');x.beginPath();x.arc(X(i),Y(m.v),5,0,7);x.fill()});
+ x.fillStyle=cor('--mut');x.font='12px system-ui';x.textAlign='right';x.fillText(Math.round(mx),34,14);x.fillText(Math.round(mn),34,H-18)}
+
+/* exames (IndexedDB) */
+const dbp=new Promise((ok,no)=>{try{const q=indexedDB.open('cv',1);q.onupgradeneeded=()=>q.result.createObjectStore('ex',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no()}catch(e){no()}});
+async function dbx(m,f){const d=await dbp;return new Promise(r=>{const t=d.transaction('ex',m),o=f(t.objectStore('ex'));t.oncomplete=()=>r(o&&o.result)})}
+async function addEx(){const f=$('eArq').files[0],data=$('eData').value;if(!f||!data)return toast('Escolha o arquivo e a data');
+ try{await dbx('readwrite',s=>s.put({id:Date.now(),cat:$('eCat').value,data,obs:$('eObs').value,nome:f.name,blob:f}))}catch(e){return toast('Não foi possível salvar o arquivo')}
+ $('eArq').value='';$('eObs').value='';toast('Exame salvo');listEx()}
+async function delEx(id){if(!confirm('Apagar este exame?'))return;await dbx('readwrite',s=>s.delete(id));listEx()}
+let urls=[];
+async function listEx(){let l=[];try{l=await dbx('readonly',s=>s.getAll())||[]}catch(e){}
+ urls.forEach(URL.revokeObjectURL);urls=[];l.sort((a,b)=>b.data.localeCompare(a.data));
+ const n=l.find(e=>e.cat.startsWith('Alz'));S.neuro=n?n.data:'';save();
+ $('exs').innerHTML=l.map(e=>{const u=URL.createObjectURL(e.blob);urls.push(u);return '<div class="it"><b>'+esc(e.cat)+'</b> · '+e.data.split('-').reverse().join('/')+'<br>'+esc(e.obs)+'<br><a href="'+u+'" target="_blank">Abrir '+esc(e.nome)+'</a> · <a href="#" onclick="delEx('+e.id+');return false">apagar</a><div class="row" style="margin-top:6px"><select id="sd'+e.id+'">'+drOpts()+'</select><button style="margin:3px 0 0" onclick="shareEx('+e.id+')">📤 Compartilhar</button></div></div>'}).join('')||'<small>Nenhum exame guardado.</small>';
+ $('neuro')&&render()}
+
+/* sensores de banheiro */
+const BAN=[['b1','Banheiro 1'],['b2','Banheiro 2']];
+function mov(id){const s=S.sens[id]=S.sens[id]||{url:'',ev:[]};s.ev.push(Date.now());s.ev=s.ev.slice(-100);save();chkBan();rSens()}
+function sessao(id){const ev=(S.sens[id]||{ev:[]}).ev;if(!ev.length)return null;let i=ev.length-1;while(i>0&&ev[i]-ev[i-1]<=180000)i--;return{ini:ev[i],fim:ev[ev.length-1]}}
+function chkBan(){BAN.forEach(([id,n])=>{const s=sessao(id);if(!s||Date.now()-s.fim>180000)return;const min=(s.fim-s.ini)/60000;
+ if(min>=S.cfg.banMin){alerta('ban'+id,'🚿 '+n+': movimento contínuo há '+Math.round(min)+' min — possível mal-estar ou queda',['Doutor Clínico Geral']);save();render()}})}
+function setSensUrl(id,v){S.sens[id]=S.sens[id]||{ev:[]};S.sens[id].url=v;save()}
+function rSens(){$('sens').innerHTML=BAN.map(([id,n])=>{const s=sessao(id),u=(S.sens[id]||{}).url||'';return '<div class="it"><b>'+n+'</b><br><small>'+(s?'Último movimento: '+fmt(s.fim)+(Date.now()-s.fim<180000?' · em uso há '+Math.round((s.fim-s.ini)/60000)+' min':''):'Sem registros')+'</small><label>URL do sensor (opcional, devolve {"movimento":true})</label><input value="'+esc(u)+'" onchange="setSensUrl(\''+id+'\',this.value)" placeholder="http://192.168.0.20/sensor"><button class="sec" onclick="mov(\''+id+'\')">Testar: registrar movimento</button></div>'}).join('')}
+setInterval(()=>BAN.forEach(([id])=>{const u=(S.sens[id]||{}).url;if(u)fetch(u).then(r=>r.json()).then(j=>{if(j&&j.movimento)mov(id)}).catch(()=>{})}),15000);
+setInterval(()=>{chkBan();$('hora').textContent=new Date().toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})},30000);
+
+/* ===== CÂMERAS (go2rtc) ===== */
+const CAMS=[['sala','🛋️ Sala'],['cozinha','🍳 Cozinha'],['quarto','🛏️ Quarto'],['corredor','🚶 Corredor']];
+function g2rBase(){return String(S.cfg.g2r||'http://127.0.0.1:1984').trim().replace(/\/+$/,'')}
+function streamUrlFrom(k){
+  let u=String((S.cam&&S.cam[k])||'').trim();
+  const inputs=document.querySelectorAll('#cams input');
+  const idx=CAMS.findIndex(x=>x[0]==k);
+  if(idx>=0&&inputs[idx]&&inputs[idx].value.trim()){
+    u=inputs[idx].value.trim();
+    S.cam[k]=u; save();
+  }
+  if(!u) u=k;
+  if(!/^https?:\/\//i.test(u)){
+    if(/^[^\/\s]+:\d+/.test(u)) u='http://'+u;
+    else u=g2rBase()+'/stream.html?src='+encodeURIComponent(u);
+  }
+  u=u.replace(/([?&])mode=[^&]*/gi,'$1').replace(/[?&]$/,'');
+  return u;
+}
+function abrirCam(){
+  if($('pin').value!==S.cfg.pin){$('pin').value='';return toast('PIN incorreto')}
+  $('pin').value='';$('camLock').style.display='none';$('camBox').style.display='block';
+  $('cams').innerHTML=CAMS.map(([k,n])=>'<label>'+n+'</label><div class="row"><input id="cam_'+k+'" value="'+esc(S.cam[k]||'')+'" placeholder="Vazio usa: '+k+'" oninput="S.cam[\''+k+'\']=this.value;save()"><button style="margin:3px 0 0" onclick="ver(\''+k+'\')">Ver</button></div>').join('')
+    +'<button class="sec" onclick="S.cam={};save();abrirCam();toast(\'URLs das câmeras limpas\')">🧹 Limpar URLs salvas</button>';
+}
+function ver(k){
+  let src=streamUrlFrom(k);
+  /* No iPhone, incorporar o HLS diretamente no elemento <video>.
+     O player stream.html do go2rtc pode abrir fora do quadro em alguns Safari. */
+  const go2rtcPage=src.match(/^(https?:\/\/[^?#]+)\/stream\.html\?src=([^&]+)/i);
+  if(go2rtcPage){
+    let nomeStream=go2rtcPage[2];
+    try{nomeStream=decodeURIComponent(nomeStream)}catch(e){}
+    src=go2rtcPage[1]+'/api/stream.m3u8?src='+encodeURIComponent(nomeStream);
+  }
+  const cv=$('cv'); if(!cv) return;
+  cv.style.position='relative';
+  const isHttpsPage=location.protocol==='https:';
+  const isHttpStream=/^http:\/\//i.test(src);
+  const mixedWarning=(isHttpsPage&&isHttpStream)?'<div style="padding:8px;color:#ffd166;background:#332600;font-size:12px">Atenção: esta página está em HTTPS, mas o vídeo está em HTTP. O Safari pode bloquear conteúdo misto. Configure o endereço HTTPS do Tailscale Serve em Ajustes.</div>':'';
+  if(/\.(m3u8|mp4)(\?|$)/i.test(src)){
+    cv.innerHTML='<div style="width:100%;height:100%;display:flex;flex-direction:column;background:#000;justify-content:center">'+mixedWarning+'<video id="camVideo" src="'+esc(src)+'" autoplay muted controls playsinline webkit-playsinline="true" preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video><div id="camStatus" style="padding:5px 8px;color:#fff;background:#222;font-size:12px">Carregando vídeo… Se não iniciar, toque em ▶︎.</div></div>';
+    const v=$('camVideo'),st=$('camStatus');
+    v.addEventListener('loadedmetadata',()=>{st.textContent='Vídeo carregado. Toque em ▶︎ se a reprodução não iniciar automaticamente.'});
+    v.addEventListener('playing',()=>{st.textContent='Transmitindo ao vivo.'});
+    v.addEventListener('error',()=>{const e=v.error;st.textContent='Não foi possível reproduzir ('+(e?'erro '+e.code:'erro desconhecido')+'). Confira HTTPS, conexão Tailscale e URL HLS.'});
+    /* Android/Chrome e outros sem HLS nativo: usa hls.js como reserva */
+    if(/\.m3u8(\?|$)/i.test(src)){
+      const useJs=()=>{if(v._h)return;const go=()=>{if(window.Hls&&Hls.isSupported()){v._h=new Hls({lowLatencyMode:true});v._h.loadSource(src);v._h.attachMedia(v);const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{st.textContent='Este navegador não reproduz este vídeo. Use o Chrome (Android) ou o Safari (iPhone).'}};
+        if(window.Hls)go();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';sc.onload=go;sc.onerror=()=>{st.textContent='Não foi possível carregar o player de vídeo. Verifique a internet.'};document.head.appendChild(sc)}};
+      if(!v.canPlayType('application/vnd.apple.mpegurl')){v.removeAttribute('src');useJs()}
+      else v.addEventListener('error',useJs,{once:true});
+    }
+    const play=v.play(); if(play&&play.catch) play.catch(()=>{st.textContent='Toque no botão ▶︎ do vídeo para iniciar.'});
+  }else if(/\.mjpeg|mjpeg/i.test(src)){
+    cv.innerHTML=mixedWarning+'<img src="'+esc(src)+'" alt="câmera" style="width:100%;height:100%;object-fit:contain;background:#000">';
+  }else{
+    cv.innerHTML=mixedWarning+'<iframe src="'+esc(src)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>'
+      +'<a href="'+esc(src)+'" target="_blank" rel="noopener" style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;text-decoration:none;z-index:2">Abrir em nova aba</a>';
+  }
+}
+function testarG2R(){window.open(g2rBase()+'/stream.html?src=sala','_blank')}
+function somCam(){
+  if(document.querySelector('#cv iframe')) return toast('Use o controle de som dentro do player do go2rtc');
+  const v=document.querySelector('#cv video');
+  if(!v) return toast('Abra uma câmera com vídeo para controlar o som');
+  v.muted=!v.muted; toast(v.muted?'Som desligado':'Som ligado');
+}
+
+/* escuta de socorro */
+let rec=null,ouvindo=false,mic=null,micT=null;
+const PAL=/socorro|me ajud|preciso de ajuda|me acud|passando mal|\bcaí\b|chama.{0,8}ambul/i;
+function sirene(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='square';g.gain.value=.15;let i=0;o.start();const t=setInterval(()=>{o.frequency.value=i++%2?600:900;if(i>12){clearInterval(t);o.stop();c.close()}},350)}catch(e){}}
+function sos(txt){alerta('socorro','🆘 Possível pedido de socorro'+(txt?': "'+txt+'"':' (barulho forte)'),['Doutor Clínico Geral']);save();render();
+ const a=S.al.find(x=>x.tipo=='socorro'&&!x.ok);if(!a)return;
+ $('sosMsg').textContent=a.m;$('sosWa').href=wa(msgAl(a)+'\n🆘 Verifique o paciente imediatamente.');$('sos').style.display='flex';sirene();setTimeout(()=>falar('Atenção! Possível pedido de socorro. Verifique o paciente agora. Se necessário, ligue para o SAMU, um nove dois.'),4500);navigator.vibrate&&navigator.vibrate([500,200,500,200,500])}
+async function escuta(){
+ if(ouvindo)return parar();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  const c=new(window.AudioContext||window.webkitAudioContext)(),an=c.createAnalyser();an.fftSize=512;c.createMediaStreamSource(st).connect(an);
+  const d=new Uint8Array(an.fftSize);let f=0;mic={st,c};
+  micT=setInterval(()=>{an.getByteTimeDomainData(d);let m=0;d.forEach(v=>m=Math.max(m,Math.abs(v-128)));$('nivel').style.width=Math.min(100,m*100/128)+'%';
+   if($('ruido').checked&&m>110){if(++f>=3){f=0;sos('')}}else f=0},200)
+ }catch(e){return toast('Permita o microfone para ouvir pedidos de socorro')}
+ ouvindo=true;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(PAL.test(t))sos(t.trim())}};
+  rec.onend=()=>{if(ouvindo)try{rec.start()}catch(e){}};rec.onerror=()=>{};try{rec.start()}catch(e){}}
+ else toast('Este navegador não reconhece fala; só o alerta por barulho forte funciona.');
+ $('btnEsc').textContent='⏹ Parar escuta';$('stEsc').textContent='🟢 Ouvindo…';
+ try{navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
+function parar(){ouvindo=false;try{rec&&rec.stop()}catch(e){}clearInterval(micT);if(mic){mic.st.getTracks().forEach(t=>t.stop());mic.c.close();mic=null}
+ $('btnEsc').textContent='🎙️ Ativar escuta';$('stEsc').textContent='Desligada';$('nivel').style.width=0}
+
+/* FreeStyle Libre 2 via Nightscout */
+const TEND={DoubleUp:'subindo rápido',SingleUp:'subindo',FortyFiveUp:'subindo devagar',Flat:'estável',FortyFiveDown:'caindo devagar',SingleDown:'caindo',DoubleDown:'caindo rápido'};
+async function libre(manual){const c=S.cfg;
+ if(!c.nsUrl){if(manual)toast('Informe o endereço do Nightscout em Ajustes');return}
+ try{const u=c.nsUrl.replace(/\/+$/,'')+'/api/v1/entries.json?count=3'+(c.nsTok?'&token='+encodeURIComponent(c.nsTok):'');
+  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();let n=0,ult=null;
+  j.sort((a,b)=>(a.date||0)-(b.date||0)).forEach(e=>{const t=e.date||Date.parse(e.dateString);if(!e.sgv||!t)return;ult=e;if(t<=(S.libre||0))return;S.libre=t;n++;
+   const a=aval('Glicemia',e.sgv),td=TEND[e.direction]?' (tendência: '+TEND[e.direction]+')':'';
+   S.med.push({t,tipo:'Glicemia',v:e.sgv,fora:!!a.m,src:'Libre'});if(a.m)alerta('Glicemia',a.m+td,a.e)});
+  S.med.sort((a,b)=>a.t-b.t);S.med=S.med.slice(-500);
+  if(ult){$('libV').textContent=ult.sgv;$('libSt').textContent='mg/dL · '+fmt(ult.date||Date.parse(ult.dateString))+(TEND[ult.direction]?' · '+TEND[ult.direction]:'')}
+  if(S.libre&&Date.now()-S.libre>1800000)alerta('libre','Sem leitura do sensor de glicose há mais de 30 minutos. Verifique o sensor e o celular do paciente.',[]);
+  save();render();if(manual)toast(n?n+' leitura(s) nova(s)':'Sem leituras novas')
+ }catch(e){if(manual)toast('Não consegui ler o Nightscout. Confira o endereço e o token.')}}
+setInterval(()=>libre(false),120000);
+
+/* importar valores por link */
+function importaUrl(){const h=location.hash.slice(1);if(!/(^|&)(fc|pas|gl|sono)=/.test(h))return;const q=new URLSearchParams(h),so=+new URLSearchParams(h).get('sono'),qs=+new URLSearchParams(h).get('qs'),fc=+q.get('fc'),pas=+q.get('pas'),pad=+q.get('pad'),gl=+q.get('gl');
+ if(fc>20&&fc<250)add('FC',fc);if(pas>50&&pad>30)add('PA',pas,pad);if(gl>20&&gl<800)add('Glicemia',gl);if(so>0&&so<=16)salvarSono(so,qs>=1&&qs<=5?qs:0);
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+addEventListener('hashchange',importaUrl);
+
+/* autorização do responsável (PIN) */
+let autRes=null;
+function autorizar(desc){return new Promise(r=>{autRes=r;$('autTxt').dataset.d=desc;
+ $('autTxt').textContent=(S.cfg.resp||'Responsável')+', confirme que você autoriza o envio de: '+desc+'. Os dados de saúde vão sair deste aparelho.'+(S.cfg.pin==='1234'?' (Troque o PIN padrão em Ajustes.)':'');
+ $('autPin').value='';$('aut').style.display='flex'})}
+function autFim(ok){if(ok&&$('autPin').value!==S.cfg.pin){$('autPin').value='';return toast('PIN incorreto')}
+ $('aut').style.display='none';const r=autRes;autRes=null;S.aut=S.aut||[];S.aut.unshift({t:Date.now(),o:$('autTxt').dataset.d||'',ok});S.aut=S.aut.slice(0,100);save();rAut();if(r)r(ok);if(!ok)toast('Envio cancelado')}
+function rAut(){$('autLog').innerHTML=(S.aut||[]).slice(0,8).map(a=>'<div class="it" style="border-left:4px solid '+(a.ok?'var(--ok)':'var(--bad)')+'">'+fmt(a.t)+' · <b>'+(a.ok?'Autorizado':'Cancelado')+'</b><br><small>'+esc(a.o)+'</small></div>').join('')||'<small>Nenhum envio ainda.</small>'}
+
+/* médicos e compartilhamento de exames */
+const drOpts=()=>'<option value="">Escolher no celular (WhatsApp, e-mail…)</option>'+S.dr.map(d=>'<option value="'+d.id+'">'+esc(d.nome)+' — '+esc(d.esp)+'</option>').join('');
+function rDr(){$('drs').innerHTML=S.dr.map(d=>'<div class="it"><b>'+esc(d.nome)+'</b> — '+esc(d.esp)+'<br><small>'+esc(d.wa||'sem WhatsApp')+(d.email?' · '+esc(d.email):'')+'</small> · <a href="#" onclick="delDr(\''+d.id+'\');return false">remover</a></div>').join('')||'<small>Nenhum médico cadastrado. Cadastre para enviar exames e resumos mais rápido.</small>';$('sdR').innerHTML=drOpts()}
+function addDr(){const n=$('dN').value.trim();if(!n)return toast('Informe o nome do médico');S.dr.push({id:'d'+Date.now(),nome:n,esp:$('dE').value,wa:$('dW').value.trim(),email:$('dM').value.trim()});['dN','dW','dM'].forEach(i=>$(i).value='');save();rDr();listEx();toast('Médico salvo')}
+function delDr(id){S.dr=S.dr.filter(d=>d.id!=id);save();rDr();listEx()}
+async function shareEx(id){let l=[];try{l=await dbx('readonly',s=>s.getAll())||[]}catch(e){}
+ const e=l.find(x=>x.id==id);if(!e)return;const dr=S.dr.find(d=>d.id==$('sd'+id).value);
+ if(!await autorizar('exame de '+e.cat+' ('+e.data.split('-').reverse().join('/')+') para '+(dr?dr.nome:'um contato escolhido no celular')))return;
+ const msg=(dr?'Olá, '+dr.nome+'. ':'Olá. ')+'Segue o exame de '+e.cat+' ('+e.data.split('-').reverse().join('/')+')'+(e.obs?' — '+e.obs:'')+' do paciente '+(S.cfg.pac||'')+'.';
+ const f=new File([e.blob],e.nome,{type:e.blob.type||'application/octet-stream'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Exame — '+e.cat,text:msg});return}}catch(x){if(x&&x.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(e.blob);a.download=e.nome;a.click();
+ if(dr&&dr.wa)window.open(waN(dr.wa,msg),'_blank');else if(dr&&dr.email)location.href='mailto:'+dr.email+'?subject='+encodeURIComponent('Exame — '+e.cat)+'&body='+encodeURIComponent(msg);
+ toast('Arquivo baixado. Anexe-o na conversa com o médico.')}
+function resumoTxt(){const c=S.cfg,l=['📋 *RESUMO DE SAÚDE*','👤 Paciente: '+(c.pac||'não informado'),''];
+ ['FC','PA','Glicemia','Sono'].forEach(t=>{const d=S.med.filter(m=>m.tipo==t).slice(-5).reverse();if(d.length){l.push('*'+({FC:'Batimentos (bpm)',PA:'Pressão (mmHg)',Glicemia:'Glicemia (mg/dL)',Sono:'Sono (horas por noite)'})[t]+'*');d.forEach(m=>l.push('• '+fmt(m.t)+': '+(t=='PA'?m.v+'/'+m.v2:m.v)+(m.fora?' ⚠️ fora do limite':'')));l.push('')}});
+ l.push('Limites do paciente: batimentos '+c.fcMin+'–'+c.fcMax+' bpm; pressão até '+c.pasMax+'/'+c.padMax+' mmHg; glicemia '+c.glMin+'–'+c.glMax+' mg/dL.');return l.join('\n')}
+async function shareResumo(){const dr=S.dr.find(d=>d.id==$('sdR').value),t=(dr?'Olá, '+dr.nome+'.\n\n':'')+resumoTxt();
+ if(!await autorizar('resumo das medições para '+(dr?dr.nome:'um contato escolhido no celular')))return;
+ if(navigator.share){try{await navigator.share({title:'Resumo de saúde',text:t});return}catch(x){if(x&&x.name=='AbortError')return}}
+ window.open(dr&&dr.wa?waN(dr.wa,t):wa(t),'_blank')}
+
+/* temas */
+const TEMAS={verde:['#0f8b8d','Verde-água'],azul:['#2563eb','Azul'],roxo:['#7c3aed','Roxo'],laranja:['#c2410c','Laranja'],rosa:['#be185d','Rosa'],agressivo:['#ff2a2a','Agressivo']};
+function aplicaTema(){const h=document.documentElement,t=TEMAS[S.tema]?S.tema:'verde';h.dataset.tema=t;if(S.modo&&S.modo!='auto')h.dataset.modo=S.modo;else delete h.dataset.modo;
+ $('swatches').innerHTML=Object.entries(TEMAS).map(([k,[c,n]])=>'<button title="'+n+'" aria-label="'+n+'" onclick="setTema(\''+k+'\')" style="width:46px;height:46px;border-radius:50%;margin:0;padding:0;background:'+c+';border:4px solid '+(t==k?'var(--txt)':'transparent')+'"></button>').join('');
+ $('modoSel').value=S.modo||'auto';document.querySelector('meta[name=theme-color]').content=TEMAS[t][0];graf()}
+function setTema(t,m){if(t)S.tema=t;if(m)S.modo=m;save();aplicaTema()}
+
+/* app instalável (PWA) */
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('btnInst').style.display='block'});
+function instalar(){if(ip){ip.prompt();ip=null;$('btnInst').style.display='none'}}
+
+/* sons dos avisos de remédio */
+let actx=null;
+function bipes(tipo){if(tipo==='nenhum')return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==='suspended')c.resume();
+ const P={suave:[[660,0,.3],[880,.4,.3],[660,.8,.3]],forte:[[880,0,.2],[880,.3,.2],[880,.6,.2],[880,.9,.2],[880,1.2,.2]],sirene:[[600,0,.35],[900,.4,.35],[600,.8,.35],[900,1.2,.35],[600,1.6,.35],[900,2,.35]]}[tipo]||[],v=tipo==='suave'?.25:.5;
+ P.forEach(([f,t,d])=>{const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=tipo==='suave'?'sine':'square';o.frequency.value=f;o.connect(g);g.connect(c.destination);
+  g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.03);g.gain.setValueAtTime(v,T+d-.05);g.gain.linearRampToValueAtTime(0,T+d);o.start(T);o.stop(T+d+.02)})}catch(e){}}
+
+/* remédios e horários */
+const hojeS=()=>new Date().toLocaleDateString('sv-SE'),hm=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const hhmm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function doses(){const d=hojeS(),l=[];(S.rem||[]).filter(r=>r.ativo!==false).forEach(r=>r.horas.forEach(h=>l.push({k:d+'|'+r.id+'|'+h,r,h})));return l.sort((a,b)=>a.h.localeCompare(b.h))}
+function rRem(){const ag=new Date(),min=ag.getHours()*60+ag.getMinutes();let prox=null;
+ $('remHoje').innerHTML=doses().map(x=>{const t=S.tomou[x.k],pul=S.atras[x.k]==2;let st,cor;
+  if(t){st='✔ tomado às '+hhmm(t);cor='var(--ok)'}else if(pul){st='horário já tinha passado quando foi cadastrado';cor='var(--mut)'}else if(min>hm(x.h)+30){st='⚠️ atrasado';cor='var(--bad)'}else if(min>=hm(x.h)){st='⏰ na hora de tomar';cor='var(--warn)'}else{st='pendente';cor='var(--mut)'}
+  if(!t&&!pul&&!prox)prox=x;
+  return '<div class="it" style="border-left:4px solid '+cor+'"><b>'+x.h+'</b> · '+esc(x.r.nome)+(x.r.dose?' — '+esc(x.r.dose):'')+(x.r.obs?'<br><small>'+esc(x.r.obs)+'</small>':'')+'<br><small style="color:'+cor+'">'+st+'</small>'+(t||pul?'':'<button style="margin-top:6px" onclick="tomei(\''+x.k+'\')">✔ Já tomei</button>')+'</div>'}).join('')||'<small>Nenhum remédio cadastrado.</small>';
+ $('remLista').innerHTML=(S.rem||[]).map(r=>'<div class="it"><b>'+esc(r.nome)+'</b>'+(r.dose?' — '+esc(r.dose):'')+'<br><small>Horários: '+r.horas.join(', ')+' · Som: '+({suave:'suave',forte:'forte',sirene:'sirene',nenhum:'só voz'})[r.som||'suave']+(r.obs?' · '+esc(r.obs):'')+'</small> · <a href="#" onclick="delRem(\''+r.id+'\');return false">remover</a></div>').join('')||'<small>Nenhum remédio cadastrado.</small>';
+ $('proxRem').innerHTML=prox?'<div class="card"><b>💊 Próximo remédio: '+prox.h+' — '+esc(prox.r.nome)+(prox.r.dose?' ('+esc(prox.r.dose)+')':'')+'</b></div>':''}
+function addRem(){const n=$('rN').value.trim(),hs=($('rH').value.match(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g)||[]).map(h=>h.padStart(5,'0'));
+ if(!n)return toast('Informe o nome do remédio');if(!hs.length)return toast('Informe os horários, ex.: 08:00, 20:00');
+ const id='r'+Date.now(),horas=[...new Set(hs)].sort();S.rem.push({id,nome:n,dose:$('rD').value.trim(),horas,obs:$('rO').value.trim(),som:$('rS').value,ativo:true});
+ const d=hojeS(),ag=new Date(),min=ag.getHours()*60+ag.getMinutes();horas.forEach(h=>{if(hm(h)<=min)S.atras[d+'|'+id+'|'+h]=2});
+ ['rN','rD','rH','rO'].forEach(i=>$(i).value='');$('rS').value='suave';save();rRem();togRem(false);toast('Remédio salvo')}
+function togRem(f){const a=$('remForm'),ab=f===undefined?a.style.display==='none':f;a.style.display=ab?'block':'none';$('remAddBtn').textContent=ab?'✖ Fechar':'➕ Adicionar remédio';if(ab&&f===undefined)$('rN').focus()}
+function delRem(id){if(!confirm('Remover este remédio?'))return;S.rem=S.rem.filter(r=>r.id!=id);save();rRem()}
+function tomei(k){S.tomou[k]=Date.now();S.al.forEach(a=>{if(a.tipo=='rem|'+k)a.ok=1});save();rRem();render();toast('Registrado: remédio tomado')}
+async function lembrar(x){const t='Hora do remédio: '+x.r.nome+(x.r.dose?', '+x.r.dose:'')+'.';navigator.vibrate&&navigator.vibrate([400,200,400]);bipes(x.r.som||'suave');setTimeout(()=>falar(t),x.r.som==='nenhum'?0:2800);toast('💊 '+t);
+ try{if(window.Notification&&Notification.permission==='granted'){const o={body:t,icon:'icon-192.png',tag:x.k},reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();reg?reg.showNotification('💊 Eyer on Health',o):new Notification('💊 Eyer on Health',o)}}catch(e){}}
+function chkRem(){const d=hojeS(),ont=new Date(Date.now()-864e5).toLocaleDateString('sv-SE'),ag=new Date(),min=ag.getHours()*60+ag.getMinutes();
+ [S.tomou,S.lemb,S.atras].forEach(o=>Object.keys(o).forEach(k=>{const kd=k.slice(0,10);if(kd!==d&&kd!==ont)delete o[k]}));
+ doses().forEach(x=>{const m=hm(x.h);if(S.tomou[x.k]||S.atras[x.k]==2)return;
+  if(min>=m&&min<m+30){if(!S.lemb[x.k]){S.lemb[x.k]=Date.now();save();lembrar(x)}else if(Date.now()-S.lemb[x.k]>=300000){S.lemb[x.k]=Date.now();save();bipes(x.r.som||'suave');navigator.vibrate&&navigator.vibrate([300,150,300]);setTimeout(()=>falar('Lembrete: '+x.r.nome+'. Ainda não foi confirmado.'),x.r.som==='nenhum'?0:2800)}}
+  if(min>=m+30&&!S.atras[x.k]){S.atras[x.k]=1;S.lemb[x.k]=1;alerta('rem|'+x.k,'Remédio não confirmado: '+x.r.nome+(x.r.dose?' ('+x.r.dose+')':'')+' das '+x.h,[]);save();render()}});
+ rRem();rVacProx();chkVac()}
+function pedeNotif(){if(!window.Notification)return toast('Este navegador não tem notificações');Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações ativadas':'Notificações bloqueadas'))}
+async function shareRem(){if(!S.rem.length)return toast('Cadastre um remédio primeiro');
+ const t='💊 *LISTA DE MEDICAMENTOS*\n👤 Paciente: '+(S.cfg.pac||'não informado')+'\n\n'+S.rem.map(r=>'• '+r.nome+(r.dose?' — '+r.dose:'')+'\n  Horários: '+r.horas.join(', ')+(r.obs?'\n  '+r.obs:'')).join('\n');
+ if(!await autorizar('lista de medicamentos para um contato escolhido no celular'))return;
+ if(navigator.share){try{await navigator.share({title:'Lista de medicamentos',text:t});return}catch(x){if(x&&x.name=='AbortError')return}}
+ window.open(wa(t),'_blank')}
+setInterval(chkRem,30000);
+
+/* vacinas */
+const VAC=[
+{id:'gripe',n:'Gripe (influenza)',q:'Todo ano, de preferência antes do inverno.',e:'1 dose por ano.',o:'SUS: campanha anual para idosos e grupos prioritários. Rede privada para os demais.',m:12},
+{id:'covid',n:'COVID-19',q:'Siga a orientação atual do Ministério da Saúde e do seu médico.',e:'Reforços conforme o calendário vigente.',o:'Confirme no posto de saúde.',m:0},
+{id:'zoster',n:'Herpes-zóster',q:'Rotina a partir de 50 anos, mesmo para quem já teve a doença.',e:'2 doses, com 2 meses de intervalo.',o:'Rede privada (não está no SUS).',d2:2},
+{id:'pneumo',n:'Pneumocócica (VPC20)',q:'Recomendada para idosos pela SBIm.',e:'Geralmente 1 dose, conforme o histórico.',o:'SUS: a partir de 85 anos e para idosos acamados, hospitalizados ou institucionalizados; pessoas com comorbidades nos CRIE. Rede privada para os demais.',m:0},
+{id:'vsr',n:'VSR (vírus sincicial respiratório)',q:'Rotina acima de 70 anos. Entre 60 e 69 anos, e a partir de 50 com cardiopatia ou pneumopatia, em situação de risco.',e:'1 dose.',o:'Rede privada.',m:0},
+{id:'dt',n:'dT / dTpa (difteria e tétano)',q:'Reforço a cada 10 anos ou quando o esquema está incompleto.',e:'dTpa conforme orientação médica.',o:'SUS: dT gratuita.',m:120},
+{id:'hepb',n:'Hepatite B',q:'Para quem não tem o esquema completo.',e:'Geralmente 3 doses.',o:'SUS: gratuita.',m:0}];
+const dBR=x=>x?x.split('-').reverse().join('/'):'';
+function maisMeses(d,m){const x=new Date(d+'T12:00:00');x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)}
+function vacProx(){const l=[];VAC.forEach(v=>{const r=S.vac[v.id]||{};if(!r.d)return;let p='';if(v.d2){if(!r.d2)p=maisMeses(r.d,v.d2)}else if(v.m)p=maisMeses(r.d,v.m);if(p)l.push({n:v.n+(v.d2?' (2ª dose)':''),d:p})});return l.sort((a,b)=>a.d.localeCompare(b.d))}
+function rVacProx(){const h=hojeS(),lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10),l=vacProx().filter(x=>x.d<=lim).slice(0,3);
+ $('proxVac').innerHTML=l.length?'<div class="card"><h2>💉 Vacinas</h2>'+l.map(x=>'<div class="it" style="border-left:4px solid '+(x.d<=h?'var(--bad)':'var(--warn)')+'"><b>'+esc(x.n)+'</b><br><small>'+(x.d<=h?'Já está na hora: ':'Em breve: ')+dBR(x.d)+'. Combine com o médico ou o posto de saúde.</small></div>').join('')+'</div>':''}
+function rVac(){const h=hojeS();
+ $('vacLista').innerHTML=VAC.map(v=>{const r=S.vac[v.id]||{};let st='Sem registro: converse com o médico ou o posto de saúde.',cor='var(--mut)';
+  if(r.d){let p='';if(v.d2){if(r.d2)st='✔ Esquema registrado ('+dBR(r.d)+' e '+dBR(r.d2)+')';else{p=maisMeses(r.d,v.d2);st='1ª dose em '+dBR(r.d)+'. 2ª dose prevista: '+dBR(p)}}
+   else if(v.m){p=maisMeses(r.d,v.m);st='Última dose: '+dBR(r.d)+'. Próxima: '+dBR(p)}else st='✔ Registrada em '+dBR(r.d);
+   cor=p&&p<=h?'var(--bad)':'var(--ok)'}
+  return '<div class="it" style="border-left:4px solid '+cor+'"><b>'+v.n+'</b><br><small>'+v.q+'</small><br><small><b>Esquema:</b> '+v.e+'</small><br><small><b>Onde:</b> '+v.o+'</small><br><small style="color:'+cor+'">'+st+'</small>'+
+   '<label>Data da última dose</label><input type="date" value="'+(r.d||'')+'" onchange="setVac(\''+v.id+'\',\'d\',this.value)">'+(v.d2?'<label>Data da 2ª dose</label><input type="date" value="'+(r.d2||'')+'" onchange="setVac(\''+v.id+'\',\'d2\',this.value)">':'')+'</div>'}).join('');$('vacOn').checked=!S.vacOff;$('vacUlt').textContent=S.vacAviso?'Último aviso: '+new Date(S.vacAviso).toLocaleDateString('pt-BR')+'. O próximo vem em 7 dias.':'Nenhum aviso ainda.';rVacProx()}
+function vacPend(){const h=hojeS();return VAC.filter(v=>{const r=S.vac[v.id]||{};if(!r.d)return true;let p='';if(v.d2){if(!r.d2)p=maisMeses(r.d,v.d2)}else if(v.m)p=maisMeses(r.d,v.m);return p&&p<=h}).map(v=>v.n)}
+function chkVac(){if(S.vacOff)return;if(!S.vacAviso){S.vacAviso=Date.now();save();return}
+ const l=vacPend();if(!l.length||Date.now()-S.vacAviso<7*864e5)return;S.vacAviso=Date.now();
+ const nomes=l.slice(0,4).join(', ')+(l.length>4?' e mais '+(l.length-4):'');
+ alerta('vacina','Aviso semanal de vacinas: sem registro ou com dose pendente: '+nomes+'. Confira a carteira de vacinação e converse com o médico ou o posto de saúde',['Doutor Clínico Geral']);save();render();rVac()}
+function setVac(id,k,v){S.vac[id]=S.vac[id]||{};S.vac[id][k]=v;save();rVac()}
+
+/* sono */
+const sonoDias=()=>S.med.filter(m=>m.tipo=='Sono').sort((a,b)=>a.dia<b.dia?-1:1);
+const fq=h=>String(Math.round(h*10)/10).replace('.',',');
+function salvarSono(h,q,dia){dia=dia||hojeS();const min=S.cfg.sonoMin||7;
+ S.med=S.med.filter(m=>!(m.tipo=='Sono'&&m.dia==dia));
+ const fora=h<min;S.med.push({t:Date.now(),tipo:'Sono',v:Math.round(h*100)/100,q:q||0,dia,fora});S.med.sort((a,b)=>a.t-b.t);
+ if(fora)alerta('sono','Sono insuficiente: '+fq(h)+' h na última noite (meta mínima '+fq(min)+' h)'+(q&&q<=2?'; qualidade '+({1:'muito ruim',2:'ruim'})[q]:''),['Doutor Clínico Geral','Doutor em Geriatria']);
+ const u=sonoDias().slice(-3);if(u.length==3&&u.every(m=>m.fora)&&new Date(u[2].dia)-new Date(u[0].dia)<=3*864e5)alerta('sono3','Sono abaixo da meta por 3 noites seguidas. Vale conversar com o médico sobre o sono',['Doutor em Geriatria','Doutor Clínico Geral']);
+ save();render();rSono();toast(fora?'⚠️ Sono abaixo da meta':'✔ Sono dentro da meta')}
+function medSono(){let h=parseFloat($('sH').value);const a=$('sA').value,b=$('sB').value;
+ if(!(h>0)&&a&&b){let d=hm(b)-hm(a);if(d<=0)d+=1440;h=d/60}
+ if(!(h>0&&h<=16))return toast('Informe as horas dormidas, ou a hora de dormir e a de acordar');
+ salvarSono(h,+$('sQ').value);['sH','sA','sB'].forEach(i=>$(i).value='')}
+function rSono(){const d=sonoDias(),u=d[d.length-1],min=S.cfg.sonoMin||7,l7=d.filter(m=>(Date.now()-new Date(m.dia+'T12:00:00'))<=7*864e5);
+ $('sonoV').textContent=u?fq(u.v):'—';$('sonoSt').textContent=u?'h · '+(({5:'ótima',4:'boa',3:'regular',2:'ruim',1:'muito ruim'})[u.q]||'sem nota')+' · '+dBR(u.dia):'última noite';
+ $('sonoM').textContent=l7.length?fq(l7.reduce((s,m)=>s+m.v,0)/l7.length):'—';
+ $('sonoNota').textContent=l7.length?'Meta: '+fq(min)+' h por noite. Nos últimos 7 dias: '+l7.filter(m=>m.v<min).length+' de '+l7.length+' noite(s) abaixo da meta.':'Ainda sem registros de sono.'}
+
+/* banner: empresas que colaboram */
+let parI=0,parT=null,parK=null;
+function lerLogo(f){lerLogo.erro='';return new Promise(ok=>{if(!f)return ok('');
+ const desenha=(img,w,h)=>{try{const k=Math.min(1,320/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  const x=c.getContext('2d'),png=/png|webp|svg|gif/i.test(f.type||'');if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(img,0,0,c.width,c.height);const u=png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.85);
+  if(!u||u.length<30){lerLogo.erro='desenhar a imagem (o navegador devolveu vazio)';return ''}return u}catch(e){lerLogo.erro='desenhar a imagem ('+((e&&e.name)||'erro')+')';return ''}};
+ const viaImagem=()=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);ok(desenha(im,im.naturalWidth||320,im.naturalHeight||320))};
+  im.onerror=()=>{URL.revokeObjectURL(u);lerLogo.erro='abrir a imagem (formato '+(f.type||'desconhecido')+')';ok('')};im.src=u};
+ if(typeof createImageBitmap==='function'){createImageBitmap(f).then(b=>{const r=desenha(b,b.width,b.height);if(b.close)b.close();if(r)ok(r);else viaImagem()}).catch(viaImagem)}else viaImagem()})}
+const motivoLogo=f=>'Arquivo '+f.name+' ('+(f.size/1048576).toFixed(1).replace('.',',')+' MB, '+(f.type||'tipo ?')+'). Falhou ao '+(lerLogo.erro||'ler a imagem')+'.';
+async function addPar(){const n=$('pN').value.trim();if(!n)return toast('Informe o nome da empresa');
+ let l=$('pL').value.trim();if(l&&!/^https?:\/\//i.test(l))l='https://'+l;
+ const f=$('pF').files[0];let logo='';
+ if(f){logo=await lerLogo(f);if(!logo)return toast('Não consegui ler a logomarca. '+motivoLogo(f))}
+ S.par.push({id:'p'+Date.now(),nome:n,msg:$('pM').value.trim(),link:l,logo});
+ if(!save()){S.par.pop();return toast('Sem espaço para salvar. Use uma logomarca menor')}
+ ['pN','pM','pL','pF'].forEach(i=>$(i).value='');$('pPrev').innerHTML='';rPar();toast(logo?'Empresa adicionada com a logomarca':'Empresa adicionada (sem logomarca)')}
+let parTroca=null;
+function trocaLogo(id){parTroca=id;$('pTroca').click()}
+async function aplicaTroca(i){const p=S.par.find(x=>x.id==parTroca),f=i.files[0];i.value='';if(!p||!f)return;
+ const u=await lerLogo(f);if(!u)return toast('Não consegui ler a imagem. '+motivoLogo(f));
+ const ant=p.logo;p.logo=u;if(!save()){p.logo=ant;return toast('Sem espaço para salvar. Use uma logomarca menor')}rPar();toast('Logomarca atualizada')}
+async function prevLogo(){const f=$('pF').files[0];if(!f){$('pPrev').innerHTML='';return}
+ $('pPrev').textContent='Lendo a imagem…';const u=await lerLogo(f);
+ $('pPrev').innerHTML=u?'<img src="'+u+'" alt="" style="height:40px;background:#fff;border-radius:6px;padding:3px;border:1px solid var(--bd);vertical-align:middle"> <small>Logomarca pronta</small>':'<small style="color:var(--bad)">Não consegui ler esta imagem. '+esc(motivoLogo(f))+' Tente outra foto ou um PNG/JPG.</small>'}
+function delPar(id){if(!confirm('Remover esta empresa do banner?'))return;S.par=S.par.filter(p=>p.id!=id);save();rPar()}
+function rPar(){$('parLista').innerHTML=S.par.map(p=>'<div class="it">'+(p.logo?'<img src="'+p.logo+'" alt="" style="height:28px;vertical-align:middle;margin-right:8px">':'')+'<b>'+esc(p.nome)+'</b><br><small>'+esc(p.msg)+'</small> · <a href="#" onclick="trocaLogo(\''+p.id+'\');return false">'+(p.logo?'trocar':'adicionar')+' logomarca</a> · <a href="#" onclick="delPar(\''+p.id+'\');return false">remover</a></div>').join('')||'<small>Nenhuma empresa cadastrada.</small>';parBanner()}
+function irParceiros(){const ab=document.querySelector('#nav button[data-t="ajustes"]');if(ab)ab.click();
+ setTimeout(()=>{const c=$('parCard');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.style.outline='3px solid var(--ac)';setTimeout(()=>c.style.outline='',2500)}},80)}
+function parBanner(){const b=$('parBanner'),l=S.par;clearInterval(parT);
+ const base='display:flex;align-items:center;gap:8px;margin-top:10px;min-height:76px;border-radius:22px;background:var(--card);font-size:1rem;overflow:hidden;';
+ if(!l.length){b.innerHTML='<div style="'+base+'padding:12px 18px;border:1px dashed var(--bd);color:var(--mut);cursor:pointer" onclick="irParceiros()"><span>🤝</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:var(--txt)">Empresas que colaboram</b> · espaço para parceiros · toque para cadastrar</span></div>';return}
+ const st='display:inline-flex;align-items:center;gap:12px;padding:0 28px;white-space:nowrap;color:var(--txt);text-decoration:none;border-right:1px solid var(--bd)';
+ const it=p=>{const d=(p.logo?'<img src="'+p.logo+'" alt="" style="height:52px;max-width:150px;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;flex:0 0 auto">':'<span>🤝</span>')+'<b>'+esc(p.nome)+'</b>'+(p.msg?'<span style="color:var(--mut)">'+esc(p.msg)+'</span>':'');
+  return p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer" style="'+st+'">'+d+'</a>':'<span style="'+st+'">'+d+'</span>'};
+ const rep=Math.max(1,Math.ceil(6/l.length)),grupo=Array(rep).fill(l.map(it).join('')).join(''),n=l.length*rep,mask='linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)';
+ b.innerHTML='<div style="'+base+'border:1px solid var(--bd)"><div class="parView" style="flex:1;min-width:0;overflow:hidden;-webkit-mask-image:'+mask+';mask-image:'+mask+'"><div class="parTrack" style="--d:'+(n*6)+'s">'+grupo+grupo+'</div></div><span onclick="irParceiros()" title="Cadastrar empresa" aria-label="Cadastrar empresa" style="flex:0 0 auto;width:42px;height:42px;margin-right:10px;font-size:1.4rem;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer">+</span></div>'}
+
+/* ajustes */
+const F=[['pac','Nome do paciente','text'],['resp','Nome do responsável','text'],['wa','WhatsApp do responsável (DDD+número)','tel'],['pin','PIN do responsável (câmeras e envio de exames)','password'],['fcMin','Batimentos — mínimo (bpm)','number'],['fcMax','Batimentos — máximo (bpm)','number'],['pasMax','Pressão sistólica — máxima','number'],['pasMin','Pressão sistólica — mínima','number'],['padMax','Pressão diastólica — máxima','number'],['glMin','Glicemia — mínima (mg/dL)','number'],['glMax','Glicemia — máxima (mg/dL)','number'],['banMin','Alerta de banheiro após (min)','number'],['sonoMin','Sono — mínimo desejado (horas por noite)','number'],['nsUrl','Nightscout — endereço (https://…) do sensor FreeStyle Libre 2','url'],['nsTok','Nightscout — token de acesso (somente leitura)','password'],['g2r','go2rtc — endereço base (local http://127.0.0.1:1984 ou HTTPS do Tailscale Serve)','url']];
+$('cfgForm').innerHTML=F.map(([k,l,t])=>'<label>'+l+'</label><input id="c_'+k+'" type="'+t+'" value="'+esc(S.cfg[k])+'"'+(t=='number'?' inputmode="decimal"':'')+'>').join('');
+function cfgSave(){S.cfg.voz=$('c_voz').checked;F.forEach(([k,,t])=>{const v=$('c_'+k).value.trim();S.cfg[k]=t=='number'?(+v||DEF.cfg[k]):v});save();render();$('testWa').href=wa('✅ Teste do Eyer on health — alertas de '+(S.cfg.pac||'paciente')+' ativos.');toast('Ajustes salvos');falar('Voz ativada.')}
+$('c_voz').checked=S.cfg.voz!==false;
+$('testWa').href=wa('✅ Teste do Eyer on health — alertas de '+(S.cfg.pac||'paciente')+' ativos.');
+
+render();rDr();rAut();aplicaTema();rVac();rSono();rPar();chkRem();togRem(!S.rem.length);rSens();listEx();libre(false);importaUrl();chkBan();$('hora').textContent=new Date().toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+applyLang();
+</script>
+</body>
+</html>
