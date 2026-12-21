@@ -152,8 +152,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <div class="mini"><b id="libV">—</b><small id="libSt">Não configurado. Veja Ajustes.</small></div>
     <button onclick="libre(true)">Sincronizar agora</button>
     <small>O Libre 2 só conversa com o app oficial da Abbott. O caminho é: sensor → app LibreLink no celular do paciente → LibreLinkUp → ponte Nightscout → este app. Configure o endereço do Nightscout em Ajustes. Sincroniza sozinho a cada 2 minutos.</small></div>
-  <div class="card"><h2>🧪 Glicemia (medidor na pele)</h2><label>mg/dL</label><input id="mGl" type="number" inputmode="numeric"><button onclick="medGl()">Salvar</button></div>
-    <div class="card"><h2>😴 Sono</h2>
+  <div class="card" style="display:none"><h2>💉 Glicemia (medidor na pele)</h2><label>mg/dL</label><input id="mGl" type="number" inputmode="numeric"><button onclick="medGl()">Salvar</button></div>
     <div class="row"><div class="mini"><b id="sonoV">—</b><small id="sonoSt">última noite</small></div><div class="mini"><b id="sonoM">—</b><small>média de 7 dias (h)</small></div></div>
     <div class="row"><div><label>Horas dormidas</label><input id="sH" type="number" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5"></div><div><label>Qualidade</label><select id="sQ"><option value="5">Ótima</option><option value="4">Boa</option><option value="3" selected>Regular</option><option value="2">Ruim</option><option value="1">Muito ruim</option></select></div></div>
     <div class="row"><div><label>Dormiu às</label><input id="sA" type="time"></div><div><label>Acordou às</label><input id="sB" type="time"></div></div>
