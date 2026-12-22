@@ -153,7 +153,101 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <button onclick="libre(true)">Sincronizar agora</button>
     <small>O Libre 2 só conversa com o app oficial da Abbott. O caminho é: sensor → app LibreLink no celular do paciente → LibreLinkUp → ponte Nightscout → este app. Configure o endereço do Nightscout em Ajustes. Sincroniza sozinho a cada 2 minutos.</small></div>
   <div class="card" style="display:none"><h2>💉 Glicemia (medidor na pele)</h2><label>mg/dL</label><input id="mGl" type="number" inputmode="numeric"><button onclick="medGl()">Salvar</button></div>
-   <div class="card"><h2>🌙 Sono</h2>
+   <div class="card">
+  <h2>👤 Paciente e Sensores (Marcas)</h2>
+
+  <label>ID do paciente (ex.: carlos)</label>
+  <input id="eyerPacienteId" type="text" placeholder="carlos"
+         onchange="localStorage.setItem('eyer_paciente_id', this.value); eyerAtualizarMarcas();">
+
+  <div class="row">
+    <label>Accu-Chek (mg/dL) — <span id="eyerAccuVal">—</span></label>
+    <input id="eyerAccu" type="number" inputmode="numeric" placeholder="mg/dL">
+    <button onclick="eyerSalvarMarca('accu','eyerAccu','Accu-Chek')">Salvar</button>
+  </div>
+
+  <div class="row">
+    <label>Sibionics GS1 Eco (mg/dL) — <span id="eyerSibionicsVal">—</span></label>
+    <input id="eyerSibionics" type="number" inputmode="numeric" placeholder="mg/dL">
+    <button onclick="eyerSalvarMarca('sibionics','eyerSibionics','Sibionics GS1 Eco')">Salvar</button>
+  </div>
+
+  <div class="row">
+    <label>Medlevensohn Smart 2.0 (mg/dL) — <span id="eyerMedlevensohnVal">—</span></label>
+    <input id="eyerMedlevensohn" type="number" inputmode="numeric" placeholder="mg/dL">
+    <button onclick="eyerSalvarMarca('medlevensohn','eyerMedlevensohn','Medlevensohn Smart 2.0')">Salvar</button>
+  </div>
+
+  <div class="row">
+    <label>Yuwell Anytime 5 (mg/dL) — <span id="eyerYuwellVal">—</span></label>
+    <input id="eyerYuwell" type="number" inputmode="numeric" placeholder="mg/dL">
+    <button onclick="eyerSalvarMarca('yuwell','eyerYuwell','Yuwell Anytime 5')">Salvar</button>
+  </div>
+
+  <button onclick="eyerAtualizarMarcas()">🔄 Atualizar marcas</button>
+</div>
+
+<script>
+  const EYER_WORKER = 'https://eyer-librelinkup.alejandrocaixapregos.workers.dev';
+
+  async function eyerSalvarMarca(brand, inputId, deviceName) {
+    const paciente = document.getElementById('eyerPacienteId').value.trim() || 'default';
+    const valor = document.getElementById(inputId).value;
+    if (!valor) return alert('Digite o valor em mg/dL');
+
+    const url = `${EYER_WORKER}/api/v1/entries?patient=${encodeURIComponent(paciente)}&brand=${encodeURIComponent(brand)}`;
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify([{
+        sgv: Number(valor),
+        date: Date.now(),
+        direction: 'Flat',
+        device: deviceName
+      }])
+    });
+    alert(`${deviceName} salvo!`);
+    eyerAtualizarMarcas();
+  }
+
+  async function eyerAtualizarMarcas() {
+    const paciente = document.getElementById('eyerPacienteId').value.trim();
+    if (!paciente) return;
+
+    const marcas = [
+      ['accu', 'eyerAccuVal'],
+      ['sibionics', 'eyerSibionicsVal'],
+      ['medlevensohn', 'eyerMedlevensohnVal'],
+      ['yuwell', 'eyerYuwellVal']
+    ];
+
+    for (const [brand, spanId] of marcas) {
+      try {
+        const url = `${EYER_WORKER}/api/v1/entries.json?patient=${encodeURIComponent(paciente)}&brand=${encodeURIComponent(brand)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const el = document.getElementById(spanId);
+        if (data && data.length > 0) {
+          const d = new Date(data[0].date);
+          el.textContent = `${data[0].sgv} (${d.toLocaleTimeString()})`;
+        } else {
+          el.textContent = '—';
+        }
+      } catch (e) {
+        console.log('Erro ao ler', brand, e);
+      }
+    }
+  }
+
+  (function () {
+    const pid = localStorage.getItem('eyer_paciente_id');
+    if (pid) {
+      document.getElementById('eyerPacienteId').value = pid;
+      eyerAtualizarMarcas();
+    }
+  })();
+</script>
+  <div class="card"><h2>🌙 Sono</h2>
   <div class="row"><div class="mini"><b id="sonoV">—</b><small id="sonoSt">última noite</small></div><div class="mini"><b id="sonoM">—</b><small>média de 7 dias (h)</small></div></div>
     <div class="row"><div><label>Horas dormidas</label><input id="sH" type="number" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5"></div><div><label>Qualidade</label><select id="sQ"><option value="5">Ótima</option><option value="4">Boa</option><option value="3" selected>Regular</option><option value="2">Ruim</option><option value="1">Muito ruim</option></select></div></div>
     <div class="row"><div><label>Dormiu às</label><input id="sA" type="time"></div><div><label>Acordou às</label><input id="sB" type="time"></div></div>
