@@ -153,54 +153,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <button onclick="libre(true)">Sincronizar agora</button>
     <small>O Libre 2 só conversa com o app oficial da Abbott. O caminho é: sensor → app LibreLink no celular do paciente → LibreLinkUp → ponte Nightscout → este app. Configure o endereço do Nightscout em Ajustes. Sincroniza sozinho a cada 2 minutos.</small></div>
   <div class="card" style="display:none"><h2>💉 Glicemia (medidor na pele)</h2><label>mg/dL</label><input id="mGl" type="number" inputmode="numeric"><button onclick="medGl()">Salvar</button></div>
-   <div class="card">                           // 156
-  <h2>👤 Paciente e Sensores (Marcas)</h2>   // 157
-                                             // 158
-  <label>Nome do paciente</label>            // 159
-  <input id="eyerPacienteNome" ...           // 160
-         onchange="...">                     // 161
-                                             // 162
-  <div class="row">                          // 163
-    <label>Accu-Chek (mg/dL)</label>         // 164
-    <input id="eyerAccu" ...>                // 165
-    <button ...>Salvar</button>              // 166
-  </div>                                     // 167
-                                             // 168
-  <div class="row">                          // 169
-    <label>Sibionics GS1 Eco (mg/dL)</label> // 170
-    <input ...>                              // 171
-    <button ...>Salvar</button>              // 172
-  </div>                                     // 173
-                                             // 174
-  <div class="row">                          // 175
-    <label>Medlevensohn Smart 2.0 (mg/dL)</label> // 176
-    <input ...>                              // 177
-    <button ...>Salvar</button>              // 178
-  </div>                                     // 179
-                                             // 180
-  <div class="row">                          // 181
-    <label>Yuwell Anytime 5 (mg/dL)</label>  // 182
-    <input ...>                              // 183
-    <button ...>Salvar</button>              // 184
-  </div>                                     // 185
-</div>                                       // 186
-                                             // 187
-<script>                                     // 188
-  (function () {                             // 189
-    const campos = [                         // 190
-      ['eyerPacienteNome', 'eyer_paciente_nome'], // 191
-      ['eyerAccu', 'eyer_accu'],             // 192
-      ['eyerSibionics', 'eyer_sibionics'],   // 193
-      ['eyerMedlevensohn', 'eyer_medlevensohn'], // 194
-      ['eyerYuwell', 'eyer_yuwell']          // 195
-    ];                                       // 196
-    campos.forEach(([id, chave]) => {        // 197
-      const el = document.getElementById(id); // 198
-      const val = localStorage.getItem(chave); // 199
-      if (el && val) el.value = val;         // 200
-    });                                      // 201
-  })();                                      // 202
-</script>                                    // 203
+   <div class="card"><h2>🌙 Sono</h2>
   <div class="row"><div class="mini"><b id="sonoV">—</b><small id="sonoSt">última noite</small></div><div class="mini"><b id="sonoM">—</b><small>média de 7 dias (h)</small></div></div>
     <div class="row"><div><label>Horas dormidas</label><input id="sH" type="number" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5"></div><div><label>Qualidade</label><select id="sQ"><option value="5">Ótima</option><option value="4">Boa</option><option value="3" selected>Regular</option><option value="2">Ruim</option><option value="1">Muito ruim</option></select></div></div>
     <div class="row"><div><label>Dormiu às</label><input id="sA" type="time"></div><div><label>Acordou às</label><input id="sB" type="time"></div></div>
