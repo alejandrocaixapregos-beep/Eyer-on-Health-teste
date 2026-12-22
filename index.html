@@ -247,6 +247,46 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     }
   })();
 </script>
+  <div class="card">
+  <h2>❤️ Batimentos Cardíacos (Apple Watch)</h2>
+  <label>ID do paciente (ex.: carlos)</label>
+  <input id="eyerHrPacienteId" type="text" placeholder="carlos">
+  <button onclick="eyerAtualizarHeartRate()">🔄 Atualizar batimentos</button>
+  <div class="mini">
+    <b>Último batimento:</b> <span id="eyerHeartRateVal">—</span> bpm
+  </div>
+</div>
+
+<script>
+  async function eyerAtualizarHeartRate() {
+    const paciente = document.getElementById('eyerHrPacienteId').value.trim();
+    if (!paciente) return alert('Digite o ID do paciente');
+
+    try {
+      const url = `https://eyer-librelinkup.alejandrocaixapregos.workers.dev/api/v1/heartbeat.json?patient=${encodeURIComponent(paciente)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const el = document.getElementById('eyerHeartRateVal');
+      if (data && data.length > 0) {
+        const d = new Date(data[0].date);
+        el.textContent = `${data[0].bpm} (${d.toLocaleTimeString()})`;
+      } else {
+        el.textContent = '—';
+      }
+    } catch (e) {
+      console.error('Erro ao ler batimentos', e);
+      alert('Erro ao buscar batimentos');
+    }
+  }
+
+  (function () {
+    const pid = localStorage.getItem('eyer_paciente_id');
+    if (pid) {
+      const el = document.getElementById('eyerHrPacienteId');
+      if (el) el.value = pid;
+    }
+  })();
+</script>
   <div class="card"><h2>🌙 Sono</h2>
   <div class="row"><div class="mini"><b id="sonoV">—</b><small id="sonoSt">última noite</small></div><div class="mini"><b id="sonoM">—</b><small>média de 7 dias (h)</small></div></div>
     <div class="row"><div><label>Horas dormidas</label><input id="sH" type="number" step="0.25" inputmode="decimal" placeholder="Ex.: 6,5"></div><div><label>Qualidade</label><select id="sQ"><option value="5">Ótima</option><option value="4">Boa</option><option value="3" selected>Regular</option><option value="2">Ruim</option><option value="1">Muito ruim</option></select></div></div>
