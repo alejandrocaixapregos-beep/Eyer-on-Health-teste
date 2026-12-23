@@ -145,7 +145,9 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <div style="margin-top:8px;font-weight:700" id="btSt">⚪ Desligado</div><small id="btBat"></small>
     <div class="row"><button onclick="ligarRelogio()">🔗 Conectar relógio</button><button class="sec" onclick="desligarRelogio()">Desconectar</button></div><button class="sec" onclick="ligarRelogio(true)">Não achou o relógio? Listar todos os dispositivos</button>
     <small>Conexão Bluetooth ativa: se cair, o app tenta reconectar sozinho e avisa o responsável se ficar mais de 5 minutos sem sinal. Mantenha o app aberto, com a tela acesa, e o relógio perto do celular. Precisa de Chrome no Android e de um relógio com transmissão de batimentos por Bluetooth ativada. Apple Watch: veja a opção de importar pelo app Atalhos (link com #fc=…&amp;pas=…&amp;pad=…).</small></div>
-  <div class="card"><h2>🫀 Batimentos</h2><label>bpm</label><input id="mFc" type="number" inputmode="numeric"><button onclick="medFc()">Salvar</button></div>
+
+  <div class="card"><h2>🫀 Batimentos</h2><label>bpm</label><input id="mFc" type="number" inputmode="numeric" placeholder="Digite para registrar manualmente"><button onclick="medFc()">Salvar</button><small id="fcAutoInfo">Apple Watch: —</small></div>
+
   <div class="card"><h2>🩸 Pressão arterial (do relógio)</h2><div class="row"><div><label>Sistólica</label><input id="mPas" type="number" inputmode="numeric"></div><div><label>Diastólica</label><input id="mPad" type="number" inputmode="numeric"></div></div><button onclick="medPa()">Salvar</button></div>
   <div class="card"><h2>🧪 FreeStyle Libre 2 (automático)</h2>
     <div class="mini"><b id="libV">—</b><small id="libSt">Não configurado. Veja Ajustes.</small></div>
@@ -157,7 +159,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <h2>👤 Paciente e Sensores (Marcas)</h2>
     <label>ID do paciente (ex.: carlos — deixe vazio para "default")</label>
     <input id="eyerPacienteId" type="text" placeholder="default"
-           onchange="localStorage.setItem('eyer_paciente_id', this.value.trim()||'default'); eyerAtualizarMarcas(); eyerAtualizarHeartRate();">
+           onchange="eyerDefinirPaciente(this.value)">
 
     <div class="row">
       <label>Accu-Chek (mg/dL) — <span id="eyerAccuVal">—</span></label>
@@ -186,6 +188,18 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <button onclick="eyerAtualizarMarcas()">🔄 Atualizar marcas</button>
   </div>
 
+  <div class="card">
+    <h2>❤️ Batimentos Cardíacos (Apple Watch)</h2>
+    <label>ID do paciente (deixe vazio para usar "default")</label>
+    <input id="eyerHrPacienteId" type="text" placeholder="default" onchange="eyerDefinirPaciente(this.value)">
+    <button onclick="eyerAtualizarHeartRate(true)">🔄 Atualizar batimentos</button>
+    <div class="mini">
+      <b>Último batimento:</b><br>
+      <span id="eyerHeartRateVal" style="font-size:1.35rem">—</span>
+      <div><small id="eyerHeartRateInfo">Paciente: default</small></div>
+    </div>
+  </div>
+
   <script>
     const EYER_WORKER = 'https://eyer-librelinkup.alejandrocaixapregos.workers.dev';
 
@@ -193,8 +207,20 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
       const a = document.getElementById('eyerPacienteId');
       const b = document.getElementById('eyerHrPacienteId');
       let pid = (a && a.value.trim()) || (b && b.value.trim()) || localStorage.getItem('eyer_paciente_id') || 'default';
-      pid = String(pid).trim() || 'default';
+      pid = String(pid).trim();
+      if (!pid || pid === 'undefined' || pid === 'null') pid = 'default';
       return pid;
+    }
+
+    function eyerDefinirPaciente(valor){
+      const limpo = String(valor || '').trim() || 'default';
+      localStorage.setItem('eyer_paciente_id', limpo);
+      const a = document.getElementById('eyerPacienteId');
+      const b = document.getElementById('eyerHrPacienteId');
+      if (a) a.value = limpo;
+      if (b) b.value = limpo;
+      if (typeof eyerAtualizarMarcas === 'function') eyerAtualizarMarcas();
+      if (typeof eyerAtualizarHeartRate === 'function') eyerAtualizarHeartRate();
     }
 
     async function eyerSalvarMarca(brand, inputId, deviceName) {
@@ -219,14 +245,12 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
 
     async function eyerAtualizarMarcas() {
       const paciente = eyerGetPaciente();
-
       const marcas = [
         ['accu', 'eyerAccuVal'],
         ['sibionics', 'eyerSibionicsVal'],
         ['medlevensohn', 'eyerMedlevensohnVal'],
         ['yuwell', 'eyerYuwellVal']
       ];
-
       for (const [brand, spanId] of marcas) {
         try {
           const url = `${EYER_WORKER}/api/v1/entries.json?patient=${encodeURIComponent(paciente)}&brand=${encodeURIComponent(brand)}`;
@@ -235,7 +259,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
           const el = document.getElementById(spanId);
           if (data && data.length > 0) {
             const d = new Date(data[0].date);
-            el.textContent = `${data[0].sgv} (${d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'})})`;
+            el.textContent = `${data[0].sgv} (${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})`;
           } else {
             el.textContent = '—';
           }
@@ -245,81 +269,72 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
       }
     }
 
-    (function () {
-      const pid = localStorage.getItem('eyer_paciente_id') || 'default';
-      const a = document.getElementById('eyerPacienteId');
-      const b = document.getElementById('eyerHrPacienteId');
-      if (a && !a.value) a.value = pid;
-      if (b && !b.value) b.value = pid;
-      eyerAtualizarMarcas();
-    })();
-  </script>
-
-  <div class="card">
-    <h2>❤️ Batimentos Cardíacos (Apple Watch)</h2>
-    <label>ID do paciente (deixe vazio para usar "default")</label>
-    <input id="eyerHrPacienteId" type="text" placeholder="default" onchange="eyerDefinirPaciente(this.value)">
-    <button onclick="eyerAtualizarHeartRate(true)">🔄 Atualizar batimentos</button>
-    <div class="mini">
-      <b>Último batimento:</b><br>
-      <span id="eyerHeartRateVal" style="font-size:1.35rem">—</span>
-      <div><small id="eyerHeartRateInfo">Paciente: default</small></div>
-    </div>
-  </div>
-
-  <script>
-    function eyerDefinirPaciente(valor) {
-      const limpo = String(valor || '').trim() || 'default';
-      localStorage.setItem('eyer_paciente_id', limpo);
-      const hInp = document.getElementById('eyerHrPacienteId');
-      const bInp = document.getElementById('eyerPacienteId');
-      if (hInp) hInp.value = limpo;
-      if (bInp) bInp.value = limpo;
-      if (typeof eyerAtualizarMarcas === 'function') eyerAtualizarMarcas();
-      eyerAtualizarHeartRate();
-    }
+    let ultimoHeartbeatTs = 0;
 
     async function eyerAtualizarHeartRate(manual) {
       const paciente = eyerGetPaciente();
       const el = document.getElementById('eyerHeartRateVal');
       const info = document.getElementById('eyerHeartRateInfo');
-      if (el) el.textContent = '...';
-      if (info) info.textContent = 'Buscando batimentos para "' + paciente + '"...';
+      const auto = document.getElementById('fcAutoInfo');
+      if (manual && el) el.textContent = '...';
+      if (manual && info) info.textContent = 'Buscando batimentos para "' + paciente + '"...';
 
       try {
-        const url = `https://eyer-librelinkup.alejandrocaixapregos.workers.dev/api/v1/heartbeat.json?patient=${encodeURIComponent(paciente)}`;
+        const url = `${EYER_WORKER}/api/v1/heartbeat.json?patient=${encodeURIComponent(paciente)}`;
         const res = await fetch(url);
         const data = await res.json();
         const lista = Array.isArray(data) ? data : (data && data.bpm != null ? [data] : []);
 
         if (lista.length > 0) {
           const reg = lista[0];
-          const bpm = reg.bpm ?? reg.heart_rate ?? reg.value ?? reg.fc;
-          const d = new Date(reg.date);
+          const bpm = Number(reg.bpm ?? reg.heart_rate ?? reg.value ?? reg.fc);
+          const t = Number(reg.date) || Date.now();
+          const d = new Date(t);
           const hora = isNaN(d) ? '' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
           if (el) el.textContent = `${bpm} bpm` + (hora ? ` (${hora})` : '');
           if (info) info.textContent = `Paciente: ${paciente} · Fonte: ${reg.source || 'Apple Watch'}`;
+          if (auto) auto.textContent = `Apple Watch (${paciente}): ${bpm} bpm às ${hora}`;
+
+          // Atualiza mini-card do smartwatch no topo
+          const bpmBox = document.getElementById('bpm');
+          if (bpmBox) bpmBox.textContent = bpm;
+
+          // Sincroniza com o histórico local (Painel e gráfico) sem duplicar
+          if (bpm > 20 && bpm < 250 && t > ultimoHeartbeatTs && typeof S !== 'undefined' && Array.isArray(S.med)) {
+            const jaTem = S.med.some(m => m.tipo === 'FC' && Math.abs(m.t - t) < 60000);
+            if (!jaTem) {
+              ultimoHeartbeatTs = t;
+              const r = (typeof aval === 'function') ? aval('FC', bpm) : {m:'',e:[]};
+              S.med.push({ t: t, tipo: 'FC', v: bpm, fora: !!r.m, src: reg.source || 'Apple Watch' });
+              S.med.sort((a,b) => a.t - b.t);
+              if (typeof save === 'function') save();
+              if (r.m && typeof alerta === 'function') alerta('FC', r.m, r.e);
+              if (typeof render === 'function') render();
+            }
+          }
         } else {
-          if (el) el.textContent = '—';
-          if (info) info.textContent = `Sem registros para "${paciente}". Rode o atalho no iPhone.`;
+          if (manual && el) el.textContent = '—';
+          if (manual && info) info.textContent = `Sem registros para "${paciente}". Rode o atalho no iPhone.`;
         }
       } catch (e) {
         console.error('Erro ao ler batimentos', e);
-        if (el) el.textContent = '—';
-        if (info) info.textContent = 'Erro ao buscar batimentos.';
+        if (manual && el) el.textContent = '—';
+        if (manual && info) info.textContent = 'Erro ao buscar batimentos.';
         if (manual) alert('Erro ao buscar batimentos');
       }
     }
 
     (function () {
-      const pid = localStorage.getItem('eyer_paciente_id') || 'default';
-      const hInp = document.getElementById('eyerHrPacienteId');
-      const bInp = document.getElementById('eyerPacienteId');
-      if (hInp && !hInp.value) hInp.value = pid;
-      if (bInp && !bInp.value) bInp.value = pid;
+      const pid = (localStorage.getItem('eyer_paciente_id') || 'default').trim() || 'default';
+      const a = document.getElementById('eyerPacienteId');
+      const b = document.getElementById('eyerHrPacienteId');
+      if (a && !a.value) a.value = pid;
+      if (b && !b.value) b.value = pid;
 
-      setTimeout(function () { eyerAtualizarHeartRate(); }, 700);
-      setInterval(function () { eyerAtualizarHeartRate(); }, 120000);
+      eyerAtualizarMarcas();
+      setTimeout(() => eyerAtualizarHeartRate(), 800);
+      setInterval(() => eyerAtualizarHeartRate(), 120000);
     })();
   </script>
 
@@ -429,7 +444,6 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
 </nav>
 
 <script>
-/* Navegacao independente do restante do aplicativo: compatibilidade Safari iPhone */
 (function(){
   var menu=document.getElementById('nav');
   if(!menu) return;
@@ -971,7 +985,8 @@ function salvarSono(h,q,dia){dia=dia||hojeS();const min=S.cfg.sonoMin||7;
  S.med.push({t:Date.now(),tipo:'Sono',v:h,q:q||0,dia:dia,fora:h<min});
  if(h<min)alerta('Sono','Sono curto: '+fq(h)+' h (mínimo '+min+' h)',[]);
  S.med.sort((a,b)=>a.t-b.t);S.med=S.med.slice(-500);save();render();
- $('sonoV').textContent=fq(h)+'h';$('sonoSt').textContent='última noite'+(q?' · qualidade '+q+'/5':'');
+ const elV=$('sonoV'),elSt=$('sonoSt');
+ if(elV)elV.textContent=fq(h)+'h';if(elSt)elSt.textContent='última noite'+(q?' · qualidade '+q+'/5':'');
 }
 function medSono(){
  let h=parseFloat($('sH').value);
@@ -983,13 +998,13 @@ function medSono(){
 }
 function rSono(){
  const dias=sonoDias();const ult=dias[dias.length-1];
- if(ult){$('sonoV').textContent=fq(ult.v)+'h';$('sonoSt').textContent='última noite'+(ult.q?' · qual. '+ult.q:'')}
- const sem=dias.slice(-7);if(sem.length){const m=sem.reduce((s,x)=>s+x.v,0)/sem.length;$('sonoM').textContent=fq(m)}
+ if(ult){const elV=$('sonoV'),elSt=$('sonoSt');if(elV)elV.textContent=fq(ult.v)+'h';if(elSt)elSt.textContent='última noite'+(ult.q?' · qual. '+ult.q:'')}
+ const sem=dias.slice(-7);if(sem.length){const m=sem.reduce((s,x)=>s+x.v,0)/sem.length;const elM=$('sonoM');if(elM)elM.textContent=fq(m)}
 }
 
 /* parceiros / banner */
 function rPar(){
- $('parLista').innerHTML=(S.par||[]).map(p=>'<div class="it"><b>'+esc(p.nome)+'</b><br><small>'+esc(p.msg||'')+'</small>'+(p.link?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">link</a>':'')+'<br>'+ (p.logo?'<img src="'+p.logo+'" style="max-height:36px;margin-top:4px">':'') +' · <a href="#" onclick="delPar(\''+p.id+'\');return false">remover</a></div>').join('')||'<small>Nenhuma empresa cadastrada.</small>';
+ $('parLista').innerHTML=(S.par||[]).map(p=>'<div class="it"><b>'+esc(p.nome)+'</b><br><small>'+esc(p.msg||'')+'</small>'+(p.link?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">link</a>':'')+'<br>'+(p.logo?'<img src="'+p.logo+'" style="max-height:36px;margin-top:4px">':'')+' · <a href="#" onclick="delPar(\''+p.id+'\');return false">remover</a></div>').join('')||'<small>Nenhuma empresa cadastrada.</small>';
  parBanner();
 }
 let parLogoData='';
@@ -1007,7 +1022,8 @@ function parBanner(){
 
 /* configuração (Ajustes) */
 function cfgInit(){
- $('cfgForm').innerHTML=
+ const f=$('cfgForm'); if(!f)return;
+ f.innerHTML=
   '<label>Nome do paciente</label><input id="c_pac" value="'+esc(S.cfg.pac)+'">'+
   '<label>Nome do responsável</label><input id="c_resp" value="'+esc(S.cfg.resp)+'">'+
   '<label>WhatsApp do responsável (DDD + número)</label><input id="c_wa" type="tel" value="'+esc(S.cfg.wa)+'">'+
@@ -1019,7 +1035,7 @@ function cfgInit(){
   '<div class="row"><div><label>Meta de sono (h)</label><input id="c_sonoMin" type="number" step="0.5" value="'+S.cfg.sonoMin+'"></div><div><label>go2rtc (URL base)</label><input id="c_g2r" value="'+esc(S.cfg.g2r)+'"></div></div>'+
   '<label>Nightscout URL</label><input id="c_nsUrl" value="'+esc(S.cfg.nsUrl)+'" placeholder="https://…">'+
   '<label>Nightscout token (opcional)</label><input id="c_nsTok" value="'+esc(S.cfg.nsTok)+'">';
- $('c_voz').checked=!!S.cfg.voz;
+ const cv=$('c_voz'); if(cv) cv.checked=!!S.cfg.voz;
  const waLink=$('testWa'); if(waLink) waLink.href=wa('Olá! Teste de mensagem do Eyer on Health.');
 }
 function cfgSave(){
@@ -1032,7 +1048,7 @@ function cfgSave(){
  S.cfg.banMin=n('c_banMin',30);S.cfg.sonoMin=n('c_sonoMin',7);
  S.cfg.g2r=v('c_g2r')||'http://127.0.0.1:1984';
  S.cfg.nsUrl=v('c_nsUrl');S.cfg.nsTok=v('c_nsTok');
- S.cfg.voz=!!$('c_voz').checked;
+ const cv=$('c_voz'); if(cv) S.cfg.voz=!!cv.checked;
  save();render();toast('Ajustes salvos');cfgInit();
 }
 
