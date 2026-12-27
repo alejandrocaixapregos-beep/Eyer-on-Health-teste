@@ -143,8 +143,8 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
   <div class="card"><h2>⌚ Smartwatch (batimentos ao vivo)</h2>
     <div class="row"><div class="mini"><b id="bpm">—</b><small>bpm</small></div><div class="mini"><b id="paV">—</b><small id="paSt">mmHg</small></div></div>
     <div style="margin-top:8px;font-weight:700" id="btSt">⚪ Desligado</div><small id="btBat"></small>
-    <div class="row"><div style="margin:8px 0"><label>Senha de envio (servidor)<input type="password" id="hbToken" autocomplete="off" onchange="localStorage.setItem('eyer_hb_token',this.value.trim())"></label><small id="hbSt">Envio ao servidor: aguardando o relógio</small></div>
-<button onclick="ligarRelogio()">🔗 Conectar relógio</button><button class="sec" onclick="desligarRelogio()">Desconectar</button></div><button class="sec" onclick="ligarRelogio(true)">Não achou o relógio? Listar todos os dispositivos</button>
+    <div style="margin:8px 0"><label>Senha de envio (servidor)<input type="password" id="hbToken" autocomplete="off" onchange="localStorage.setItem('eyer_hb_token',this.value.trim())"></label><small id="hbSt">Envio ao servidor: aguardando o relógio</small></div>
+<div class="row"><button onclick="ligarRelogio()">🔗 Conectar relógio</button><button class="sec" onclick="desligarRelogio()">Desconectar</button></div><button class="sec" onclick="ligarRelogio(true)">Não achou o relógio? Listar todos os dispositivos</button>
     <small>Conexão Bluetooth ativa: se cair, o app tenta reconectar sozinho e avisa o responsável se ficar mais de 5 minutos sem sinal. Mantenha o app aberto, com a tela acesa, e o relógio perto do celular. Precisa de Chrome no Android e de um relógio com transmissão de batimentos por Bluetooth ativada. Apple Watch: veja a opção de importar pelo app Atalhos (link com #fc=…&amp;pas=…&amp;pad=…).</small></div>
 
   <div class="card">
@@ -808,11 +808,7 @@ function abrirCam(){
 function ver(k){
   let src=streamUrlFrom(k);
   const go2rtcPage=src.match(/^(https?:\/\/[^?#]+)\/stream\.html\?src=([^&]+)/i);
-  if(go2rtcPage){
-    let nomeStream=go2rtcPage[2];
-    try{nomeStream=decodeURIComponent(nomeStream)}catch(e){}
-    src=go2rtcPage[1]+'/api/stream.m3u8?src='+encodeURIComponent(nomeStream);
-  }
+  if(go2rtcPage&&!/[?&]mode=/.test(src)) src+='&mode=webrtc,mse,hls';
   const cv=$('cv'); if(!cv) return;
   cv.style.position='relative';
   const isHttpsPage=location.protocol==='https:';
