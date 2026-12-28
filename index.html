@@ -143,7 +143,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
   <div class="card"><h2>⌚ Smartwatch (batimentos ao vivo)</h2>
     <div class="row"><div class="mini"><b id="bpm">—</b><small>bpm</small></div><div class="mini"><b id="paV">—</b><small id="paSt">mmHg</small></div></div>
     <div style="margin-top:8px;font-weight:700" id="btSt">⚪ Desligado</div><small id="btBat"></small>
-    <div style="margin:8px 0"><label>Senha de envio (servidor)<input type="password" id="hbToken" autocomplete="off" onchange="localStorage.setItem('eyer_hb_token',this.value.trim())"></label><small id="hbSt">Envio ao servidor: aguardando o relógio</small></div>
+    <div style="margin:8px 0"><label>Senha do servidor<input type="password" id="hbToken" autocomplete="off" onchange="localStorage.setItem('eyer_hb_token',this.value.trim())"></label><small id="hbSt">Envio ao servidor: aguardando o relógio</small></div>
 <div class="row"><button onclick="ligarRelogio()">🔗 Conectar relógio</button><button class="sec" onclick="desligarRelogio()">Desconectar</button></div><button class="sec" onclick="ligarRelogio(true)">Não achou o relógio? Listar todos os dispositivos</button>
     <small>Conexão Bluetooth ativa: se cair, o app tenta reconectar sozinho e avisa o responsável se ficar mais de 5 minutos sem sinal. Mantenha o app aberto, com a tela acesa, e o relógio perto do celular. Precisa de Chrome no Android e de um relógio com transmissão de batimentos por Bluetooth ativada. Apple Watch: veja a opção de importar pelo app Atalhos (link com #fc=…&amp;pas=…&amp;pad=…).</small></div>
 
@@ -692,6 +692,12 @@ function medGl(){const v=num('mGl');if(!(v>20&&v<800))return toast('Valor invál
 let lastFc=0,bt=null,btOn=false,btTry=0,btLost=0;
 const btSt=(t,c)=>{$('btSt').textContent=t;$('btSt').style.color=c};
 const sf=(dv,o)=>{const r=dv.getUint16(o,true);let m=r&0xFFF,x=r>>12;if(m>=0x800)m-=0x1000;if(x>=8)x-=16;return m*Math.pow(10,x)};
+async function paBuscar(){const t=localStorage.getItem('eyer_hb_token');if(!t)return;
+try{const r=await fetch(EYER_WORKER+'/api/v1/bloodpressure?patient='+encodeURIComponent(eyerGetPaciente()),{headers:{Authorization:'Bearer '+t},cache:'no-store'});
+if(!r.ok)return;let n=0;for(const x of (await r.json()).reverse()){if(S.med.some(m=>m.tipo=='PA'&&m.t==x.date))continue;
+const a=aval('PA',x.sys,x.dia);S.med.push({t:x.date,tipo:'PA',v:x.sys,v2:x.dia,fora:!!a.m});n++;if(a.m&&Date.now()-x.date<1800000)alerta('PA',a.m,a.e)}
+if(n){S.med.sort((a,b)=>a.t-b.t);while(S.med.length>500)S.med.shift();save();render()}}catch(e){}}
+setTimeout(paBuscar,3000);setInterval(paBuscar,60000);
 let hbUlt=0;
 async function hbEnviar(b){const t=localStorage.getItem('eyer_hb_token'),st=document.getElementById('hbSt');
 if(!t){st.textContent='Envio ao servidor: digite a senha';return}
