@@ -127,11 +127,12 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
    2) acrescente um botão no menu .dl-menu com onclick="mostrarPagina('nome')";
    3) reutilize as classes dl- abaixo. Não precisa mexer no restante do index. */
 .dl-menu{max-width:700px;margin:12px auto 0;display:flex;gap:3px;flex-wrap:nowrap;padding:0 2px;box-sizing:border-box}
-.dl-menu button{flex:1 1 0;min-width:0;margin:0;min-height:54px;border-radius:999px;background:var(--card);color:var(--txt);border:1px solid var(--bd);font-weight:800;font-size:clamp(.72rem,3.5vw,1.25rem);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 10px rgba(18,48,44,.06);padding:10px 0}
-.dl-menu button[data-dl="inicio"]{flex:.62 1 0}
-.dl-menu button[data-dl="tutorial"]{flex:.77 1 0}
-.dl-menu button[data-dl="baixar"]{flex:1.51 1 0}
-.dl-menu button[data-dl="pagamento"]{flex:1.19 1 0}
+.dl-menu button{flex:1 1 0;min-width:0;margin:0;min-height:54px;border-radius:999px;background:var(--card);color:var(--txt);border:1px solid var(--bd);font-weight:800;font-size:clamp(.68rem,3.2vw,1.15rem);letter-spacing:-.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 10px rgba(18,48,44,.06);padding:10px 0}
+.dl-menu button[data-dl="inicio"]{flex:.58 1 0}
+.dl-menu button[data-dl="recursos"]{flex:.92 1 0}
+.dl-menu button[data-dl="tutorial"]{flex:.92 1 0}
+.dl-menu button[data-dl="baixar"]{flex:1.55 1 0}
+.dl-menu button[data-dl="pagamento"]{flex:.88 1 0}
 .dl-menu button.dl-on{background:#178a5f;color:#fff;border-color:#178a5f}
 .dl-banners{max-width:700px;margin:10px auto 0;padding:0 clamp(2px,1vw,8px);box-sizing:border-box;overflow:hidden}
 .dl-banners-label{margin:0 2px 6px;color:#527068;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
@@ -1556,7 +1557,7 @@ Início|Home|Inicio
 Recursos|Features|Recursos
 Tutorial|Tutorial|Tutorial
 Pagamento|Payment|Pago
-Baixar app|Download app|Descargar app
+Baixar app|Download app|Descargar
 Empresas parceiras|Partner companies|Empresas asociadas
 Empresa parceira|Partner company|Empresa asociada
 Sensor de glicose|Glucose sensor|Sensor de glucosa
