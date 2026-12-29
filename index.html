@@ -123,9 +123,25 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
    1) crie <section id="t-nome" class="dl-page"> ... </section> junto das outras páginas dl-;
    2) acrescente um botão no menu .dl-menu com onclick="mostrarPagina('nome')";
    3) reutilize as classes dl- abaixo. Não precisa mexer no restante do index. */
-.dl-menu{max-width:700px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap}
-.dl-menu button{flex:1 1 22%;margin:0;min-height:48px;border-radius:999px;background:var(--card);color:var(--txt);border:1.5px solid var(--bd);font-weight:800;font-size:.92rem;box-shadow:0 2px 10px rgba(18,48,44,.06);padding:10px 6px}
+.dl-menu{max-width:700px;margin:12px auto 0;display:flex;gap:clamp(3px,1.2vw,8px);flex-wrap:nowrap;padding:0 clamp(2px,1vw,8px);box-sizing:border-box}
+.dl-menu button{flex:1 1 0;min-width:0;margin:0;min-height:48px;border-radius:999px;background:var(--card);color:var(--txt);border:1.5px solid var(--bd);font-weight:800;font-size:clamp(.5rem,2.55vw,.92rem);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;box-shadow:0 2px 10px rgba(18,48,44,.06);padding:10px clamp(0px,.4vw,6px)}
 .dl-menu button.dl-on{background:#178a5f;color:#fff;border-color:#178a5f}
+.dl-banners{max-width:700px;margin:10px auto 0;padding:0 clamp(2px,1vw,8px);box-sizing:border-box;overflow:hidden}
+.dl-banners-label{margin:0 2px 6px;color:#527068;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.dl-banners-viewport{overflow:hidden}
+.dl-banners-track{display:flex;width:max-content;animation:dl-banners-rodar 18s linear infinite}
+.dl-banners:hover .dl-banners-track{animation-play-state:paused}
+.dl-banners-group{display:flex;gap:10px;padding-right:10px;box-sizing:border-box}
+.dl-banner{flex:0 0 auto;width:clamp(150px,42vw,210px);box-sizing:border-box;border:1.5px solid #bfe3d0;border-radius:16px;background:#fff;color:#0b3d2e;padding:10px 12px;text-align:center;text-decoration:none;box-shadow:0 6px 16px rgba(11,61,46,.08)}
+.dl-banner-logo{display:block;width:100%;height:54px;background-image:var(--dl-logo);background-position:center;background-repeat:no-repeat;background-size:contain}
+.dl-logo-incar{--dl-logo:url("data:image/webp;base64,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")}
+.dl-logo-drogasil{--dl-logo:url("data:image/webp;base64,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")}
+.dl-logo-libre{--dl-logo:url("data:image/webp;base64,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")}
+.dl-banner strong{display:block;margin-top:6px;font-size:.92rem;line-height:1.12;font-weight:900}
+.dl-banner span{display:block;margin-top:3px;color:#527068;font-size:.76rem;line-height:1.25;font-weight:700}
+a.dl-banner{cursor:pointer}
+@keyframes dl-banners-rodar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.dl-banners-track{animation:none}.dl-banners-viewport{overflow-x:auto}}
 section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
 .dl-wrap{background:#fff;color:#12312a;border:1px solid #d7e9df;border-radius:26px;overflow:hidden;margin-top:14px;box-shadow:0 14px 36px rgba(11,61,46,.12)}
 .dl-pad{padding:26px 22px}
@@ -223,6 +239,24 @@ section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
 .dl-res-card p{margin:8px 0 0;color:#527068;line-height:1.55}
 .dl-res-card p strong{color:#0e4d3a}
 .dl-res-note{margin-top:34px;background:#d9f2e4;border-radius:20px;padding:21px;color:#0b3d2e;line-height:1.6}
+.dl-h1-linha.dl-tut-h1{font-size:clamp(.92rem,4.6vw,2.15rem)}
+.dl-tut-list{display:grid;gap:14px;margin-top:28px}
+.dl-tut-step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #d7e9df;border-radius:20px;padding:21px;box-shadow:0 8px 22px rgba(11,61,46,.05)}
+.dl-tut-num{width:44px;height:44px;flex:none;border-radius:50%;background:#178a5f;color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.dl-tut-txt{min-width:0}
+.dl-tut-txt h3{margin:2px 0 0;font-size:1.12rem;color:#0b3d2e;line-height:1.3}
+.dl-tut-txt p{margin:7px 0 0;color:#527068;line-height:1.55}
+.dl-tut-txt p strong{color:#0e4d3a}
+@media(max-width:420px){.dl-tut-step{gap:13px;padding:18px}.dl-tut-num{width:40px;height:40px}}
+.dl-tut-req{margin-top:26px;background:#fff8e1;border:2px solid #e8b93e;border-radius:20px;padding:21px;color:#4a3a08}
+.dl-tut-req h2{margin:0;font-size:1.18rem;color:#6b5205}
+.dl-tut-req ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.dl-tut-req li{display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.dl-tut-req li span{flex:none;font-size:1.25rem;line-height:1.3}
+.dl-tut-aviso{margin-top:12px!important;background:#fff8e1;border:1.5px solid #e8b93e;border-radius:14px;padding:13px 15px;color:#4a3a08!important}
+.dl-tut-aviso strong{color:#6b5205!important}
+.dl-tut-modelo{display:block;margin-top:10px}
+.dl-tut-buy{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;margin:6px 0 0 10px;border-radius:999px;background:#178a5f;color:#fff!important;font-weight:800;font-size:.92em;text-decoration:none;box-shadow:0 6px 14px rgba(11,61,46,.16);vertical-align:middle}
 .dl-price-card{margin-top:28px;background:#fff;border:2px solid #178a5f;border-radius:26px;padding:28px 24px;box-shadow:0 14px 32px rgba(11,61,46,.12);text-align:left}
 .dl-price{margin:12px 0 0;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1;color:#0b3d2e;font-weight:900;letter-spacing:-.03em}
 .dl-price small{font-size:1rem;color:#527068;font-weight:800}
@@ -306,8 +340,26 @@ section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
 <div class="dl-menu" role="navigation" aria-label="Páginas">
   <button type="button" data-dl="inicio" onclick="mostrarPagina('inicio')">Início</button>
   <button type="button" data-dl="recursos" onclick="mostrarPagina('recursos')">Recursos</button>
+  <button type="button" data-dl="tutorial" data-dl-pagina="tutorial">Tutorial</button>
   <button type="button" data-dl="pagamento" onclick="mostrarPagina('pagamento')">Pagamento</button>
   <button type="button" data-dl="baixar" onclick="mostrarPagina('baixar')">Baixar app</button>
+</div>
+<div class="dl-banners" aria-label="Empresas parceiras">
+  <p class="dl-banners-label">Empresas parceiras</p>
+  <div class="dl-banners-viewport">
+    <div class="dl-banners-track">
+    <div class="dl-banners-group">
+      <div class="dl-banner"><i class="dl-banner-logo dl-logo-incar" role="img" aria-label="Logomarca Incar"></i><strong>Incar</strong><span>Empresa parceira</span></div>
+      <a class="dl-banner" href="https://www.drogasil.com.br" target="_blank" rel="noopener"><i class="dl-banner-logo dl-logo-drogasil" role="img" aria-label="Logomarca Drogasil"></i><strong>Drogasil</strong><span>Remédios</span></a>
+      <div class="dl-banner"><i class="dl-banner-logo dl-logo-libre" role="img" aria-label="Logomarca FreeStyle Libre"></i><strong>FreeStyle Libre</strong><span>Sensor de glicose</span></div>
+    </div>
+    <div class="dl-banners-group" aria-hidden="true">
+      <div class="dl-banner"><i class="dl-banner-logo dl-logo-incar" role="img" aria-label="Logomarca Incar"></i><strong>Incar</strong><span>Empresa parceira</span></div>
+      <a class="dl-banner" href="https://www.drogasil.com.br" target="_blank" rel="noopener" tabindex="-1"><i class="dl-banner-logo dl-logo-drogasil" role="img" aria-label="Logomarca Drogasil"></i><strong>Drogasil</strong><span>Remédios</span></a>
+      <div class="dl-banner"><i class="dl-banner-logo dl-logo-libre" role="img" aria-label="Logomarca FreeStyle Libre"></i><strong>FreeStyle Libre</strong><span>Sensor de glicose</span></div>
+    </div>
+    </div>
+  </div>
 </div>
 <div id="parBanner" style="max-width:700px;margin:0 auto"></div>
 
@@ -709,6 +761,7 @@ section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
         <div class="dl-step"><span class="dl-num">2</span><h3>Abra o Eyer on Health</h3><p>O app abre no seu celular, sem precisar de loja de aplicativos.</p></div>
         <div class="dl-step"><span class="dl-num">3</span><h3>Adicione à tela inicial</h3><p>Siga os passos curtos da próxima tela e o ícone fica na sua tela, como qualquer outro app.</p></div>
       </div>
+      <p style="margin-top:22px"><button type="button" class="dl-btn dl-btn-android" data-dl-pagina="tutorial">Ver o tutorial: como funciona</button></p>
 
       <h2 class="dl-h2" style="margin-top:52px">Dentro do app</h2>
       <p class="dl-lead">Sete áreas simples de usar, com botões grandes e letras fáceis de ler.</p>
@@ -806,7 +859,7 @@ section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
   <div class="dl-wrap dl-page2"><div class="dl-pad">
     <button type="button" class="dl-back" onclick="mostrarPagina('inicio')">‹ Voltar</button>
     <p class="dl-kicker" style="margin-top:26px">Recursos</p>
-    <h1 class="dl-h1">O que o Eyer on Health faz</h1>
+    <h1 class="dl-h1 dl-h1-linha">O que o Eyer on Health faz</h1>
     <p class="dl-lead">Monitoramento da saúde, lembretes de remédios e vacinas, médicos e exames, segurança em casa e ajustes — tudo em um só app, no celular do paciente e com avisos para o responsável.</p>
 
     <div class="dl-res-group">
@@ -867,6 +920,83 @@ section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
 
     <div class="dl-band" style="margin-top:34px;border-radius:26px">
       <h2 class="dl-h2">Plano anual do Eyer on Health</h2>
+      <p>Baixe o app depois de pagar o plano anual.</p>
+      <div class="dl-cta">
+        <button type="button" class="dl-btn dl-btn-light" data-dl-pagina="pagamento">Ir para Pagamento</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- TUTORIAL / COMO FUNCIONA -->
+<section id="t-tutorial" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" data-dl-pagina="inicio">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Tutorial</p>
+    <h1 class="dl-h1 dl-h1-linha dl-tut-h1">Como funciona o Eyer on Health</h1>
+    <p class="dl-lead">Um passo de cada vez: do pagamento até o uso no dia a dia. Siga a fila abaixo, na ordem.</p>
+
+    <div class="dl-tut-req">
+      <h2>⚠️ Antes de começar: o que você precisa</h2>
+      <ul>
+        <li><span>🏡</span><div><strong>Câmeras instaladas na casa:</strong> para usar as câmeras no app, elas precisam estar <strong>instaladas na casa</strong> (sala, cozinha, quarto e corredor). O app mostra a imagem das câmeras que já existem na casa.<span class="dl-tut-modelo"><strong>Câmera X-Cell XC-NS03 — este modelo ou similar</strong> <a class="dl-tut-buy" href="https://www.google.com/search?q=c%C3%A2mera+X-Cell+XC-NS03" target="_blank" rel="noopener">Procurar nos sites de venda</a></span></div></li>
+        <li><span>⌚</span><div><strong>Relógio que mede a pressão:</strong> para medir a <strong>pressão arterial</strong> e os <strong>batimentos</strong>, é preciso um <strong>relógio/smartwatch que faça a medição de pressão arterial</strong>. É o relógio que mede; o app recebe e mostra os valores.<span class="dl-tut-modelo"><strong>Relógio inteligente com bomba de ar (airbag) e tela AMOLED, que mede pressão arterial — este modelo ou similar</strong> <a class="dl-tut-buy" href="https://www.google.com/search?q=rel%C3%B3gio+inteligente+bomba+de+ar+airbag+AMOLED+press%C3%A3o+arterial" target="_blank" rel="noopener">Procurar nos sites de venda</a></span></div></li>
+      </ul>
+    </div>
+
+    <div class="dl-tut-list">
+      <div class="dl-tut-step"><span class="dl-tut-num">1</span><div class="dl-tut-txt">
+        <h3>💳 Pague o plano e instale no celular</h3>
+        <p>Primeiro pague o <strong>plano anual</strong> na página Pagamento (Pix, cartão ou boleto). Depois de pagar, baixe e instale: no <strong>iPhone</strong>, pelo Safari, em Compartilhar › Adicionar à Tela de Início; no <strong>Android</strong>, pelo Chrome, no menu ⋮ › Instalar app. O ícone fica na tela inicial, como qualquer outro app.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">2</span><div class="dl-tut-txt">
+        <h3>▦ Veja o Painel</h3>
+        <p>Ao abrir o app, o <strong>Painel</strong> mostra o resumo da saúde: últimas medições, próximos remédios e vacinas e o gráfico de <strong>evolução</strong>. As linhas laranja são os <strong>limites definidos para o paciente</strong> — se uma medida passar do limite, dá para ver na hora.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">3</span><div class="dl-tut-txt">
+        <h3>❤️ Meça com o relógio e o sensor</h3>
+        <p>Na aba <strong>Medir</strong>, o relógio envia os <strong>batimentos ao vivo</strong> por Bluetooth e também a <strong>pressão arterial</strong>. O sensor <strong>FreeStyle Libre 2</strong> manda a glicose sozinho, pelo LibreLink e pela ponte Nightscout, atualizando <strong>a cada 2 minutos</strong> — sem precisar digitar nada.</p>
+        <p class="dl-tut-aviso"><strong>Requisito:</strong> para a pressão arterial e os batimentos, use um <strong>relógio/smartwatch que faça a medição de pressão arterial</strong>. Sem esse relógio, o app não mede a pressão sozinho.<span class="dl-tut-modelo"><strong>Relógio inteligente com bomba de ar (airbag) e tela AMOLED, que mede pressão arterial — este modelo ou similar</strong> <a class="dl-tut-buy" href="https://www.google.com/search?q=rel%C3%B3gio+inteligente+bomba+de+ar+airbag+AMOLED+press%C3%A3o+arterial" target="_blank" rel="noopener">Procurar nos sites de venda</a></span></p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">4</span><div class="dl-tut-txt">
+        <h3>💊 Remédios sem esquecer</h3>
+        <p>Cadastre os remédios e os horários seguindo a <strong>receita do médico</strong>. Na hora certa, o app <strong>fala o lembrete em voz alta</strong> e você confirma tocando em <strong>“Já tomei”</strong>. Se não confirmar em 30 minutos, o <strong>responsável é avisado</strong>.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">5</span><div class="dl-tut-txt">
+        <h3>💉 Vacinas em dia</h3>
+        <p>Na aba <strong>Vacinas</strong> ficam as vacinas indicadas para <strong>50 anos ou mais</strong> e a sua <strong>carteira de vacinação</strong>, com a data de cada dose. O app avisa quando uma dose está chegando ou pendente.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">6</span><div class="dl-tut-txt">
+        <h3>📂 Médicos e exames guardados</h3>
+        <p>Cadastre seus <strong>médicos</strong> com especialidade e WhatsApp, e guarde cada <strong>exame em foto ou PDF</strong>, com tipo e data. Assim, tudo fica em um só lugar para mostrar na consulta ou enviar só ao médico do paciente.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">7</span><div class="dl-tut-txt">
+        <h3>🏡 Casa com sensores e câmeras</h3>
+        <p>Na aba <strong>Casa</strong>, os <strong>sensores de movimento</strong> dos banheiros avisam se algo sair do normal — sem câmera no banheiro. As <strong>câmeras</strong> da sala, cozinha, quarto e corredor abrem com o <strong>PIN do responsável</strong>, para ver a casa direto pelo celular.</p>
+        <p class="dl-tut-aviso"><strong>Requisito:</strong> as <strong>câmeras precisam estar instaladas na casa</strong> para aparecerem no app. Sem câmeras instaladas, não há imagem para mostrar.<span class="dl-tut-modelo"><strong>Câmera X-Cell XC-NS03 — este modelo ou similar</strong> <a class="dl-tut-buy" href="https://www.google.com/search?q=c%C3%A2mera+X-Cell+XC-NS03" target="_blank" rel="noopener">Procurar nos sites de venda</a></span></p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">8</span><div class="dl-tut-txt">
+        <h3>🆘 Pedido de socorro</h3>
+        <p>Com a <strong>escuta de socorro</strong> ligada, o app reconhece frases como <strong>“socorro”</strong>, <strong>“me ajuda”</strong> e <strong>“caí”</strong>. No botão de socorro, um toque <strong>avisa o responsável no WhatsApp</strong> ou <strong>liga para o SAMU, no 192</strong>.</p>
+      </div></div>
+
+      <div class="dl-tut-step"><span class="dl-tut-num">9</span><div class="dl-tut-txt">
+        <h3>⚙️ Ajustes do seu jeito</h3>
+        <p>Em <strong>Ajustes</strong> você deixa o app do seu jeito: cor, modo de exibição, <strong>alertas falados</strong> e os dados do paciente e do responsável. Os dados de saúde ficam <strong>só no aparelho</strong>.</p>
+      </div></div>
+    </div>
+
+    <div class="dl-res-note"><strong>Em emergência, ligue 192 (SAMU).</strong> O Eyer on Health ajuda no acompanhamento do dia a dia, mas não substitui a avaliação médica.</div>
+
+    <div class="dl-band" style="margin-top:34px;border-radius:26px">
+      <h2 class="dl-h2">Pronto para começar?</h2>
       <p>Baixe o app depois de pagar o plano anual.</p>
       <div class="dl-cta">
         <button type="button" class="dl-btn dl-btn-light" data-dl-pagina="pagamento">Ir para Pagamento</button>
