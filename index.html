@@ -700,7 +700,7 @@ nav button{min-height:56px;font-size:.72rem;touch-action:manipulation;-webkit-ta
   <div class="card"><h2>🎨 Aparência</h2><label>Cor do app</label><div id="swatches" style="display:flex;gap:12px;margin-top:8px"></div>
     <label>Modo</label><select id="modoSel" onchange="setTema(null,this.value)"><option value="auto">Automático (segue o celular)</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></div>
   <div class="card" id="parCard"><h2>🤝 Empresas que colaboram</h2>
-    <div id="parLock"><small>Área da equipe. Digite o PIN do responsável para incluir empresas.</small><label>PIN do responsável</label><input id="parPin" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="btnParLiberar" style="touch-action:manipulation;-webkit-tap-highlight-color:transparent">Liberar</button><div id="parPinMsg" style="display:none;color:#c0392b;font-weight:700;margin-top:6px"></div></div>
+    <div id="parLock"><small>Área da equipe. Digite a senha para incluir empresas.</small><label>Senha da equipe</label><input id="parPin" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="btnParLiberar" style="touch-action:manipulation;-webkit-tap-highlight-color:transparent">Liberar</button><div id="parPinMsg" style="display:none;color:#c0392b;font-weight:700;margin-top:6px"></div></div>
     <div id="parForm" style="display:none"><div id="parLista"></div>
     <label>Nome da empresa</label><input id="pN" placeholder="Ex.: Farmácia Bem-Estar">
     <label>Mensagem curta</label><input id="pM" placeholder="Ex.: 10% de desconto em remédios">
@@ -1538,7 +1538,8 @@ Painel|Dashboard|Panel
 Medir|Measure|Medir
 Remédios|Medicines|Medicamentos
 Empresas que colaboram|Partner companies|Empresas colaboradoras
-Área da equipe. Digite o PIN do responsável para incluir empresas.|Team area. Enter the caregiver PIN to add companies.|Área del equipo. Ingrese el PIN del responsable para incluir empresas.
+Área da equipe. Digite a senha para incluir empresas.|Team area. Enter the password to add companies.|Área del equipo. Ingrese la contraseña para incluir empresas.
+Senha da equipe|Team password|Contraseña del equipo
 Adicionar ao banner|Add to banner|Añadir al banner
 Salvar sono|Save sleep|Guardar sueño
 Horas dormidas|Hours slept|Horas dormidas
@@ -2915,30 +2916,29 @@ function rSono(){
  const sem=dias.slice(-7);if(sem.length){const m=sem.reduce((s,x)=>s+x.v,0)/sem.length;const elM=$('sonoM');if(elM)elM.textContent=fq(m)}
 }
 
-/* parceiros / banner — cadastro só da equipe, protegido pelo PIN */
+/* parceiros / banner — cadastro só da equipe, protegido por senha */
 let parLiberado=false;
 function liberarPar(){
  const pinEl=$('parPin'),msg=$('parPinMsg');
  const digitos=v=>String(v==null?'':v).replace(/\D/g,'');
- const salvo=digitos(S.cfg&&S.cfg.pin)||'1234';
- if(digitos(pinEl&&pinEl.value)!==salvo){if(pinEl)pinEl.value='';if(msg){msg.textContent='PIN incorreto. Confira ou troque o PIN em Ajustes.';msg.style.display='block'}return}
+ if(digitos(pinEl&&pinEl.value)!=='1234'){if(pinEl)pinEl.value='';if(msg){msg.textContent='Senha incorreta';msg.style.display='block'}return}
  if(msg)msg.style.display='none';if(pinEl)pinEl.value='';
- parLiberado=true;$('parLock').style.display='none';$('parForm').style.display='block';rPar();
+ parLiberado=true;const lock=$('parLock'),form=$('parForm');if(lock)lock.style.display='none';if(form)form.style.display='block';try{rPar()}catch(_){}
 }
 (function(){const b=$('btnParLiberar'),p=$('parPin');let ultimo=0;
- const liberar=e=>{if(e){try{e.preventDefault()}catch(_){}}const agora=Date.now();if(agora-ultimo<700)return;ultimo=agora;liberarPar()};
- if(b)b.addEventListener('click',liberar);
- if(p)p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13)liberar(e)});})();
+ const liberar=e=>{if(e){try{e.preventDefault()}catch(_){}try{e.stopPropagation()}catch(_){}}const agora=Date.now();if(agora-ultimo<700)return;ultimo=agora;liberarPar()};
+ if(b&&!b.dataset.parBound){b.dataset.parBound='1';b.addEventListener('click',liberar);b.addEventListener('touchend',liberar,{passive:false})}
+ if(p&&!p.dataset.parBound){p.dataset.parBound='1';const enter=e=>{if(e.key==='Enter'||e.keyCode===13)liberar(e)};p.addEventListener('keydown',enter);p.addEventListener('keypress',enter)}})();
 function rPar(){
  if(!parLiberado){const l=$('parLista');if(l)l.innerHTML='';parBanner();return}
  $('parLista').innerHTML=(S.par||[]).map(p=>'<div class="it"><b>'+esc(p.nome)+'</b><br><small>'+esc(p.msg||'')+'</small>'+(p.link?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">link</a>':'')+'<br>'+(p.logo?'<img src="'+p.logo+'" style="max-height:36px;margin-top:4px">':'')+' · <a href="#" onclick="delPar(\''+p.id+'\');return false">remover</a></div>').join('')||'<small>Nenhuma empresa cadastrada.</small>';
  parBanner();
 }
 let parLogoData='';
-function prevLogo(){if(!parLiberado)return toast('PIN incorreto');const f=$('pF').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{parLogoData=r.result;$('pPrev').innerHTML='<img src="'+parLogoData+'" style="max-height:50px;border-radius:6px">'};r.readAsDataURL(f)}
-function aplicaTroca(inp){if(!parLiberado)return toast('PIN incorreto');const f=inp.files[0];if(!f)return;const id=inp.dataset.id;const r=new FileReader();r.onload=()=>{const p=(S.par||[]).find(x=>x.id==id);if(p){p.logo=r.result;save();rPar()}};r.readAsDataURL(f)}
-function addPar(){if(!parLiberado)return toast('PIN incorreto');const n=$('pN').value.trim();if(!n)return toast('Informe o nome da empresa');S.par=S.par||[];S.par.push({id:'p'+Date.now(),nome:n,msg:$('pM').value.trim(),link:$('pL').value.trim(),logo:parLogoData||''});$('pN').value='';$('pM').value='';$('pL').value='';$('pF').value='';parLogoData='';$('pPrev').innerHTML='';save();rPar();toast('Empresa adicionada')}
-function delPar(id){if(!parLiberado)return toast('PIN incorreto');S.par=(S.par||[]).filter(p=>p.id!=id);save();rPar()}
+function prevLogo(){if(!parLiberado)return toast('Senha incorreta');const f=$('pF').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{parLogoData=r.result;$('pPrev').innerHTML='<img src="'+parLogoData+'" style="max-height:50px;border-radius:6px">'};r.readAsDataURL(f)}
+function aplicaTroca(inp){if(!parLiberado)return toast('Senha incorreta');const f=inp.files[0];if(!f)return;const id=inp.dataset.id;const r=new FileReader();r.onload=()=>{const p=(S.par||[]).find(x=>x.id==id);if(p){p.logo=r.result;save();rPar()}};r.readAsDataURL(f)}
+function addPar(){if(!parLiberado)return toast('Senha incorreta');const n=$('pN').value.trim();if(!n)return toast('Informe o nome da empresa');S.par=S.par||[];S.par.push({id:'p'+Date.now(),nome:n,msg:$('pM').value.trim(),link:$('pL').value.trim(),logo:parLogoData||''});$('pN').value='';$('pM').value='';$('pL').value='';$('pF').value='';parLogoData='';$('pPrev').innerHTML='';save();rPar();toast('Empresa adicionada')}
+function delPar(id){if(!parLiberado)return toast('Senha incorreta');S.par=(S.par||[]).filter(p=>p.id!=id);save();rPar()}
 function parBanner(){
  const c=$('parBanner'); if(!c)return;
  const lista=S.par||[];
@@ -2955,7 +2955,7 @@ function cfgInit(){
   '<label>Nome do paciente</label><input id="c_pac" value="'+esc(S.cfg.pac)+'">'+
   '<label>Nome do responsável</label><input id="c_resp" value="'+esc(S.cfg.resp)+'">'+
   '<label>WhatsApp do responsável (DDD + número)</label><input id="c_wa" type="tel" value="'+esc(S.cfg.wa)+'">'+
-  '<label>PIN do responsável</label><input id="c_pin" value="'+esc(S.cfg.pin)+'">'+
+  '<label>PIN do responsável</label><input id="c_pin" type="password" inputmode="numeric" autocomplete="off" value="'+esc(S.cfg.pin)+'">'+
   '<div class="row"><div><label>FC mínima (bpm)</label><input id="c_fcMin" type="number" value="'+S.cfg.fcMin+'"></div><div><label>FC máxima (bpm)</label><input id="c_fcMax" type="number" value="'+S.cfg.fcMax+'"></div></div>'+
   '<div class="row"><div><label>Pressão máx. sistólica</label><input id="c_pasMax" type="number" value="'+S.cfg.pasMax+'"></div><div><label>Pressão máx. diastólica</label><input id="c_padMax" type="number" value="'+S.cfg.padMax+'"></div></div>'+
   '<div class="row"><div><label>Pressão mín. sistólica</label><input id="c_pasMin" type="number" value="'+S.cfg.pasMin+'"></div><div><label>Glicemia mín.</label><input id="c_glMin" type="number" value="'+S.cfg.glMin+'"></div></div>'+
@@ -2968,7 +2968,7 @@ function cfgInit(){
 }
 function cfgSave(){
  const v=id=>$(id)?$(id).value.trim():'';
- S.cfg.pac=v('c_pac');S.cfg.resp=v('c_resp');S.cfg.wa=v('c_wa').replace(/\D/g,'');S.cfg.pin=v('c_pin')||'1234';
+ S.cfg.pac=v('c_pac');S.cfg.resp=v('c_resp');S.cfg.wa=v('c_wa').replace(/\D/g,'');const pinNovo=v('c_pin')||S.cfg.pin;let pinBloqueado=false;if(pinNovo!==S.cfg.pin&&!(typeof parLiberado!=='undefined'&&parLiberado)){pinBloqueado=true}else{S.cfg.pin=pinNovo}
  const n=(id,def)=>{const x=parseFloat(v(id));return isFinite(x)?x:def};
  S.cfg.fcMin=n('c_fcMin',50);S.cfg.fcMax=n('c_fcMax',110);
  S.cfg.pasMax=n('c_pasMax',140);S.cfg.padMax=n('c_padMax',90);S.cfg.pasMin=n('c_pasMin',90);
@@ -2977,7 +2977,7 @@ function cfgSave(){
  S.cfg.g2r=v('c_g2r')||'http://127.0.0.1:1984';
  S.cfg.nsUrl=v('c_nsUrl');S.cfg.nsTok=v('c_nsTok');
  const cv=$('c_voz'); if(cv) S.cfg.voz=!!cv.checked;
- save();render();toast('Ajustes salvos');cfgInit();
+ save();render();toast(pinBloqueado?'Ajustes salvos. PIN mantido: para trocar, libere antes em Empresas que colaboram com o PIN atual':'Ajustes salvos');cfgInit();
 }
 
 /* inicialização */
@@ -3030,6 +3030,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   b.addEventListener('click',liberar);
   b.addEventListener('touchend',liberar,{passive:false});
   if(p&&!p.dataset.pinBound){p.dataset.pinBound='fallback';var enter=function(e){if(e.key==='Enter'||e.keyCode===13)liberar(e)};p.addEventListener('keydown',enter);p.addEventListener('keypress',enter)}
+})();
+/* Empresas que colaboram: ligação independente do Liberar (senha 1234) */
+(function(){
+  var b=document.getElementById('btnParLiberar'),p=document.getElementById('parPin');
+  if(!b||b.dataset.parBound)return;
+  var ultimo=0;
+  function liberar(e){
+    if(e){try{e.preventDefault()}catch(_){}try{e.stopPropagation()}catch(_){}}
+    var agora=Date.now();if(agora-ultimo<700)return;ultimo=agora;
+    if(typeof liberarPar==='function'){liberarPar();return}
+    var digitos=String(p&&p.value||'').replace(/\D/g,''),m=document.getElementById('parPinMsg');
+    if(digitos!=='1234'){if(p)p.value='';if(m){m.textContent='Senha incorreta';m.style.display='block'}return}
+    if(m)m.style.display='none';if(p)p.value='';
+    document.getElementById('parLock').style.display='none';
+    document.getElementById('parForm').style.display='block';
+  }
+  b.dataset.parBound='fallback';
+  b.addEventListener('click',liberar);
+  b.addEventListener('touchend',liberar,{passive:false});
+  if(p&&!p.dataset.parBound){p.dataset.parBound='fallback';var enter=function(e){if(e.key==='Enter'||e.keyCode===13)liberar(e)};p.addEventListener('keydown',enter);p.addEventListener('keypress',enter)}
 })();
 </script>
 </body>
