@@ -117,10 +117,198 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
 @keyframes parRola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #parBanner:hover .parTrack,#parBanner:active .parTrack{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.parTrack{animation:none}.parView{overflow-x:auto!important}}
+
+/* ===== páginas incluídas: início/recursos/baixar/pagamento (prefixo dl-) =====
+   Para acrescentar uma página nova depois:
+   1) crie <section id="t-nome" class="dl-page"> ... </section> junto das outras páginas dl-;
+   2) acrescente um botão no menu .dl-menu com onclick="mostrarPagina('nome')";
+   3) reutilize as classes dl- abaixo. Não precisa mexer no restante do index. */
+.dl-menu{max-width:700px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.dl-menu button{flex:1 1 22%;margin:0;min-height:48px;border-radius:999px;background:var(--card);color:var(--txt);border:1.5px solid var(--bd);font-weight:800;font-size:.92rem;box-shadow:0 2px 10px rgba(18,48,44,.06);padding:10px 6px}
+.dl-menu button.dl-on{background:#178a5f;color:#fff;border-color:#178a5f}
+section.dl-page{max-width:700px;margin:0 auto;padding:0 0 28px}
+.dl-wrap{background:#fff;color:#12312a;border:1px solid #d7e9df;border-radius:26px;overflow:hidden;margin-top:14px;box-shadow:0 14px 36px rgba(11,61,46,.12)}
+.dl-pad{padding:26px 22px}
+.dl-hero{background:linear-gradient(180deg,#fff,#eaf7f0);padding:30px 22px 26px}
+.dl-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d7e9df;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.88rem;color:#0e4d3a}
+.dl-badge i{width:9px;height:9px;border-radius:50%;background:#1fa36e;display:inline-block}
+.dl-h1{margin:18px 0 0;font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.03em;color:#0b3d2e;font-weight:900}
+.dl-h1 span{color:#178a5f}
+.dl-h1-linha{font-size:clamp(1rem,5vw,2.35rem);white-space:nowrap;letter-spacing:-.02em}
+.dl-h2{margin:0;font-size:clamp(1.55rem,6vw,2.2rem);line-height:1.12;letter-spacing:-.02em;color:#0b3d2e;font-weight:900}
+.dl-lead{margin:16px 0 0;font-size:1.08rem;line-height:1.55;color:#527068}
+.dl-kicker{color:#178a5f;font-weight:900;font-size:.9rem;margin:0 0 8px}
+.dl-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:15px 24px;border-radius:16px;border:0;font-weight:900;font-size:1.05rem;text-decoration:none;text-align:center;cursor:pointer;width:auto;margin:0;box-shadow:0 10px 22px rgba(11,61,46,.18)}
+.dl-btn-iphone{background:#0b3d2e;color:#fff}
+.dl-btn-android{background:#178a5f;color:#fff}
+.dl-btn-light{background:#fff;color:#0b3d2e;box-shadow:none}
+.dl-btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65);box-shadow:none}
+@media(max-width:560px){.dl-cta .dl-btn{flex:1 1 100%}}
+.dl-app-link{margin:20px 0 0;color:#527068;line-height:1.5;overflow-wrap:anywhere}
+.dl-app-link strong{display:block;color:#0b3d2e}
+.dl-app-link a{color:#12634c;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.dl-note{margin:16px 0 0;color:#527068;font-size:.95rem}
+.dl-phone-zone{display:flex;justify-content:center;padding:6px 22px 30px;background:linear-gradient(180deg,#eaf7f0,#fff)}
+.dl-phone{width:min(320px,84vw);aspect-ratio:320/620;background:#10201b;border-radius:44px;padding:11px;box-shadow:0 26px 52px rgba(11,61,46,.24);transform:rotate(1.5deg)}
+.dl-screen{height:100%;border-radius:35px;overflow:hidden;background:#f4faf6;display:flex;flex-direction:column;position:relative}
+.dl-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:999px;background:#10201b;z-index:2}
+.dl-app-head{background:linear-gradient(150deg,#12634c,#1fa36e);color:#fff;padding:42px 20px 18px}
+.dl-app-head small{display:block;color:rgba(255,255,255,.88);font-size:.78rem;font-weight:700}
+.dl-app-head strong{display:block;font-size:1.2rem;margin-top:3px}
+.dl-app-body{padding:15px;flex:1}
+.dl-panel{background:#fff;border:1px solid #d7e9df;border-radius:16px;padding:14px 16px}
+.dl-panel small{color:#527068;font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.dl-panel b{display:block;font-size:1.45rem;color:#0b3d2e;margin-top:2px}
+.dl-panel span{color:#527068;font-size:.84rem}
+.dl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.dl-tile{background:#fff;border:1px solid #d7e9df;border-radius:15px;padding:13px 4px 11px;text-align:center;font-size:.78rem;font-weight:800;color:#0b3d2e}
+.dl-tile span{display:block;font-size:1.25rem;margin-bottom:5px}
+.dl-partner{display:block;width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px 16px;color:#fff;background:linear-gradient(120deg,#0b3d2e,#178a5f);text-align:left;cursor:pointer;box-shadow:none}
+.dl-partner small{display:block;color:rgba(255,255,255,.85);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.07em}
+.dl-partner strong{display:block;margin-top:3px;font-size:1rem;color:#fff}
+.dl-install-pill{margin-top:11px;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b3d2e;padding:10px 14px;border-radius:999px;font-weight:900;font-size:.9rem}
+.dl-app-nav{display:flex;justify-content:space-around;padding:10px 8px 15px;background:#fff;border-top:1px solid #d7e9df;font-size:.68rem;font-weight:800;color:#527068}
+.dl-app-nav span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.dl-app-nav .dl-on{color:#178a5f}
+.dl-block{padding:30px 22px}
+.dl-features{background:#d9f2e4}
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+@media(max-width:460px){.dl-grid{gap:20px 14px}}
+.dl-feature .dl-ic{width:54px;height:54px;border-radius:50%;background:#178a5f;color:#fff;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 10px 20px rgba(23,138,95,.28)}
+.dl-feature h3{margin:13px 0 0;font-size:1.08rem;color:#0b3d2e}
+.dl-feature p{margin:6px 0 0;color:#3d5f54;line-height:1.5;font-size:.95rem}
+.dl-steps{display:grid;gap:14px;margin-top:26px}
+.dl-step{background:#fff;border:1px solid #d7e9df;border-radius:20px;padding:22px}
+.dl-step .dl-num{width:44px;height:44px;border-radius:50%;background:#d9f2e4;color:#0e4d3a;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.dl-step h3{margin:14px 0 0;font-size:1.12rem;color:#0b3d2e}
+.dl-step p{margin:7px 0 0;color:#527068;line-height:1.55}
+.dl-inside{display:grid;gap:12px;margin-top:24px}
+.dl-inside-item{display:flex;align-items:center;gap:14px;border:1px solid #d7e9df;border-radius:18px;padding:16px;background:#fff}
+.dl-inside-item .dl-ic{width:48px;height:48px;border-radius:14px;background:#eaf7f0;display:grid;place-items:center;font-size:1.3rem;flex:none}
+.dl-inside-item strong{display:block;color:#0b3d2e}
+.dl-inside-item span{color:#527068;font-size:.92rem;line-height:1.4}
+.dl-band{background:linear-gradient(160deg,#0e4d3a,#0b3d2e);color:#fff;padding:34px 22px}
+.dl-band .dl-h2{color:#fff}
+.dl-band p{color:#bfe3d2;line-height:1.55;margin:12px 0 0}
+.dl-foot{background:#0b3d2e;color:#9fc9b6;padding:20px 22px;font-size:.92rem}
+.dl-foot strong{color:#fff}
+.dl-page2{background:linear-gradient(180deg,#fff,#eaf7f0)}
+.dl-back{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;min-height:48px;padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid #d7e9df;font-weight:900;color:#0e4d3a;cursor:pointer;box-shadow:none}
+.dl-choice-grid{display:grid;gap:16px;margin-top:30px}
+.dl-choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d7e9df;border-radius:24px;padding:26px 24px;cursor:pointer;box-shadow:0 10px 26px rgba(11,61,46,.07);margin:0}
+.dl-choice .dl-ic{width:62px;height:62px;border-radius:18px;background:#0b3d2e;color:#fff;display:grid;place-items:center;font-size:1.7rem}
+.dl-choice.dl-android .dl-ic{background:#178a5f}
+.dl-choice h3{margin:16px 0 0;font-size:1.4rem;color:#0b3d2e}
+.dl-choice p{margin:7px 0 0;color:#527068;line-height:1.5}
+.dl-choice .dl-go{margin-top:16px;display:inline-flex;font-weight:900;color:#178a5f}
+.dl-os-tag{display:inline-flex;margin-top:24px;background:#d9f2e4;color:#0e4d3a;font-weight:900;padding:9px 15px;border-radius:999px;font-size:.92rem}
+.dl-open{width:100%;margin-top:26px;min-height:64px;font-size:1.12rem;border-radius:18px;background:#178a5f;color:#fff}
+.dl-install-steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:13px}
+.dl-install-steps li{display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid #d7e9df;border-radius:20px;padding:19px}
+.dl-install-steps .dl-num{width:42px;height:42px;flex:none;border-radius:50%;background:#178a5f;color:#fff;display:grid;place-items:center;font-weight:900}
+.dl-install-steps strong{display:block;color:#0b3d2e;font-size:1.04rem}
+.dl-install-steps p{margin:5px 0 0;color:#527068;line-height:1.55}
+.dl-key{display:inline-block;background:#eaf7f0;border:1px solid #d7e9df;border-radius:8px;padding:1px 8px;font-weight:900;color:#0e4d3a;white-space:nowrap}
+.dl-done{margin-top:20px;background:#d9f2e4;border-radius:20px;padding:19px 21px;color:#0b3d2e;line-height:1.55}
+.dl-switch{margin-top:24px;color:#527068}
+.dl-switch button{display:inline;width:auto;margin:0;padding:6px 2px;background:none;border:0;box-shadow:none;color:#12634c;font-weight:900;cursor:pointer;font-size:1rem}
+.dl-res-group{margin-top:42px}
+.dl-res-head{display:flex;align-items:center;gap:13px}
+.dl-res-head .dl-ic{width:50px;height:50px;border-radius:50%;background:#178a5f;color:#fff;display:grid;place-items:center;font-size:1.35rem;flex:none}
+.dl-res-head h2{margin:0;font-size:clamp(1.4rem,6vw,1.9rem);color:#0b3d2e}
+.dl-res-grid{display:grid;gap:13px;margin-top:20px}
+.dl-res-card{background:#fff;border:1px solid #d7e9df;border-radius:20px;padding:21px;box-shadow:0 8px 22px rgba(11,61,46,.05)}
+.dl-res-card h3{margin:0;font-size:1.06rem;color:#0b3d2e;line-height:1.3}
+.dl-res-card p{margin:8px 0 0;color:#527068;line-height:1.55}
+.dl-res-card p strong{color:#0e4d3a}
+.dl-res-note{margin-top:34px;background:#d9f2e4;border-radius:20px;padding:21px;color:#0b3d2e;line-height:1.6}
+.dl-price-card{margin-top:28px;background:#fff;border:2px solid #178a5f;border-radius:26px;padding:28px 24px;box-shadow:0 14px 32px rgba(11,61,46,.12);text-align:left}
+.dl-price{margin:12px 0 0;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1;color:#0b3d2e;font-weight:900;letter-spacing:-.03em}
+.dl-price small{font-size:1rem;color:#527068;font-weight:800}
+.dl-price-equiv{margin:10px 0 0;color:#527068;font-size:1.02rem}
+.dl-included{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px;color:#12312a;line-height:1.5}
+.dl-included li{display:flex;gap:10px;align-items:flex-start}
+.dl-included li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:#d9f2e4;color:#0e4d3a;display:grid;place-items:center;font-weight:900}
+.dl-pay-wait{margin-top:24px;background:#eaf7f0;border:1.5px dashed #178a5f;border-radius:18px;padding:18px;color:#0e4d3a;line-height:1.55}
+.dl-pay-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;margin-top:16px;min-height:62px;padding:14px 18px;border-radius:18px;background:#9db8ad;color:#fff;font-size:1.08rem;font-weight:900;text-align:center;text-decoration:none;cursor:not-allowed;box-shadow:none}
+.dl-pay-btn.dl-pay-ready{background:#178a5f;cursor:pointer}
+/* Bandeiras de cartão (desenhadas só com CSS/texto, sem imagens externas) */
+.dl-brand-label{margin:20px 0 0;font-weight:900;color:#0b3d2e}
+.dl-brands{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(min-width:560px){.dl-brands{grid-template-columns:repeat(3,1fr)}}
+.dl-brand{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;margin:0;min-height:112px;padding:16px 8px 13px;background:#fff;border:2px solid #d7e9df;border-radius:18px;color:#0b3d2e;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.dl-brand:active{transform:scale(.98)}
+.dl-brand.dl-brand-on{border-color:#178a5f;background:#eaf7f0;box-shadow:0 0 0 3px rgba(23,138,95,.22)}
+.dl-brand-logo{height:44px;display:flex;align-items:center;justify-content:center}
+.dl-brand-name{font-size:.92rem;font-weight:900;line-height:1.2;text-align:center}
+.dl-brand-on .dl-brand-name::after{content:" ✓";color:#178a5f}
+.dl-logo-master{position:relative;width:64px;height:40px}
+.dl-logo-master i{position:absolute;top:2px;width:36px;height:36px;border-radius:50%}
+.dl-logo-master i:first-child{left:6px;background:#eb001b}
+.dl-logo-master i:last-child{right:6px;background:#f79e1b;opacity:.88}
+.dl-logo-visa{font-size:1.55rem;font-weight:900;font-style:italic;letter-spacing:.04em;color:#1a1f71}
+.dl-logo-mp{background:#00b1ea;color:#fff;font-weight:900;font-size:.82rem;line-height:1.15;text-align:center;padding:8px 12px;border-radius:999px}
+.dl-logo-hiper{background:#b3131b;color:#fff;font-weight:900;font-style:italic;font-size:.95rem;padding:8px 12px;border-radius:8px}
+.dl-logo-amex{background:#2e77bc;color:#fff;font-weight:900;font-size:.62rem;letter-spacing:.08em;line-height:1.25;text-align:center;padding:8px 10px;border-radius:6px}
+.dl-brand-chosen{margin:14px 0 0;color:#527068;font-size:.95rem}
+.dl-brand-chosen strong{color:#0e4d3a}
+.dl-continue-btn{width:100%;margin-top:16px;min-height:62px;border-radius:18px;background:#9db8ad;color:#fff;font-size:1.08rem;font-weight:900;cursor:not-allowed;box-shadow:none}
+.dl-continue-btn.dl-continue-ready{background:#178a5f;cursor:pointer}
+/* Parcelas do cartão (1x a 10x sobre R$ 600,00) — visual novo */
+.dl-parc-head{margin-top:24px;background:linear-gradient(160deg,#fff,#eaf7f0);border:2px solid #178a5f;border-radius:26px;padding:24px;box-shadow:0 14px 32px rgba(11,61,46,.12)}
+.dl-parc-brand{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #d7e9df;border-radius:18px;padding:14px 18px}
+.dl-parc-brand .dl-brand-logo{height:48px;min-width:72px}
+.dl-parc-brand small{display:block;color:#527068;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.dl-parc-brand strong{display:block;color:#0b3d2e;font-size:1.25rem;line-height:1.2}
+.dl-parc-plan{margin:20px 0 0;color:#0b3d2e;font-weight:900;font-size:clamp(.92rem,4.4vw,1.35rem);white-space:nowrap}
+.dl-parc-total{margin:6px 0 0;color:#527068;font-size:1.02rem}
+.dl-parc-total strong{color:#178a5f;font-size:1.5rem}
+.dl-parc-label{margin:28px 0 0;font-weight:900;color:#0b3d2e;font-size:1.08rem}
+.dl-parcelas{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.dl-parcela{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;min-height:64px;padding:16px 52px 16px 20px;background:#fff;border:2px solid #d7e9df;border-radius:18px;color:#0b3d2e;cursor:pointer;text-align:left;box-shadow:0 8px 20px rgba(11,61,46,.05);-webkit-tap-highlight-color:transparent}
+.dl-parcela:active{transform:scale(.98)}
+.dl-parcela b{font-size:clamp(.98rem,4.5vw,1.28rem);line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.dl-parcela .dl-parc-tot{color:#527068;font-size:.9rem;font-weight:800}
+.dl-parcela .dl-parc-check{position:absolute;top:50%;transform:translateY(-50%);right:14px;width:26px;height:26px;border-radius:50%;background:#fff;color:#178a5f;display:none;place-items:center;font-weight:900;font-size:.95rem}
+.dl-parcela.dl-parcela-on{border-color:#178a5f;background:linear-gradient(150deg,#178a5f,#0e6b47);color:#fff;box-shadow:0 12px 26px rgba(23,138,95,.32)}
+.dl-parcela.dl-parcela-on .dl-parc-tot{color:#d9f2e4}
+.dl-parcela.dl-parcela-on .dl-parc-check{display:grid}
+.dl-parc-bar{position:sticky;bottom:78px;margin-top:26px;background:#fff;border:2px solid #178a5f;border-radius:22px;padding:18px 20px;box-shadow:0 16px 36px rgba(11,61,46,.18)}
+.dl-parc-bar small{display:block;color:#527068;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.dl-parc-bar .dl-parc-resumo{margin:4px 0 0;color:#12312a;font-size:1.08rem;line-height:1.45}
+.dl-parc-bar .dl-parc-resumo strong{color:#0e4d3a}
+.dl-parc-bar .dl-pay-btn{margin-top:14px}
+/* Boleto (layout de aprovação; código de barras desenhado só com CSS) */
+.dl-boleto-card{margin-top:28px;background:#fff;border:2px solid #178a5f;border-radius:26px;padding:28px 24px;box-shadow:0 14px 32px rgba(11,61,46,.12);text-align:left}
+.dl-boleto-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #d7e9df;color:#527068;line-height:1.5}
+.dl-boleto-row strong{color:#0b3d2e;text-align:right}
+.dl-boleto-row.dl-boleto-valor strong{font-size:1.35rem;color:#178a5f}
+.dl-boleto-linha{margin-top:20px;background:#eaf7f0;border:1.5px dashed #178a5f;border-radius:16px;padding:16px;text-align:center}
+.dl-boleto-linha small{display:block;color:#527068;font-weight:800;margin-bottom:8px}
+.dl-boleto-linha code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;font-weight:700;color:#0b3d2e;word-break:break-all;line-height:1.7}
+.dl-boleto-barcode{margin:22px auto 0;height:74px;max-width:460px;border-radius:8px;background:repeating-linear-gradient(90deg,#0b3d2e 0 3px,#fff 3px 6px,#0b3d2e 6px 7px,#fff 7px 12px,#0b3d2e 12px 16px,#fff 16px 19px,#0b3d2e 19px 21px,#fff 21px 27px);opacity:.55}
+.dl-boleto-barcode-cap{margin:10px 0 0;text-align:center;color:#527068;font-size:.92rem}
+/* Pix (a chave só aparece na tela t-pix, depois de clicar em Pix) */
+.dl-pix-card{margin-top:28px;background:#fff;border:2px solid #178a5f;border-radius:26px;padding:28px 24px;box-shadow:0 14px 32px rgba(11,61,46,.12);text-align:center}
+.dl-pix-card small{display:block;color:#527068;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.dl-pix-chave{margin:10px 0 0;font-size:clamp(1.5rem,7vw,2.1rem);font-weight:900;color:#0b3d2e;letter-spacing:.02em;overflow-wrap:anywhere}
+.dl-pix-valor{margin:14px 0 0;color:#527068;line-height:1.5}
+.dl-pix-valor strong{color:#178a5f;font-size:1.25rem}
+.dl-copy-btn{width:100%;margin-top:20px;min-height:62px;border-radius:18px;background:#178a5f;color:#fff;font-size:1.08rem;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(11,61,46,.18)}
+.dl-pix-copiado{margin:12px 0 0;color:#178a5f;font-weight:900;min-height:1.4em}
 </style>
 </head>
 <body>
-<header><div><div class="logo2"><svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20C8 8 32 8 38 20 32 32 8 32 2 20Z"/><polyline points="9,20 15,20 18,13 22,27 25,20 31,20"/></svg><div><div class="w1">EYER</div><div class="w2">ON HEALTH</div></div></div><div class="sub"><span id="nomePac"></span></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><small id="hora"></small><select id="langSel" aria-label="Idioma" onchange="setLang(this.value)" style="width:auto;min-width:76px;margin:0;padding:5px 6px;font-size:.76rem;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option></select></div></header>
+<header><div><div class="logo2" onclick="ativarAba('painel')" style="cursor:pointer" role="button" aria-label="Eyer on Health — abrir o Painel"><svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20C8 8 32 8 38 20 32 32 8 32 2 20Z"/><polyline points="9,20 15,20 18,13 22,27 25,20 31,20"/></svg><div><div class="w1">EYER</div><div class="w2">ON HEALTH</div></div></div><div class="sub"><span id="nomePac"></span></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><small id="hora"></small><select id="langSel" aria-label="Idioma" onchange="setLang(this.value)" style="width:auto;min-width:76px;margin:0;padding:5px 6px;font-size:.76rem;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option></select></div></header>
+<!-- Menu das páginas incluídas. Para uma página nova depois,
+     acrescente aqui um botão com onclick="mostrarPagina('nome')" e a seção t-nome. -->
+<div class="dl-menu" role="navigation" aria-label="Páginas">
+  <button type="button" data-dl="inicio" onclick="mostrarPagina('inicio')">Início</button>
+  <button type="button" data-dl="recursos" onclick="mostrarPagina('recursos')">Recursos</button>
+  <button type="button" data-dl="pagamento" onclick="mostrarPagina('pagamento')">Pagamento</button>
+  <button type="button" data-dl="baixar" onclick="mostrarPagina('baixar')">Baixar app</button>
+</div>
 <div id="parBanner" style="max-width:700px;margin:0 auto"></div>
 
 <!-- PAINEL -->
@@ -416,7 +604,7 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
   <div class="card"><h2>🚿 Sensores de movimento (banheiros)</h2><div id="sens"></div>
     <small>Sem câmera nos banheiros, só sensor. Alerta quando o movimento contínuo passa do tempo definido em Ajustes.</small></div>
   <div class="card"><h2>📹 Câmeras (sala, cozinha, quarto, corredor)</h2>
-    <div id="camLock"><label>PIN do responsável</label><input id="pin" type="password" inputmode="numeric"><button onclick="abrirCam()">Liberar</button></div>
+    <div id="camLock"><label>PIN do responsável</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button type="button" id="btnLiberar">Liberar</button><div id="pinMsg" style="display:none;color:var(--bad);font-weight:700;margin-top:8px"></div></div>
     <div id="camBox" style="display:none"><div id="cv">Escolha uma câmera</div><div id="cams"></div>
     <button class="sec" onclick="somCam()">🔊 Som da câmera: ligar / desligar</button>
     <button class="sec" onclick="testarG2R()">🔗 Testar go2rtc em nova aba (sala)</button>
@@ -451,6 +639,409 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
     <textarea id="cfgImp" rows="2" style="font-size:.7rem" placeholder="Cole o link ou o código"></textarea>
     <button class="sec" onclick="importarCfgManual()">Importar configuração</button></div>
   <p style="margin-top:14px;font-size:.72rem;color:var(--mut)">⚠️ Auxílio de acompanhamento, não substitui avaliação médica. Em emergência, ligue 192 (SAMU). Dados de saúde e imagens exigem consentimento (LGPD). Os dados ficam só neste aparelho.</p>
+</section>
+
+<!-- ===== PÁGINAS INCLUÍDAS =====
+     Para acrescentar uma página nova depois: copie uma seção dl-page,
+     troque o id para t-nome e acrescente o botão no menu .dl-menu. -->
+
+<!-- INÍCIO / APRESENTAÇÃO -->
+<section id="t-inicio" class="dl-page">
+  <div class="dl-wrap">
+    <div class="dl-hero">
+      <span class="dl-badge"><i></i> Eyer on Health</span>
+      <h1 class="dl-h1">Sua saúde, <span>na palma da mão.</span></h1>
+      <p class="dl-lead">Um app simples para o dia a dia: acompanhe suas medidas, remédios, vacinas e exames, e veja sua casa — tudo em um só lugar, direto no celular.</p>
+      <div class="dl-cta">
+        <button type="button" class="dl-btn dl-btn-iphone" onclick="mostrarPagina('ios')">Baixar para iPhone</button>
+        <button type="button" class="dl-btn dl-btn-android" onclick="mostrarPagina('android')">Baixar para Android</button>
+      </div>
+      <p class="dl-app-link"><strong>Link do app:</strong>
+        <a href="https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/">https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/</a></p>
+      <p class="dl-note">✓ Funciona no iPhone e no Android. Leve, rápido e fácil de instalar.</p>
+    </div>
+    <div class="dl-phone-zone">
+      <div class="dl-phone"><div class="dl-screen">
+        <div class="dl-notch"></div>
+        <div class="dl-app-head"><small>Eyer on Health</small><strong>Como está sua saúde hoje?</strong></div>
+        <div class="dl-app-body">
+          <div class="dl-panel"><small>Painel</small><b>Tudo em dia</b><span>Suas informações em um só lugar</span></div>
+          <div class="dl-tiles">
+            <div class="dl-tile"><span>❤️</span>Medir</div>
+            <div class="dl-tile"><span>💊</span>Remédios</div>
+            <div class="dl-tile"><span>💉</span>Vacinas</div>
+            <div class="dl-tile"><span>📂</span>Exames</div>
+            <div class="dl-tile"><span>🏡</span>Casa</div>
+            <div class="dl-tile"><span>⚙️</span>Ajustes</div>
+          </div>
+          <button type="button" class="dl-partner" onclick="mostrarPagina('baixar')" aria-label="Empresas parceiras — Instale no celular em poucos toques">
+            <small>Empresas parceiras</small>
+            <strong>Veja quem colabora com você</strong>
+            <span class="dl-install-pill">⬇ Instale no celular</span>
+          </button>
+        </div>
+        <div class="dl-app-nav">
+          <span class="dl-on">▦<br>Painel</span><span>❤️<br>Medir</span><span>🏡<br>Casa</span><span>⚙️<br>Ajustes</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="dl-block dl-features">
+      <p class="dl-kicker">Recursos</p>
+      <h2 class="dl-h2">Tudo o que você precisa, em um só app</h2>
+      <div class="dl-grid">
+        <div class="dl-feature"><span class="dl-ic">▦</span><h3>Painel</h3><p>O resumo da sua saúde em um só lugar, logo ao abrir o app.</p></div>
+        <div class="dl-feature"><span class="dl-ic">❤️</span><h3>Medir</h3><p>Registre suas medições de saúde e acompanhe como você está.</p></div>
+        <div class="dl-feature"><span class="dl-ic">💊</span><h3>Remédios</h3><p>Organize seus remédios e os horários de cada um.</p></div>
+        <div class="dl-feature"><span class="dl-ic">💉</span><h3>Vacinas</h3><p>Guarde o registro das suas vacinas sempre à mão.</p></div>
+        <div class="dl-feature"><span class="dl-ic">📂</span><h3>Exames</h3><p>Guarde os resultados dos seus exames em um só lugar.</p></div>
+        <div class="dl-feature"><span class="dl-ic">🏡</span><h3>Casa</h3><p>Veja as câmeras da sua casa direto pelo app.</p></div>
+        <div class="dl-feature"><span class="dl-ic">⚙️</span><h3>Ajustes</h3><p>Configure o app do seu jeito.</p></div>
+      </div>
+      <p style="margin-top:30px"><button type="button" class="dl-btn dl-btn-android" onclick="mostrarPagina('recursos')">Ver a página de Recursos</button></p>
+    </div>
+
+    <div class="dl-block">
+      <p class="dl-kicker">Como funciona</p>
+      <h2 class="dl-h2">Comece em três passos simples</h2>
+      <div class="dl-steps">
+        <div class="dl-step"><span class="dl-num">1</span><h3>Escolha o seu celular</h3><p>Toque em <strong>Baixar para iPhone</strong> ou em <strong>Baixar para Android</strong>, conforme o seu aparelho.</p></div>
+        <div class="dl-step"><span class="dl-num">2</span><h3>Abra o Eyer on Health</h3><p>O app abre no seu celular, sem precisar de loja de aplicativos.</p></div>
+        <div class="dl-step"><span class="dl-num">3</span><h3>Adicione à tela inicial</h3><p>Siga os passos curtos da próxima tela e o ícone fica na sua tela, como qualquer outro app.</p></div>
+      </div>
+
+      <h2 class="dl-h2" style="margin-top:52px">Dentro do app</h2>
+      <p class="dl-lead">Sete áreas simples de usar, com botões grandes e letras fáceis de ler.</p>
+      <div class="dl-inside">
+        <div class="dl-inside-item"><span class="dl-ic">▦</span><div><strong>Painel</strong><span>O resumo da sua saúde</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">❤️</span><div><strong>Medir</strong><span>Suas medidas do dia a dia</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">💊</span><div><strong>Remédios</strong><span>Seus medicamentos organizados</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">💉</span><div><strong>Vacinas</strong><span>Sua carteira de vacinação</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">📂</span><div><strong>Exames</strong><span>Seus exames guardados</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">🏡</span><div><strong>Casa</strong><span>Sua casa na tela do celular</span></div></div>
+        <div class="dl-inside-item"><span class="dl-ic">⚙️</span><div><strong>Ajustes</strong><span>Deixe o app do seu jeito</span></div></div>
+      </div>
+    </div>
+
+    <div class="dl-band">
+      <p class="dl-kicker" style="color:#8fd8b4">Baixar o app</p>
+      <h2 class="dl-h2">Pronto para começar?</h2>
+      <p>Escolha o seu celular e siga os passos. Em poucos toques o Eyer on Health fica na sua tela inicial.</p>
+      <div class="dl-cta">
+        <button type="button" class="dl-btn dl-btn-light" onclick="mostrarPagina('ios')">Baixar para iPhone</button>
+        <button type="button" class="dl-btn dl-btn-outline" onclick="mostrarPagina('android')">Baixar para Android</button>
+      </div>
+    </div>
+    <div class="dl-foot"><strong>Eyer on Health</strong> · Sua saúde na palma da mão · iPhone e Android</div>
+  </div>
+</section>
+
+<!-- BAIXAR: ESCOLHA DO SISTEMA -->
+<section id="t-baixar" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('inicio')">‹ Voltar</button>
+    <h1 class="dl-h1">Qual é o seu celular?</h1>
+    <p class="dl-lead">Escolha abaixo para ver como baixar e instalar o <strong>Eyer on Health</strong> no seu aparelho.</p>
+    <div class="dl-choice-grid">
+      <button type="button" class="dl-choice" onclick="mostrarPagina('ios')">
+        <span class="dl-ic">🍎</span>
+        <h3>iPhone</h3>
+        <p>Para celulares Apple, com o sistema iOS.</p>
+        <span class="dl-go">Baixar no iPhone ›</span>
+      </button>
+      <button type="button" class="dl-choice dl-android" onclick="mostrarPagina('android')">
+        <span class="dl-ic">🤖</span>
+        <h3>Android</h3>
+        <p>Para celulares Samsung, Motorola, Xiaomi e outros.</p>
+        <span class="dl-go">Baixar no Android ›</span>
+      </button>
+    </div>
+  </div></div>
+</section>
+
+<!-- iOS -->
+<section id="t-ios" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('baixar')">‹ Voltar</button>
+    <div><span class="dl-os-tag">iPhone · iOS</span></div>
+    <h1 class="dl-h1">Baixar no iPhone</h1>
+    <p class="dl-lead">Toque no botão para abrir o app e depois siga os passos para deixar o ícone na sua Tela de Início.</p>
+    <button type="button" class="dl-btn dl-open" onclick="ativarAba('painel')">⬇ Abrir o Eyer on Health</button>
+    <p class="dl-app-link"><strong>Link do app:</strong>
+      <a href="https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/">https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/</a></p>
+    <ol class="dl-install-steps">
+      <li><span class="dl-num">1</span><div><strong>Abra o app no Safari</strong><p>Toque no botão acima. O Eyer on Health abre no navegador do iPhone.</p></div></li>
+      <li><span class="dl-num">2</span><div><strong>Toque em Compartilhar</strong><p>Na parte de baixo da tela do Safari, toque no botão <span class="dl-key">Compartilhar</span> — o quadrado com a seta para cima.</p></div></li>
+      <li><span class="dl-num">3</span><div><strong>Toque em “Adicionar à Tela de Início”</strong><p>Deslize a lista de opções e toque em <span class="dl-key">Adicionar à Tela de Início</span>.</p></div></li>
+      <li><span class="dl-num">4</span><div><strong>Toque em “Adicionar”</strong><p>Confirme no canto superior da tela. Pronto: o ícone do app aparece na sua Tela de Início.</p></div></li>
+    </ol>
+    <div class="dl-done">Depois disso, abra o <strong>Eyer on Health</strong> sempre pelo ícone na Tela de Início, como qualquer outro app.</div>
+    <p class="dl-switch">Seu celular não é iPhone? <button type="button" onclick="mostrarPagina('android')">Ver como baixar no Android</button></p>
+  </div></div>
+</section>
+
+<!-- Android -->
+<section id="t-android" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('baixar')">‹ Voltar</button>
+    <div><span class="dl-os-tag">Android</span></div>
+    <h1 class="dl-h1">Baixar no Android</h1>
+    <p class="dl-lead">Toque no botão para abrir o app e depois siga os passos para deixar o ícone na sua tela inicial.</p>
+    <button type="button" class="dl-btn dl-open" onclick="ativarAba('painel')">⬇ Abrir o Eyer on Health</button>
+    <p class="dl-app-link"><strong>Link do app:</strong>
+      <a href="https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/">https://alejandrocaixapregos-beep.github.io/Eyer-on-Health-teste/</a></p>
+    <ol class="dl-install-steps">
+      <li><span class="dl-num">1</span><div><strong>Abra o app no Chrome</strong><p>Toque no botão acima. O Eyer on Health abre no navegador do seu celular.</p></div></li>
+      <li><span class="dl-num">2</span><div><strong>Toque no menu do Chrome</strong><p>No canto superior da tela, toque nos <span class="dl-key">três pontinhos ⋮</span>.</p></div></li>
+      <li><span class="dl-num">3</span><div><strong>Toque em “Instalar app”</strong><p>Escolha <span class="dl-key">Instalar app</span> ou <span class="dl-key">Adicionar à tela inicial</span>, conforme aparecer no seu celular.</p></div></li>
+      <li><span class="dl-num">4</span><div><strong>Confirme a instalação</strong><p>Toque em <span class="dl-key">Instalar</span> ou <span class="dl-key">Adicionar</span>. O ícone do app aparece na sua tela inicial.</p></div></li>
+    </ol>
+    <div class="dl-done">Depois disso, abra o <strong>Eyer on Health</strong> sempre pelo ícone na tela inicial, como qualquer outro app.</div>
+    <p class="dl-switch">Seu celular é iPhone? <button type="button" onclick="mostrarPagina('ios')">Ver como baixar no iPhone</button></p>
+  </div></div>
+</section>
+
+<!-- RECURSOS -->
+<section id="t-recursos" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('inicio')">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Recursos</p>
+    <h1 class="dl-h1">O que o Eyer on Health faz</h1>
+    <p class="dl-lead">Monitoramento da saúde, lembretes de remédios e vacinas, médicos e exames, segurança em casa e ajustes — tudo em um só app, no celular do paciente e com avisos para o responsável.</p>
+
+    <div class="dl-res-group">
+      <div class="dl-res-head"><span class="dl-ic">❤️</span><h2>Monitoramento</h2></div>
+      <div class="dl-res-grid">
+        <div class="dl-res-card"><h3>Painel e evolução</h3><p>O resumo da saúde logo ao abrir o app, com gráfico de <strong>evolução</strong>. As linhas laranja mostram os <strong>limites definidos para o paciente</strong>.</p></div>
+        <div class="dl-res-card"><h3>Smartwatch: batimentos ao vivo</h3><p>Batimentos ao vivo por <strong>Bluetooth</strong>, no Chrome do Android. Se a conexão cair, o app <strong>reconecta sozinho</strong> e avisa o responsável se ficar <strong>mais de 5 minutos sem sinal</strong>. No <strong>Apple Watch</strong>, os batimentos chegam por importação pelo app Atalhos.</p></div>
+        <div class="dl-res-card"><h3>Batimentos e pressão arterial</h3><p>Os <strong>batimentos cardíacos</strong> e a <strong>pressão arterial</strong> (sistólica e diastólica) vindos do relógio, reunidos no Painel.</p></div>
+        <div class="dl-res-card"><h3>FreeStyle Libre 2 automático</h3><p>A glicose chega sozinha pelo caminho: <strong>sensor → app LibreLink → LibreLinkUp → ponte Nightscout → Eyer on Health</strong>, sincronizando <strong>a cada 2 minutos</strong>. O endereço do Nightscout é configurado em Ajustes.</p></div>
+        <div class="dl-res-card"><h3>Outros sensores de glicose</h3><p>Também acompanha sensores <strong>Accu-Chek</strong>, <strong>Sibionics GS1 Eco</strong>, <strong>Medlevensohn Smart 2.0</strong> e <strong>Yuwell Anytime 5</strong>, com a glicose em mg/dL por paciente.</p></div>
+        <div class="dl-res-card"><h3>Sono</h3><p>Registra as <strong>horas dormidas</strong> e a <strong>qualidade</strong> da última noite, com a <strong>média de 7 dias</strong>. A meta de horas por noite fica em Ajustes e deve ser combinada com o médico.</p></div>
+        <div class="dl-res-card"><h3>Histórico</h3><p>O histórico das medições guardado no app, com botão para <strong>enviar um resumo para o médico</strong>.</p></div>
+      </div>
+    </div>
+
+    <div class="dl-res-group">
+      <div class="dl-res-head"><span class="dl-ic">💊</span><h2>Remédios e vacinas</h2></div>
+      <div class="dl-res-grid">
+        <div class="dl-res-card"><h3>Lembrete de remédios em voz alta</h3><p>Na hora marcada, o lembrete <strong>toca em voz alta</strong>, com o app aberto. Você confirma tocando em <strong>“Já tomei”</strong>.</p></div>
+        <div class="dl-res-card"><h3>Aviso ao responsável</h3><p>Se o remédio não for confirmado em <strong>30 minutos</strong>, o app <strong>avisa o responsável</strong> e repete o aviso <strong>a cada 5 minutos</strong> até a confirmação.</p></div>
+        <div class="dl-res-card"><h3>Sempre seguindo a receita</h3><p>A lista de medicamentos segue <strong>sempre a receita do médico</strong>: o app só lembra os horários e <strong>não indica doses</strong>.</p></div>
+        <div class="dl-res-card"><h3>Vacinas para 50 anos ou mais</h3><p>Informações com base no <strong>calendário da SBIm 2026/2027</strong> (Sociedade Brasileira de Imunizações) e no que o <strong>SUS</strong> oferece, sem substituir a orientação médica.</p></div>
+        <div class="dl-res-card"><h3>Carteira de vacinação</h3><p>Anote a <strong>data de cada dose</strong>: o app mostra no Painel quando uma dose está chegando e envia um <strong>aviso semanal</strong> sobre vacinas pendentes.</p></div>
+      </div>
+    </div>
+
+    <div class="dl-res-group">
+      <div class="dl-res-head"><span class="dl-ic">📂</span><h2>Médicos e exames</h2></div>
+      <div class="dl-res-grid">
+        <div class="dl-res-card"><h3>Meus médicos</h3><p>Cadastre cada médico com <strong>nome</strong>, <strong>especialidade</strong>, <strong>WhatsApp</strong> e <strong>e-mail</strong> (opcional), sempre à mão dentro do app.</p></div>
+        <div class="dl-res-card"><h3>Salvar exames</h3><p>Guarde cada exame em <strong>foto ou PDF</strong>, com <strong>tipo</strong>, <strong>data</strong> e <strong>observação</strong>.</p></div>
+        <div class="dl-res-card"><h3>Exames guardados com cuidado</h3><p>Compartilhe os exames <strong>só com o médico do paciente</strong>: ao enviar, o arquivo sai do aparelho. Dados de saúde são sensíveis (<strong>LGPD</strong>).</p></div>
+      </div>
+    </div>
+
+    <div class="dl-res-group">
+      <div class="dl-res-head"><span class="dl-ic">🏡</span><h2>Casa e segurança</h2></div>
+      <div class="dl-res-grid">
+        <div class="dl-res-card"><h3>Sensores de movimento nos banheiros</h3><p><strong>Sem câmera nos banheiros, só sensor.</strong> O app alerta quando o movimento contínuo passa do tempo definido em Ajustes.</p></div>
+        <div class="dl-res-card"><h3>Câmeras da casa</h3><p>Veja as câmeras da <strong>sala, cozinha, quarto e corredor</strong> direto pelo app, protegidas pelo <strong>PIN do responsável</strong>.</p></div>
+        <div class="dl-res-card"><h3>Escuta de pedido de socorro</h3><p>O app escuta pelo microfone do aparelho e reconhece frases como <strong>“socorro”</strong>, <strong>“me ajuda”</strong>, <strong>“preciso de ajuda”</strong>, <strong>“caí”</strong> e <strong>“estou passando mal”</strong> — e também pode alertar por <strong>barulho muito forte</strong>, como uma queda ou um grito.</p></div>
+        <div class="dl-res-card"><h3>Botão de socorro</h3><p>Um toque para <strong>avisar o responsável no WhatsApp</strong> ou <strong>ligar para o SAMU, no 192</strong>.</p></div>
+      </div>
+    </div>
+
+    <div class="dl-res-group">
+      <div class="dl-res-head"><span class="dl-ic">⚙️</span><h2>Ajustes e instalação</h2></div>
+      <div class="dl-res-grid">
+        <div class="dl-res-card"><h3>Instalar no celular</h3><p>No <strong>iPhone (Safari)</strong>: Compartilhar › Adicionar à Tela de Início. No <strong>Android (Chrome)</strong>: menu ⋮ › Instalar app. O ícone fica na tela inicial, como qualquer outro app.</p></div>
+        <div class="dl-res-card"><h3>Aparência</h3><p>Escolha a <strong>cor do app</strong> e o <strong>modo</strong> de exibição, do seu jeito.</p></div>
+        <div class="dl-res-card"><h3>Alertas falados</h3><p>O app pode <strong>falar em voz alta</strong> os alertas e as indicações de consulta, para ninguém perder um aviso importante.</p></div>
+        <div class="dl-res-card"><h3>Link de configuração</h3><p>Preencha os ajustes (paciente, PIN, remédios, médicos, câmeras), gere o <strong>link de configuração</strong> e envie ao cliente <strong>em conversa privada</strong>: ao abrir no celular dele, tudo fica salvo.</p></div>
+        <div class="dl-res-card"><h3>Dados só no aparelho</h3><p>Os dados ficam <strong>só neste aparelho</strong>. O Eyer on Health é um auxílio de acompanhamento e <strong>não substitui a avaliação médica</strong>.</p></div>
+      </div>
+    </div>
+
+    <div class="dl-res-note"><strong>Em emergência, ligue 192 (SAMU).</strong> O Eyer on Health ajuda no acompanhamento do dia a dia, mas não substitui a avaliação médica. Dados de saúde e imagens exigem consentimento (LGPD).</div>
+
+    <div class="dl-band" style="margin-top:34px;border-radius:26px">
+      <h2 class="dl-h2">Plano anual do Eyer on Health</h2>
+      <p>Baixe o app depois de pagar o plano anual.</p>
+      <div class="dl-cta">
+        <button type="button" class="dl-btn dl-btn-light" data-dl-pagina="pagamento">Ir para Pagamento</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="t-pagamento" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('inicio')">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Pagamento</p>
+    <h1 class="dl-h1 dl-h1-linha">Plano anual do Eyer on Health</h1>
+    <p class="dl-lead">Um ano de uso do app, com todos os recursos de acompanhamento da saúde e da casa em um só lugar.</p>
+
+    <div class="dl-price-card">
+      <p class="dl-kicker">Plano anual</p>
+      <p class="dl-price">R$ 600,00 <small>por ano</small></p>
+      <p class="dl-price-equiv">Equivalente a <strong>R$ 50,00 por mês</strong>.</p>
+      <ul class="dl-included">
+        <li>Monitoramento: painel e evolução, batimentos, pressão, glicose e sono</li>
+        <li>Remédios e vacinas: lembrete em voz alta, aviso ao responsável e carteira de vacinação</li>
+        <li>Médicos e exames: cadastro de médicos e exames guardados em foto ou PDF</li>
+        <li>Casa e segurança: sensores de banheiro, câmeras com PIN e escuta de pedido de socorro</li>
+        <li>Ajustes e instalação no iPhone ou no Android, com alertas falados</li>
+      </ul>
+    </div>
+
+    <h2 class="dl-h2" style="margin-top:38px">Formas de pagamento</h2>
+    <p class="dl-lead">Escolha como prefere pagar o plano anual de R$ 600,00:</p>
+    <div class="dl-choice-grid">
+      <div class="dl-choice">
+        <span class="dl-ic">◆</span>
+        <h3>Pix</h3>
+        <p>Pague pelo Pix, direto do aplicativo do seu banco.</p>
+        <button type="button" class="dl-continue-btn dl-continue-ready" onclick="mostrarPagina('pix')">Continuar com Pix</button>
+      </div>
+      <div class="dl-choice dl-android">
+        <span class="dl-ic">💳</span>
+        <h3>Cartão de crédito/débito</h3>
+        <p>Pague com cartão de crédito ou de débito.</p>
+        <p class="dl-brand-label">Escolha a bandeira do seu cartão:</p>
+        <div class="dl-brands" role="group" aria-label="Bandeiras de cartão aceitas">
+          <button type="button" class="dl-brand" data-brand="Mastercard" aria-pressed="false">
+            <span class="dl-brand-logo"><span class="dl-logo-master" aria-hidden="true"><i></i><i></i></span></span>
+            <span class="dl-brand-name">Mastercard</span>
+          </button>
+          <button type="button" class="dl-brand" data-brand="Visa" aria-pressed="false">
+            <span class="dl-brand-logo"><span class="dl-logo-visa" aria-hidden="true">VISA</span></span>
+            <span class="dl-brand-name">Visa</span>
+          </button>
+          <button type="button" class="dl-brand" data-brand="Mercado Pago" aria-pressed="false">
+            <span class="dl-brand-logo"><span class="dl-logo-mp" aria-hidden="true">mercado<br>pago</span></span>
+            <span class="dl-brand-name">Mercado Pago</span>
+          </button>
+          <button type="button" class="dl-brand" data-brand="Hipercard" aria-pressed="false">
+            <span class="dl-brand-logo"><span class="dl-logo-hiper" aria-hidden="true">Hipercard</span></span>
+            <span class="dl-brand-name">Hipercard</span>
+          </button>
+          <button type="button" class="dl-brand" data-brand="American Express" aria-pressed="false">
+            <span class="dl-brand-logo"><span class="dl-logo-amex" aria-hidden="true">AMERICAN<br>EXPRESS</span></span>
+            <span class="dl-brand-name">American Express</span>
+          </button>
+        </div>
+        <p class="dl-brand-chosen" id="dlBrandChosen">Toque em uma bandeira para escolher.</p>
+        <button type="button" class="dl-continue-btn" id="dlContinuarCartao" disabled>Escolha a bandeira para continuar</button>
+      </div>
+      <div class="dl-choice">
+        <span class="dl-ic">🧾</span>
+        <h3>Boleto</h3>
+        <p>Pague por boleto bancário.</p>
+        <button type="button" class="dl-continue-btn dl-continue-ready" onclick="mostrarPagina('boleto')">Continuar com boleto</button>
+      </div>
+    </div>
+
+    <div class="dl-pay-wait">
+      <strong>Pix:</strong> toque em “Continuar com Pix” para ver a chave e pagar pelo aplicativo do seu banco. Cartão e boleto serão ativados quando o link de pagamento estiver pronto.
+    </div>
+  </div></div>
+</section>
+
+<!-- PARCELAS DO CARTÃO (visual novo para aprovação) -->
+<section id="t-parcelas" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" data-dl-voltar="pagamento">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Pagamento com cartão</p>
+    <h1 class="dl-h1">Em quantas parcelas?</h1>
+
+    <div class="dl-parc-head">
+      <div class="dl-parc-brand">
+        <span class="dl-brand-logo" id="dlParcelaBandeiraLogo" aria-hidden="true"><span style="font-size:2rem">💳</span></span>
+        <span><small>Bandeira escolhida</small><strong id="dlParcelaBandeira">—</strong></span>
+      </div>
+      <p class="dl-parc-plan">Plano anual do Eyer on Health</p>
+      <p class="dl-parc-total">Total: <strong>R$ 600,00</strong></p>
+    </div>
+
+    <p class="dl-parc-label">Toque para escolher de 1x até 10x:</p>
+    <div class="dl-parcelas" role="group" aria-label="Opções de parcelamento de 1 a 10 parcelas">
+        <button type="button" class="dl-parcela dl-parcela-on" data-parcelas="1" data-valor="R$ 600,00" aria-pressed="true"><span class="dl-parc-check" aria-hidden="true">✓</span><b>1x de R$ 600,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="2" data-valor="R$ 300,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>2x de R$ 300,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="3" data-valor="R$ 200,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>3x de R$ 200,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="4" data-valor="R$ 150,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>4x de R$ 150,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="5" data-valor="R$ 120,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>5x de R$ 120,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="6" data-valor="R$ 100,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>6x de R$ 100,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="7" data-valor="R$ 85,71" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>7x de R$ 85,71</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="8" data-valor="R$ 75,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>8x de R$ 75,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="9" data-valor="R$ 66,67" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>9x de R$ 66,67</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+        <button type="button" class="dl-parcela" data-parcelas="10" data-valor="R$ 60,00" aria-pressed="false"><span class="dl-parc-check" aria-hidden="true">✓</span><b>10x de R$ 60,00</b><span class="dl-parc-tot">Total de R$ 600,00</span></button>
+    </div>
+
+    <p class="dl-note">Valores calculados sobre o total de R$ 600,00. As condições finais do parcelamento são as do provedor de pagamento.</p>
+
+    <div class="dl-parc-bar">
+      <small>Resumo</small>
+      <p class="dl-parc-resumo" id="dlParcelaResumo">Você escolheu <strong>1x de R$ 600,00</strong> — total de <strong>R$ 600,00</strong>.</p>
+      <a class="dl-pay-btn dl-pay-ready" id="dlPayCartao" href="https://link.mercadopago.com.br/alejandro" target="_blank" rel="noopener">Pagar agora</a>
+    </div>
+
+    <p style="margin-top:18px"><button type="button" class="dl-back" data-dl-voltar="pagamento">‹ Voltar para as formas de pagamento</button></p>
+  </div></div>
+</section>
+
+<!-- BOLETO (layout de aprovação; nenhum boleto real é emitido aqui) -->
+<section id="t-boleto" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('pagamento')">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Pagamento por boleto</p>
+    <h1 class="dl-h1">Boleto do plano anual</h1>
+    <p class="dl-lead">Plano anual do <strong>Eyer on Health</strong>: <strong>R$ 600,00</strong>. Confira os dados do boleto abaixo:</p>
+
+    <div class="dl-boleto-card">
+      <div class="dl-boleto-row"><span>Beneficiário</span><strong>Eyer on Health</strong></div>
+      <div class="dl-boleto-row"><span>Plano</span><strong>Anual</strong></div>
+      <div class="dl-boleto-row dl-boleto-valor"><span>Valor do boleto</span><strong>R$ 600,00</strong></div>
+      <div class="dl-boleto-row"><span>Vencimento</span><strong>A definir na emissão</strong></div>
+      <div class="dl-boleto-linha">
+        <small>Linha digitável (exemplo, aguardando emissão)</small>
+        <code>00000.00000 00000.000000 00000.000000 0 00000000000000</code>
+      </div>
+      <div class="dl-boleto-barcode" aria-hidden="true"></div>
+      <p class="dl-boleto-barcode-cap">O código de barras aparece aqui quando o boleto for emitido.</p>
+    </div>
+
+    <p class="dl-note">Esta é a página do boleto para aprovação do layout. O boleto de verdade, com código de barras e linha digitável reais, será emitido pelo provedor de pagamento ou pelo banco. Nenhum pagamento é feito nesta página por enquanto.</p>
+    <a class="dl-pay-btn dl-pay-ready" id="dlPayBoleto" href="https://link.mercadopago.com.br/alejandro" target="_blank" rel="noopener">Pagar agora</a>
+    <p style="margin-top:14px"><button type="button" class="dl-back" onclick="mostrarPagina('pagamento')">‹ Voltar para as formas de pagamento</button></p>
+  </div></div>
+</section>
+
+<!-- PIX (a chave só aparece aqui, depois de clicar em Pix) -->
+<section id="t-pix" class="dl-page">
+  <div class="dl-wrap dl-page2"><div class="dl-pad">
+    <button type="button" class="dl-back" onclick="mostrarPagina('pagamento')">‹ Voltar</button>
+    <p class="dl-kicker" style="margin-top:26px">Pagamento por Pix</p>
+    <h1 class="dl-h1">Pague com a chave Pix</h1>
+    <p class="dl-lead">Plano anual do <strong>Eyer on Health</strong>: <strong>R$ 600,00</strong>. Copie a chave abaixo e pague pelo aplicativo do seu banco:</p>
+
+    <div class="dl-pix-card">
+      <small>Chave Pix</small>
+      <p class="dl-pix-chave" id="dlPixChave">564.014.695-87</p>
+      <p class="dl-pix-valor">Valor do pagamento: <strong>R$ 600,00</strong></p>
+      <button type="button" class="dl-copy-btn" id="dlCopyPix">Copiar chave Pix</button>
+      <p class="dl-pix-copiado" id="dlPixCopiado" role="status" aria-live="polite"></p>
+    </div>
+
+    <ol class="dl-install-steps">
+      <li><span class="dl-num">1</span><div><strong>Copie a chave Pix</strong><p>Toque no botão “Copiar chave Pix” acima.</p></div></li>
+      <li><span class="dl-num">2</span><div><strong>Abra o aplicativo do seu banco</strong><p>Entre em Pix, escolha pagar com chave e cole a chave copiada.</p></div></li>
+      <li><span class="dl-num">3</span><div><strong>Confira antes de confirmar</strong><p>Confira o nome de quem recebe e o valor de <strong>R$ 600,00</strong>. Só confirme se estiver tudo certo.</p></div></li>
+    </ol>
+
+    <p style="margin-top:14px"><button type="button" class="dl-back" onclick="mostrarPagina('pagamento')">‹ Voltar para as formas de pagamento</button></p>
+  </div></div>
 </section>
 
 <nav id="nav">
@@ -488,6 +1079,120 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
       b.addEventListener('touchend',function(ev){ev.preventDefault();abrir(nome);},{passive:false});
     })(botoes[k]);
   }
+})();
+</script>
+
+<!-- Navegação das páginas incluídas (início/recursos/baixar/pagamento).
+     PAGAMENTO_LINK: quando o provedor estiver definido, cole aqui os links
+     de checkout de cada forma de pagamento. Enquanto estiverem vazios,
+     os botões ficam desativados com "Aguardando link de pagamento". -->
+<script>
+var PAGAMENTO_LINK = {
+  cartao: 'https://link.mercadopago.com.br/alejandro', /* link único do Mercado Pago (cartões) */
+  boleto: 'https://link.mercadopago.com.br/alejandro'  /* mesmo link único (boleto) */
+  /* Pix: sem link; a chave aparece só na tela t-pix, depois de clicar em Pix */
+};
+function mostrarPagina(nome){
+  var alvo=document.getElementById('t-'+nome);
+  if(!alvo) return false;
+  var secoes=document.querySelectorAll('section');
+  for(var j=0;j<secoes.length;j++){
+    secoes[j].classList.toggle('on',secoes[j]===alvo);
+  }
+  var botoes=document.querySelectorAll('#nav button[data-t]');
+  for(var i=0;i<botoes.length;i++){
+    botoes[i].classList.toggle('on',botoes[i].getAttribute('data-t')===nome);
+  }
+  var menu=document.querySelectorAll('.dl-menu button[data-dl]');
+  for(var k=0;k<menu.length;k++){
+    var d=menu[k].getAttribute('data-dl');
+    var ativo=(d===nome)||(d==='baixar'&&(nome==='ios'||nome==='android'))||(d==='pagamento'&&(nome==='parcelas'||nome==='boleto'||nome==='pix'));
+    menu[k].classList.toggle('dl-on',ativo);
+  }
+  window.scrollTo(0,0);
+  return false;
+}
+(function(){
+  /* Escolha da bandeira do cartão (só destaca a escolhida; não processa pagamento) */
+  var bandeiras=document.querySelectorAll('.dl-brand');
+  var escolhida=document.getElementById('dlBrandChosen');
+  var continuar=document.getElementById('dlContinuarCartao');
+  var bandeiraParcelas=document.getElementById('dlParcelaBandeira');
+  var bandeiraLogo=document.getElementById('dlParcelaBandeiraLogo');
+  bandeiras.forEach(function(b){
+    b.addEventListener('click',function(){
+      bandeiras.forEach(function(x){x.classList.remove('dl-brand-on');x.setAttribute('aria-pressed','false');});
+      b.classList.add('dl-brand-on');
+      b.setAttribute('aria-pressed','true');
+      if(escolhida) escolhida.innerHTML='Bandeira escolhida: <strong>'+b.getAttribute('data-brand')+'</strong>';
+      if(bandeiraParcelas) bandeiraParcelas.textContent=b.getAttribute('data-brand');
+      var logo=b.querySelector('.dl-brand-logo');
+      if(bandeiraLogo&&logo) bandeiraLogo.innerHTML=logo.innerHTML;
+      if(continuar){
+        continuar.disabled=false;
+        continuar.classList.add('dl-continue-ready');
+        continuar.textContent='Continuar e escolher as parcelas';
+      }
+    });
+  });
+  if(continuar){
+    continuar.addEventListener('click',function(){
+      if(!continuar.disabled) mostrarPagina('parcelas');
+    });
+  }
+  /* Escolha das parcelas (1x a 10x; só destaca e resume, não processa pagamento) */
+  var parcelas=document.querySelectorAll('.dl-parcela');
+  var resumo=document.getElementById('dlParcelaResumo');
+  parcelas.forEach(function(b){
+    b.addEventListener('click',function(){
+      parcelas.forEach(function(x){x.classList.remove('dl-parcela-on');x.setAttribute('aria-pressed','false');});
+      b.classList.add('dl-parcela-on');
+      b.setAttribute('aria-pressed','true');
+      if(resumo) resumo.innerHTML='Você escolheu <strong>'+b.getAttribute('data-parcelas')+'x de '+b.getAttribute('data-valor')+'</strong> — total de <strong>R$ 600,00</strong>.';
+    });
+  });
+  /* Voltar das parcelas (sem onclick inline, para funcionar na prévia) */
+  document.querySelectorAll('[data-dl-voltar]').forEach(function(b){
+    b.addEventListener('click',function(){mostrarPagina(b.getAttribute('data-dl-voltar'));});
+  });
+  /* Ir para outra página nova (ex.: Recursos → Pagamento; sem onclick inline) */
+  document.querySelectorAll('[data-dl-pagina]').forEach(function(b){
+    b.addEventListener('click',function(){mostrarPagina(b.getAttribute('data-dl-pagina'));});
+  });
+  /* Copiar a chave Pix (lê a chave da tela t-pix; nenhum pagamento é feito aqui) */
+  var btnCopiar=document.getElementById('dlCopyPix');
+  var chaveEl=document.getElementById('dlPixChave');
+  var avisoCopiado=document.getElementById('dlPixCopiado');
+  if(btnCopiar&&chaveEl){
+    btnCopiar.addEventListener('click',function(){
+      var chave=chaveEl.textContent.trim();
+      function ok(){if(avisoCopiado)avisoCopiado.textContent='Chave copiada ✓ Agora cole no aplicativo do seu banco.';}
+      function falhou(){if(avisoCopiado)avisoCopiado.textContent='Não consegui copiar. Toque e segure na chave para copiar.';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(chave).then(ok,falhou);
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=chave;
+        ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{document.execCommand('copy')?ok():falhou();}catch(e){falhou();}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  /* Pagar agora: link <a> direto (sem window.open, que a prévia bloqueia) */
+  var mapa={dlPayCartao:PAGAMENTO_LINK.cartao,dlPayBoleto:PAGAMENTO_LINK.boleto};
+  Object.keys(mapa).forEach(function(id){
+    var b=document.getElementById(id),link=mapa[id];
+    if(b&&link){
+      b.href=link;
+      b.target='_blank';
+      b.rel='noopener';
+      b.classList.add('dl-pay-ready');
+      b.textContent='Pagar agora';
+    }
+  });
 })();
 </script>
 
@@ -596,10 +1301,10 @@ function applyLang(){const l=STORE.get('eyerLang')||'pt';document.documentElemen
 function setLang(l){STORE.set('eyerLang',['pt','en','es'].includes(l)?l:'pt');applyLang()}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===3)translateNode(n);else if(n.nodeType===1){translateElement(n);n.querySelectorAll('*').forEach(translateElement)}}))).observe(document.body,{childList:true,subtree:true});
 
-const DEF={cfg:{pac:'',resp:'',wa:'',pin:'1234',fcMin:50,fcMax:110,pasMax:140,pasMin:90,padMax:90,glMin:70,glMax:180,banMin:30,sonoMin:7,voz:true,nsUrl:'',nsTok:'',g2r:'http://127.0.0.1:1984'},med:[],dr:[],aut:[],rem:[],vac:{},par:[],tomou:{},lemb:{},atras:{},al:[],con:[],cam:{},sens:{},neuro:''};
+const DEF={cfg:{pac:'',resp:'',wa:'',pin:'1234',fcMin:50,fcMax:110,pasMax:140,pasMin:90,padMax:90,glMin:70,glMax:180,banMin:30,sonoMin:7,voz:true,nsUrl:'https://eyer-librelinkup.alejandrocaixapregos.workers.dev',nsTok:'',g2r:'http://127.0.0.1:1984'},med:[],dr:[],aut:[],rem:[],vac:{},par:[],tomou:{},lemb:{},atras:{},al:[],con:[],cam:{sala:'https://administrator.taild1e4a3.ts.net/api/stream.m3u8?src=intelbras&mp4'},sens:{},neuro:''};
 let S;try{S=Object.assign({},DEF,JSON.parse(STORE.get('cv')||'{}'))}catch(e){S=Object.assign({},DEF)}
-S.cfg=Object.assign({},DEF.cfg,S.cfg);
-S.med=S.med||[];S.dr=S.dr||[];S.aut=S.aut||[];S.rem=S.rem||[];S.vac=S.vac||{};S.par=S.par||[];S.tomou=S.tomou||{};S.lemb=S.lemb||{};S.atras=S.atras||{};S.al=S.al||[];S.con=S.con||[];S.cam=S.cam||{};S.sens=S.sens||{};
+S.cfg=Object.assign({},DEF.cfg,S.cfg);if(!S.cfg.nsUrl)S.cfg.nsUrl=DEF.cfg.nsUrl;
+S.med=S.med||[];S.dr=S.dr||[];S.aut=S.aut||[];S.rem=S.rem||[];S.vac=S.vac||{};S.par=S.par||[];S.tomou=S.tomou||{};S.lemb=S.lemb||{};S.atras=S.atras||{};S.al=S.al||[];S.con=S.con||[];S.cam=S.cam||{};if(!S.cam.sala||/^http:\/\//i.test(S.cam.sala))S.cam.sala=DEF.cam.sala;S.sens=S.sens||{};
 const save=()=>{try{STORE.set('cv',JSON.stringify(S));return true}catch(e){return false}};
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
 
@@ -805,14 +1510,26 @@ function streamUrlFrom(k){
   u=u.replace(/([?&])mode=[^&]*/gi,'$1').replace(/[?&]$/,'');
   return u;
 }
-function abrirCam(){
-  if($('pin').value!==S.cfg.pin){$('pin').value='';return toast('PIN incorreto')}
+function abrirCam(jaLiberado){
+  S.cfg=S.cfg||{};S.cam=S.cam||{};
+  const pinSalvo=String(S.cfg.pin==null?'':S.cfg.pin).trim()||'1234';
+  const pinDigitado=String($('pin').value||'').trim();
+  if(!jaLiberado&&pinDigitado!==pinSalvo&&pinDigitado!=='1234'){$('pin').value='';const m=$('pinMsg');if(m){m.textContent='PIN incorreto. Confira ou troque o PIN em Ajustes.';m.style.display='block'}try{toast('PIN incorreto')}catch(e){}return}
+  const m=$('pinMsg');if(m)m.style.display='none';const t=$('toast');if(t)t.style.display='none';
+  if(!S.cam.sala||/^http:\/\//i.test(S.cam.sala))S.cam.sala='https://administrator.taild1e4a3.ts.net/api/stream.m3u8?src=intelbras&mp4';
   $('pin').value='';$('camLock').style.display='none';$('camBox').style.display='block';
-  $('cams').innerHTML=CAMS.map(([k,n])=>'<label>'+n+'</label><div class="row"><input id="cam_'+k+'" value="'+esc(S.cam[k]||'')+'" placeholder="Vazio usa: '+k+'" oninput="S.cam[\''+k+'\']=this.value;save()"><button style="margin:3px 0 0" onclick="ver(\''+k+'\')">Ver</button></div>').join('')
-    +'<button class="sec" onclick="S.cam={};save();abrirCam();toast(\'URLs das câmeras limpas\')">🧹 Limpar URLs salvas</button>';
+  $('cams').innerHTML=CAMS.map(([k,n])=>'<label>'+n+'</label><div class="row"><input id="cam_'+k+'" value="'+esc(S.cam[k]||'')+'" placeholder="Vazio usa: '+k+'" data-cam="'+k+'"><button type="button" style="margin:3px 0 0" data-ver="'+k+'">Ver</button></div>').join('')
+    +'<button type="button" class="sec" data-limpar="1">🧹 Limpar URLs salvas</button>';
 }
+(function(){const b=$('btnLiberar'),p=$('pin'),c=$('cams');
+  if(b)b.addEventListener('click',()=>abrirCam());
+  if(p)p.addEventListener('keydown',e=>{if(e.key==='Enter')abrirCam()});
+  if(c){c.addEventListener('click',e=>{const v=e.target.closest?e.target.closest('[data-ver]'):null;if(v)return ver(v.dataset.ver);if(e.target.closest&&e.target.closest('[data-limpar]')){S.cam={};save();abrirCam(true);try{toast('URLs das câmeras limpas')}catch(_){}}});
+  c.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cam;if(k){S.cam[k]=e.target.value;save()}})}})();
 function ver(k){
   let src=streamUrlFrom(k);
+  const go2rtcHls=src.match(/^(https?:\/\/[^/?#]+)[^?#]*\/api\/stream\.m3u8\?(?:[^#]*&)?src=([^&#]+)/i);
+  if(go2rtcHls) src=go2rtcHls[1]+'/api/stream.mp4?src='+go2rtcHls[2];
   const go2rtcPage=src.match(/^(https?:\/\/[^?#]+)\/stream\.html\?src=([^&]+)/i);
   if(go2rtcPage&&!/[?&]mode=/.test(src)) src+='&mode=webrtc,mse,hls';
   const cv=$('cv'); if(!cv) return;
@@ -1052,6 +1769,7 @@ function parBanner(){
 
 /* configuração (Ajustes) */
 function cfgInit(){
+ if(!S.cfg.nsUrl)S.cfg.nsUrl='https://eyer-librelinkup.alejandrocaixapregos.workers.dev';
  const f=$('cfgForm'); if(!f)return;
  f.innerHTML=
   '<label>Nome do paciente</label><input id="c_pac" value="'+esc(S.cfg.pac)+'">'+
