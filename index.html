@@ -126,11 +126,14 @@ nav button{font-size:.66rem;touch-action:manipulation;cursor:pointer;pointer-eve
    1) crie <section id="t-nome" class="dl-page"> ... </section> junto das outras páginas dl-;
    2) acrescente um botão no menu .dl-menu com onclick="mostrarPagina('nome')";
    3) reutilize as classes dl- abaixo. Não precisa mexer no restante do index. */
-.dl-menu{max-width:700px;margin:12px auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 8px;box-sizing:border-box}
-.dl-menu button{grid-column:span 2;min-width:0;margin:0;min-height:56px;border-radius:16px;background:#fff;color:#0b3d2e;border:1.5px solid #bfe3d0;font-weight:800;font-size:1rem;white-space:nowrap;overflow:visible;box-shadow:0 4px 14px rgba(11,61,46,.08);padding:12px 6px}
-.dl-menu button:nth-child(4),.dl-menu button:nth-child(5){grid-column:span 3}
-.dl-menu button.dl-on{background:#178a5f;color:#fff;border-color:#178a5f}
-@media(min-width:640px){.dl-menu{grid-template-columns:repeat(5,1fr)}.dl-menu button,.dl-menu button:nth-child(4),.dl-menu button:nth-child(5){grid-column:auto}}
+.dl-menu{max-width:700px;margin:6px auto 0;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:2px;padding:0 10px;box-sizing:border-box;border-bottom:1.5px solid #d7ece1;background:transparent}
+.dl-menu button{flex:0 1 auto;min-width:0;margin:0;min-height:0;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#33524a;font-weight:700;font-size:clamp(.6rem,3vw,.95rem);white-space:nowrap;overflow:visible;box-shadow:none;padding:10px 2px 8px}
+.dl-menu button.dl-on{background:transparent;color:#12805c;border-bottom-color:#18a06b}
+.dl-menu button{transition:color .15s ease,border-bottom-color .15s ease,background .15s ease}
+.dl-menu button:hover,.dl-menu button:focus-visible{color:#0b7a55;border-bottom-color:#7fd1ae;background:rgba(24,160,107,.08);outline:none}
+.dl-menu button:active{color:#fff;border-bottom-color:#0b7a55;background:#18a06b}
+.dl-menu button.dl-on:hover,.dl-menu button.dl-on:focus-visible{color:#0b7a55;border-bottom-color:#18a06b}
+.dl-menu button.dl-on:active{color:#fff;border-bottom-color:#0b7a55;background:#12805c}
 .dl-banners{max-width:700px;margin:10px auto 0;padding:0 clamp(2px,1vw,8px);box-sizing:border-box;overflow:hidden}
 .dl-banners-label{margin:0 2px 6px;color:#527068;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .dl-banners-viewport{overflow:hidden}
@@ -350,8 +353,8 @@ body{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--botto
 #langSel{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:20;pointer-events:auto}
 nav{bottom:0;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--card)!important}
 nav button{min-height:56px;font-size:.72rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.dl-menu button{min-height:56px;-webkit-tap-highlight-color:transparent}
-@media(max-width:639px){.dl-menu{gap:6px;margin-top:8px;padding:0 6px}.dl-menu button{min-height:40px;font-size:.85rem;padding:7px 4px;border-radius:12px}}
+.dl-menu button{-webkit-tap-highlight-color:transparent}
+
 </style>
 </head>
 <body class="notranslate">
