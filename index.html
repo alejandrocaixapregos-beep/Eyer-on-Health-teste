@@ -699,13 +699,15 @@ nav button{min-height:56px;font-size:.72rem;touch-action:manipulation;-webkit-ta
   <div class="card"><h2>📲 Instalar no celular</h2><small>iPhone (Safari): toque em Compartilhar › Adicionar à Tela de Início. Android (Chrome): menu ⋮ › Instalar app.</small><button id="btnInst" style="display:none" onclick="instalar()">Instalar app</button></div>
   <div class="card"><h2>🎨 Aparência</h2><label>Cor do app</label><div id="swatches" style="display:flex;gap:12px;margin-top:8px"></div>
     <label>Modo</label><select id="modoSel" onchange="setTema(null,this.value)"><option value="auto">Automático (segue o celular)</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></div>
-  <div class="card" id="parCard"><h2>🤝 Empresas que colaboram</h2><div id="parLista"></div>
+  <div class="card" id="parCard"><h2>🤝 Empresas que colaboram</h2>
+    <div id="parLock"><small>Área da equipe. Digite o PIN do responsável para incluir empresas.</small><label>PIN do responsável</label><input id="parPin" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="btnParLiberar" style="touch-action:manipulation;-webkit-tap-highlight-color:transparent">Liberar</button><div id="parPinMsg" style="display:none;color:#c0392b;font-weight:700;margin-top:6px"></div></div>
+    <div id="parForm" style="display:none"><div id="parLista"></div>
     <label>Nome da empresa</label><input id="pN" placeholder="Ex.: Farmácia Bem-Estar">
     <label>Mensagem curta</label><input id="pM" placeholder="Ex.: 10% de desconto em remédios">
     <label>Link (site ou WhatsApp)</label><input id="pL" type="url" placeholder="https://…">
     <label>Logomarca da empresa (imagem PNG ou JPG)</label><input id="pF" type="file" accept="image/png,image/jpeg,image/webp,image/*" onchange="prevLogo()"><div id="pPrev" style="margin-top:6px"></div><input id="pTroca" type="file" accept="image/*" style="display:none" onchange="aplicaTroca(this)">
     <button onclick="addPar()">Adicionar ao banner</button>
-    <small>O banner passa da direita para a esquerda, em todas as abas, com a logomarca e o nome de cada empresa. Cadastre só empresas que autorizaram o uso do nome e da logo. Nenhum dado do paciente é enviado a elas.</small></div>
+    <small>O banner passa da direita para a esquerda, em todas as abas, com a logomarca e o nome de cada empresa. Cadastre só empresas que autorizaram o uso do nome e da logo. Nenhum dado do paciente é enviado a elas.</small></div></div>
   <div class="card"><h2>⚙️ Paciente e responsável</h2><div id="cfgForm"></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="c_voz" style="width:auto;margin:0"> 🔊 Falar em voz alta os alertas e as indicações de consulta</label><button onclick="cfgSave()">Salvar ajustes</button>
     <a class="btn wa" id="testWa" target="_blank" rel="noopener">Testar WhatsApp</a></div>
   <div class="card"><h2>📲 Link de configuração</h2>
@@ -1536,6 +1538,7 @@ Painel|Dashboard|Panel
 Medir|Measure|Medir
 Remédios|Medicines|Medicamentos
 Empresas que colaboram|Partner companies|Empresas colaboradoras
+Área da equipe. Digite o PIN do responsável para incluir empresas.|Team area. Enter the caregiver PIN to add companies.|Área del equipo. Ingrese el PIN del responsable para incluir empresas.
 Adicionar ao banner|Add to banner|Añadir al banner
 Salvar sono|Save sleep|Guardar sueño
 Horas dormidas|Hours slept|Horas dormidas
@@ -2912,16 +2915,30 @@ function rSono(){
  const sem=dias.slice(-7);if(sem.length){const m=sem.reduce((s,x)=>s+x.v,0)/sem.length;const elM=$('sonoM');if(elM)elM.textContent=fq(m)}
 }
 
-/* parceiros / banner */
+/* parceiros / banner — cadastro só da equipe, protegido pelo PIN */
+let parLiberado=false;
+function liberarPar(){
+ const pinEl=$('parPin'),msg=$('parPinMsg');
+ const digitos=v=>String(v==null?'':v).replace(/\D/g,'');
+ const salvo=digitos(S.cfg&&S.cfg.pin)||'1234';
+ if(digitos(pinEl&&pinEl.value)!==salvo){if(pinEl)pinEl.value='';if(msg){msg.textContent='PIN incorreto. Confira ou troque o PIN em Ajustes.';msg.style.display='block'}return}
+ if(msg)msg.style.display='none';if(pinEl)pinEl.value='';
+ parLiberado=true;$('parLock').style.display='none';$('parForm').style.display='block';rPar();
+}
+(function(){const b=$('btnParLiberar'),p=$('parPin');let ultimo=0;
+ const liberar=e=>{if(e){try{e.preventDefault()}catch(_){}}const agora=Date.now();if(agora-ultimo<700)return;ultimo=agora;liberarPar()};
+ if(b)b.addEventListener('click',liberar);
+ if(p)p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13)liberar(e)});})();
 function rPar(){
+ if(!parLiberado){const l=$('parLista');if(l)l.innerHTML='';parBanner();return}
  $('parLista').innerHTML=(S.par||[]).map(p=>'<div class="it"><b>'+esc(p.nome)+'</b><br><small>'+esc(p.msg||'')+'</small>'+(p.link?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">link</a>':'')+'<br>'+(p.logo?'<img src="'+p.logo+'" style="max-height:36px;margin-top:4px">':'')+' · <a href="#" onclick="delPar(\''+p.id+'\');return false">remover</a></div>').join('')||'<small>Nenhuma empresa cadastrada.</small>';
  parBanner();
 }
 let parLogoData='';
-function prevLogo(){const f=$('pF').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{parLogoData=r.result;$('pPrev').innerHTML='<img src="'+parLogoData+'" style="max-height:50px;border-radius:6px">'};r.readAsDataURL(f)}
-function aplicaTroca(inp){const f=inp.files[0];if(!f)return;const id=inp.dataset.id;const r=new FileReader();r.onload=()=>{const p=(S.par||[]).find(x=>x.id==id);if(p){p.logo=r.result;save();rPar()}};r.readAsDataURL(f)}
-function addPar(){const n=$('pN').value.trim();if(!n)return toast('Informe o nome da empresa');S.par=S.par||[];S.par.push({id:'p'+Date.now(),nome:n,msg:$('pM').value.trim(),link:$('pL').value.trim(),logo:parLogoData||''});$('pN').value='';$('pM').value='';$('pL').value='';$('pF').value='';parLogoData='';$('pPrev').innerHTML='';save();rPar();toast('Empresa adicionada')}
-function delPar(id){S.par=(S.par||[]).filter(p=>p.id!=id);save();rPar()}
+function prevLogo(){if(!parLiberado)return toast('PIN incorreto');const f=$('pF').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{parLogoData=r.result;$('pPrev').innerHTML='<img src="'+parLogoData+'" style="max-height:50px;border-radius:6px">'};r.readAsDataURL(f)}
+function aplicaTroca(inp){if(!parLiberado)return toast('PIN incorreto');const f=inp.files[0];if(!f)return;const id=inp.dataset.id;const r=new FileReader();r.onload=()=>{const p=(S.par||[]).find(x=>x.id==id);if(p){p.logo=r.result;save();rPar()}};r.readAsDataURL(f)}
+function addPar(){if(!parLiberado)return toast('PIN incorreto');const n=$('pN').value.trim();if(!n)return toast('Informe o nome da empresa');S.par=S.par||[];S.par.push({id:'p'+Date.now(),nome:n,msg:$('pM').value.trim(),link:$('pL').value.trim(),logo:parLogoData||''});$('pN').value='';$('pM').value='';$('pL').value='';$('pF').value='';parLogoData='';$('pPrev').innerHTML='';save();rPar();toast('Empresa adicionada')}
+function delPar(id){if(!parLiberado)return toast('PIN incorreto');S.par=(S.par||[]).filter(p=>p.id!=id);save();rPar()}
 function parBanner(){
  const c=$('parBanner'); if(!c)return;
  const lista=S.par||[];
