@@ -357,6 +357,21 @@ nav{bottom:0;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(
 nav button{min-height:56px;font-size:.72rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dl-menu button{-webkit-tap-highlight-color:transparent}
 
+
+/* Apresentador virtual: mantém a foto original da página Início */
+.dl-presenter-box{max-width:640px;margin:18px auto 8px;padding:18px;background:linear-gradient(145deg,#ffffff,#eaf7f3);border:1px solid #cfe8df;border-radius:20px;box-shadow:0 8px 24px rgba(11,61,46,.10);color:#123b32;text-align:center}
+.dl-presenter-box h2{font-size:1.2rem;margin:0 0 7px;color:#087f68}
+.dl-presenter-box p{font-size:.94rem;line-height:1.55;margin:0 0 12px;color:#315b50}
+.dl-presenter-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dl-presenter-actions button{margin:0;min-height:48px;border-radius:12px;font-weight:800}
+.dl-presenter-play{background:#0f8b8d!important;color:#fff!important}
+.dl-presenter-stop{background:#eaf2ef!important;color:#17483b!important;border:1px solid #c7ddd4!important}
+.dl-presenter-status{min-height:1.4em;margin-top:10px!important;font-size:.82rem!important;color:#087f68!important;font-weight:700}
+.dl-person-zone.dl-speaking .dl-person{filter:drop-shadow(0 0 12px rgba(15,139,141,.45));animation:eyerPresenterPulse 1.1s ease-in-out infinite alternate}
+@keyframes eyerPresenterPulse{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.012)}}
+@media(max-width:420px){.dl-presenter-box{padding:15px}.dl-presenter-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dl-person-zone.dl-speaking .dl-person{animation:none}}
+
 </style>
 </head>
 <body class="notranslate">
@@ -746,6 +761,17 @@ nav button{min-height:56px;font-size:.72rem;touch-action:manipulation;-webkit-ta
       <p class="dl-note">✓ Funciona no iPhone e no Android. Leve, rápido e fácil de instalar.</p>
     </div>
     <div class="dl-person-zone"><img class="dl-person" src="data:image/webp;base64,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" alt="" width="640" height="471"></div>
+
+    <div class="dl-presenter-box" id="eyerPresenter">
+      <h2 id="eyerPresenterTitle">Conheça o Eyer on Health</h2>
+      <p id="eyerPresenterIntro">Olá! Eu vou apresentar os principais recursos do aplicativo e mostrar como ele pode ajudar a organizar o acompanhamento da sua saúde e da sua casa.</p>
+      <div class="dl-presenter-actions">
+        <button type="button" class="dl-presenter-play" id="eyerPresenterPlay">▶ Ouvir apresentação</button>
+        <button type="button" class="dl-presenter-stop" id="eyerPresenterStop">■ Parar</button>
+      </div>
+      <p class="dl-presenter-status" id="eyerPresenterStatus" aria-live="polite"></p>
+    </div>
+
     <div class="dl-phone-zone">
       <div class="dl-phone"><div class="dl-screen">
         <div class="dl-notch"></div>
@@ -2469,7 +2495,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
 const DEF={cfg:{pac:'',resp:'',wa:'',pin:'1234',fcMin:50,fcMax:110,pasMax:140,pasMin:90,padMax:90,glMin:70,glMax:180,banMin:30,sonoMin:7,voz:true,nsUrl:'https://eyer-librelinkup.alejandrocaixapregos.workers.dev',nsTok:'',g2r:'http://127.0.0.1:1984'},med:[],dr:[],aut:[],rem:[],vac:{},par:[],tomou:{},lemb:{},atras:{},al:[],con:[],cam:{sala:'https://administrator.taild1e4a3.ts.net/api/stream.m3u8?src=intelbras&mp4'},sens:{},neuro:''};
 let S;try{S=Object.assign({},DEF,JSON.parse(STORE.get('cv')||'{}'))}catch(e){S=Object.assign({},DEF)}
 S.cfg=Object.assign({},DEF.cfg,S.cfg);if(!S.cfg.nsUrl)S.cfg.nsUrl=DEF.cfg.nsUrl;
-S.med=S.med||[];S.dr=S.dr||[];S.aut=S.aut||[];S.rem=S.rem||[];S.vac=S.vac||{};S.par=S.par||[];S.tomou=S.tomou||{};S.lemb=S.lemb||{};S.atras=S.atras||{};S.al=S.al||[];S.con=S.con||[];S.cam=S.cam||{};Object.keys(S.cam).forEach(k=>{const v=String(S.cam[k]||'').trim();if(/^(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?$/.test(v.replace(/\s+/g,'')))delete S.cam[k]});delete S.camChave;S.sens=S.sens||{};
+S.med=S.med||[];S.dr=S.dr||[];S.aut=S.aut||[];S.rem=S.rem||[];S.vac=S.vac||{};S.par=S.par||[];S.tomou=S.tomou||{};S.lemb=S.lemb||{};S.atras=S.atras||{};S.al=S.al||[];S.con=S.con||[];S.cam=S.cam||{};S.camIp=S.camIp||{};Object.keys(S.cam).forEach(k=>{const v=String(S.cam[k]||'').trim();if(/^(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?$/.test(v.replace(/\s+/g,'')))delete S.cam[k]});delete S.camChave;S.sens=S.sens||{};
 const save=()=>{try{STORE.set('cv',JSON.stringify(S));return true}catch(e){return false}};
 function toast(t){const e=$('toast');e.textContent=translated(String(t));e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
 
@@ -2690,16 +2716,17 @@ function abrirCam(jaLiberado){
   try{save()}catch(e){}
   pinEl.value='';try{pinEl.blur()}catch(e){}
   lockEl.style.display='none';boxEl.style.display='block';
-  camsEl.innerHTML=CAMS.map(([k,n])=>'<label>'+n+'</label><div class="row"><input id="cam_'+k+'" value="'+esc(S.cam[k]||'')+'" placeholder="Vazio usa: '+k+'" autocapitalize="off" autocorrect="off" spellcheck="false" data-cam="'+k+'"><button type="button" style="margin:3px 0 0" data-ver="'+k+'">Ver</button></div>').join('')
-    +'<button type="button" class="sec" data-limpar="1">🧹 Limpar URLs salvas</button>';
+  S.camIp=S.camIp||{};
+  camsEl.innerHTML=CAMS.map(([k,n])=>'<div class="it"><label>'+n+' — IP da câmera</label><input value="'+esc(S.camIp[k]||'')+'" placeholder="Ex.: 192.168.0.3" inputmode="decimal" autocapitalize="off" autocorrect="off" spellcheck="false" data-cam-ip="'+k+'"><small>IP guardado para a futura integração na nuvem. O IP sozinho não transmite vídeo pelo navegador.</small><label>Endereço de vídeo para teste atual</label><div class="row"><input id="cam_'+k+'" value="'+esc(S.cam[k]||'')+'" placeholder="Stream go2rtc ou URL HLS" autocapitalize="off" autocorrect="off" spellcheck="false" data-cam="'+k+'"><button type="button" style="margin:3px 0 0" data-ver="'+k+'">Ver</button></div></div>').join('')
+    +'<button type="button" class="sec" data-limpar="1">🧹 Limpar endereços de vídeo e IPs</button>';
 }
 (function(){const b=$('btnLiberar'),p=$('pin'),c=$('cams');
   let ultimoToque=0;
   const liberar=e=>{if(e){try{e.preventDefault()}catch(_){}try{e.stopPropagation()}catch(_){}}const agora=Date.now();if(agora-ultimoToque<700)return;ultimoToque=agora;abrirCam()};
   if(b&&!b.dataset.pinBound){b.dataset.pinBound='1';b.addEventListener('click',liberar);b.addEventListener('touchend',liberar,{passive:false})}
   if(p&&!p.dataset.pinBound){p.dataset.pinBound='1';const enter=e=>{if(e.key==='Enter'||e.keyCode===13)liberar(e)};p.addEventListener('keydown',enter);p.addEventListener('keypress',enter)}
-  if(c){c.addEventListener('click',e=>{const v=e.target.closest?e.target.closest('[data-ver]'):null;if(v)return ver(v.dataset.ver);if(e.target.closest&&e.target.closest('[data-limpar]')){S.cam={};save();abrirCam(true);try{toast('URLs das câmeras limpas')}catch(_){}}});
-  c.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cam;if(k){S.cam[k]=e.target.value;save()}})}})();
+  if(c){c.addEventListener('click',e=>{const v=e.target.closest?e.target.closest('[data-ver]'):null;if(v)return ver(v.dataset.ver);if(e.target.closest&&e.target.closest('[data-limpar]')){S.cam={};S.camIp={};save();abrirCam(true);try{toast('Endereços de vídeo e IPs limpos')}catch(_){}}});
+  c.addEventListener('input',e=>{const d=e.target.dataset||{};if(d.cam){S.cam[d.cam]=e.target.value;save()}if(d.camIp){S.camIp[d.camIp]=e.target.value.trim();save()}})}})();
 function ver(k){
   let src=streamUrlFrom(k);
   const ehIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -3062,5 +3089,122 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(p&&!p.dataset.parBound){p.dataset.parBound='fallback';var enter=function(e){if(e.key==='Enter'||e.keyCode===13)liberar(e)};p.addEventListener('keydown',enter);p.addEventListener('keypress',enter)}
 })();
 </script>
+
+<script>
+/* Apresentação falada em três idiomas, seguindo o seletor já existente. */
+(function(){
+  const scripts = {
+    pt: [
+      "Olá! Seja bem-vindo ao Eyer on Health. Vou apresentar como funciona o aplicativo.",
+      "No Painel, você encontra um resumo das informações de saúde registradas, para consultar tudo em um só lugar.",
+      "Na aba Medir, você pode registrar e acompanhar informações como batimentos cardíacos, pressão arterial, glicemia e sono. Quando houver integração compatível, alguns dados também podem chegar automaticamente.",
+      "Na aba Remédios, você organiza os medicamentos e seus horários. Em Vacinas, mantém o registro das vacinas. Em Exames, guarda resultados e documentos para consultar quando precisar.",
+      "Na aba Casa, você pode acessar os recursos residenciais configurados, como câmeras e sensores compatíveis. A disponibilidade depende da instalação e da configuração dos equipamentos.",
+      "Em Ajustes, você personaliza as opções do aplicativo. O seletor no topo permite escolher português, inglês ou espanhol.",
+      "O Eyer on Health funciona no iPhone e no Android. É uma ferramenta de organização e acompanhamento, e não substitui a avaliação de profissionais de saúde. Obrigado por conhecer o Eyer on Health!"
+    ],
+    en: [
+      "Hello and welcome to Eyer on Health. I will introduce the main features of the app.",
+      "On the Dashboard, you can find a summary of the health information you have recorded, all in one place.",
+      "In Measure, you can record and follow information such as heart rate, blood pressure, blood glucose and sleep. When a compatible integration is configured, some data may also arrive automatically.",
+      "In Medicines, you can organize medications and schedules. Vaccines keeps your vaccination records, and Exams stores results and documents for later reference.",
+      "In Home, you can access configured home features, such as compatible cameras and sensors. Availability depends on equipment installation and setup.",
+      "In Settings, you can customize app options. Use the language selector at the top to choose Portuguese, English or Spanish.",
+      "Eyer on Health works on iPhone and Android. It is an organization and monitoring tool and does not replace professional medical care. Thank you for exploring Eyer on Health!"
+    ],
+    es: [
+      "¡Hola! Bienvenido a Eyer on Health. Voy a presentar las principales funciones de la aplicación.",
+      "En el Panel, encontrará un resumen de la información de salud registrada, para consultar todo en un solo lugar.",
+      "En Medir, puede registrar y acompañar datos como frecuencia cardíaca, presión arterial, glucosa y sueño. Cuando haya una integración compatible configurada, algunos datos también pueden llegar automáticamente.",
+      "En Medicamentos, puede organizar los medicamentos y sus horarios. En Vacunas, mantiene el registro de vacunación. En Exámenes, guarda resultados y documentos para consultarlos cuando los necesite.",
+      "En Casa, puede acceder a los recursos domésticos configurados, como cámaras y sensores compatibles. La disponibilidad depende de la instalación y configuración de los equipos.",
+      "En Ajustes, puede personalizar las opciones de la aplicación. Use el selector de idioma de arriba para elegir portugués, inglés o español.",
+      "Eyer on Health funciona en iPhone y Android. Es una herramienta de organización y seguimiento y no sustituye la evaluación de profesionales de salud. ¡Gracias por conocer Eyer on Health!"
+    ]
+  };
+  const labels = {
+    pt:{title:"Conheça o Eyer on Health",intro:"Olá! Eu vou apresentar os principais recursos do aplicativo e mostrar como ele pode ajudar a organizar o acompanhamento da sua saúde e da sua casa.",play:"▶ Ouvir apresentação",stop:"■ Parar",speaking:"Apresentação em andamento…",done:"Apresentação concluída.",unsupported:"Este navegador não oferece leitura de voz. Tente abrir no Safari ou Chrome."},
+    en:{title:"Meet Eyer on Health",intro:"Hello! I will introduce the app’s main features and show how it can help organize your health and home monitoring.",play:"▶ Listen to the presentation",stop:"■ Stop",speaking:"Presentation in progress…",done:"Presentation complete.",unsupported:"Speech is not available in this browser. Try Safari or Chrome."},
+    es:{title:"Conozca Eyer on Health",intro:"¡Hola! Voy a presentar las principales funciones de la aplicación y mostrar cómo puede ayudar a organizar el seguimiento de su salud y de su hogar.",play:"▶ Escuchar presentación",stop:"■ Detener",speaking:"Presentación en curso…",done:"Presentación finalizada.",unsupported:"Este navegador no ofrece lectura por voz. Pruebe Safari o Chrome."}
+  };
+  const lang = () => {
+    const v = document.getElementById("langSel")?.value || "pt";
+    return scripts[v] ? v : "pt";
+  };
+  const $ = id => document.getElementById(id);
+  let current = null;
+  function updateLabels(){
+    const l=labels[lang()];
+    $("eyerPresenterTitle").textContent=l.title;
+    $("eyerPresenterIntro").textContent=l.intro;
+    $("eyerPresenterPlay").textContent=l.play;
+    $("eyerPresenterStop").textContent=l.stop;
+    if(!current) $("eyerPresenterStatus").textContent="";
+  }
+  function stop(){
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    current=null;
+    $("eyerPresenterStatus").textContent="";
+    $("eyerPresenter").classList.remove("dl-speaking");
+  }
+  function speak(){
+    stop();
+    const l=lang();
+    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+      $("eyerPresenterStatus").textContent=labels[l].unsupported;
+      return;
+    }
+    const utterance=new SpeechSynthesisUtterance(scripts[l].join(" "));
+    utterance.lang={pt:"pt-BR",en:"en-US",es:"es-ES"}[l];
+    utterance.rate=0.94;
+    utterance.pitch=1;
+    const voices=window.speechSynthesis.getVoices();
+    const prefix={pt:"pt",en:"en",es:"es"}[l];
+    const voice=voices.find(v=>v.lang.toLowerCase().replace("_","-").startsWith(prefix));
+    if(voice) utterance.voice=voice;
+    current=utterance;
+    $("eyerPresenterStatus").textContent=labels[l].speaking;
+    $("eyerPresenter").classList.add("dl-speaking");
+    utterance.onend=()=>{if(current===utterance){current=null;$("eyerPresenterStatus").textContent=labels[l].done;$("eyerPresenter").classList.remove("dl-speaking");}};
+    utterance.onerror=()=>{if(current===utterance){current=null;$("eyerPresenterStatus").textContent="";$("eyerPresenter").classList.remove("dl-speaking");}};
+    window.speechSynthesis.speak(utterance);
+  }
+  document.addEventListener("DOMContentLoaded",()=>{
+    updateLabels();
+    $("eyerPresenterPlay").addEventListener("click",speak);
+    $("eyerPresenterStop").addEventListener("click",stop);
+
+    // A própria fotografia inicia a apresentação:
+    // mouse no computador e toque em celulares/tablets.
+    const portrait = document.querySelector(".dl-person");
+    if (portrait) {
+      portrait.style.cursor = "pointer";
+      portrait.setAttribute("tabindex", "0");
+      portrait.setAttribute("role", "button");
+      portrait.setAttribute("aria-label", "Iniciar apresentação do Eyer on Health");
+
+      portrait.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse" && !current) speak();
+      });
+      portrait.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && current) stop();
+      });
+      portrait.addEventListener("click", () => {
+        if (!current) speak();
+      });
+      portrait.addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") && !current) {
+          event.preventDefault();
+          speak();
+        }
+      });
+    }
+
+    $("langSel")?.addEventListener("change",()=>{stop();updateLabels();});
+    $("langSel")?.addEventListener("input",()=>{stop();updateLabels();});
+  });
+})();
+</script>
+
 </body>
 </html>
