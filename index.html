@@ -3335,3 +3335,82 @@ ocarFotoPorVideo, 150); });
   setTimeout(prepararVideo, 1000);
 })();
 </script>
+<script>
+(function(){
+  var SRC = 'video.mp4?v=2'; // ?v=2 evita pegar o vídeo antigo do cache
+
+  function mostrarVideo(){
+    var cv = document.getElementById('cv');
+    var v = document.querySelector('#cv video, #t-inicio video, #dl-inicio video, video');
+
+    if (!v && cv) {
+      cv.innerHTML = '';
+      v = document.createElement('video');
+      cv.appendChild(v);
+    }
+    if (!v) return;
+
+    // Tira a caixa/controles do player
+    v.removeAttribute('controls');
+    v.controls = false;
+    v.style.width = '100%';
+    v.style.height = '100%';
+    v.style.objectFit = 'cover';
+    v.style.border = '0';
+    v.style.outline = 'none';
+    v.style.background = 'transparent';
+    v.style.display = 'block';
+
+    if (cv) {
+      cv.style.background = 'transparent';
+      cv.style.border = 'none';
+      cv.style.overflow = 'hidden';
+    }
+
+    // Configuração para tocar sozinho no navegador/celular
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.loop = true;
+    v.setAttribute('loop', '');
+    v.autoplay = true;
+    v.setAttribute('autoplay', '');
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.preload = 'auto';
+
+    if (v.getAttribute('src') !== SRC) {
+      v.setAttribute('src', SRC);
+      v.load();
+    }
+
+    // Toca o vídeo quando a aba estiver aberta
+    var r = v.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+  }
+
+  // Tocar/parar som ao clicar no vídeo (navegador só deixa iniciar mudo)
+  document.addEventListener('click', function(e){
+    var v = document.querySelector('#cv video, video');
+    if (v && e.target === v) {
+      v.muted = !v.muted;
+      if (v.paused) v.play().catch(function(){});
+    }
+    setTimeout(mostrarVideo, 100);
+  }, true);
+
+  document.addEventListener('touchstart', function(){ setTimeout(mostrarVideo, 100); }, true);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) mostrarVideo(); });
+
+  var obs = new MutationObserver(function(){ mostrarVideo(); });
+  if (document.body) obs.observe(document.body, { attributes:true, subtree:true, attributeFilter:['class','style','hidden'] });
+
+  mostrarVideo();
+  setTimeout(mostrarVideo, 300);
+  setTimeout(mostrarVideo, 1000);
+})();
+</script>
