@@ -3500,3 +3500,96 @@ ocarFotoPorVideo, 150); });
   });
 })();
 </script>
+<script>
+(function(){
+  var SRC = 'video.mp4?v=12';
+
+  function visivel(el){
+    if(!el) return false;
+    var r = el.getBoundingClientRect();
+    var s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+  }
+
+  function corrigir(){
+    var vids = document.querySelectorAll('video');
+    var v = null;
+
+    for (var i = 0; i < vids.length; i++){
+      if (visivel(vids[i])) { v = vids[i]; break; }
+    }
+    if (!v && vids.length) v = vids[0];
+
+    if (!v){
+      var secs = document.querySelectorAll('section, .dl-page');
+      for (var j = 0; j < secs.length; j++){
+        var sec = secs[j];
+        if (!visivel(sec)) continue;
+        var txt = sec.innerText || '';
+        if (txt.indexOf('Baixar para iPhone') !== -1 || txt.indexOf('Conheça o Eyer') !== -1){
+          var img = sec.querySelector('img');
+          if (img && img.parentNode){
+            v = document.createElement('video');
+            img.parentNode.replaceChild(v, img);
+          }
+          break;
+        }
+      }
+    }
+
+    if (!v) return;
+
+    var atual = v.getAttribute('src') || '';
+    if (atual.indexOf('video.mp4') === -1){
+      v.setAttribute('src', SRC);
+      v.load();
+    } else if (v.readyState === 0 && !v.error){
+      v.load();
+    }
+
+    v.controls = false;
+    v.removeAttribute('controls');
+    v.removeAttribute('poster');
+    v.setAttribute('disablepictureinpicture','');
+
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted','');
+    v.loop = true;
+    v.setAttribute('loop','');
+    v.autoplay = true;
+    v.setAttribute('autoplay','');
+    v.playsInline = true;
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    v.preload = 'auto';
+
+    v.style.cssText = 'width:100%;height:auto;max-height:75vh;object-fit:cover;border:0;border-radius:12px;display:block;background:transparent;outline:none;box-shadow:none;opacity:1;';
+
+    var p = v.parentElement;
+    if (p){
+      p.style.background = 'transparent';
+      p.style.border = 'none';
+      p.style.boxShadow = 'none';
+    }
+    var cv = v.closest('#cv');
+    if (cv){
+      cv.style.background = 'transparent';
+      cv.style.border = 'none';
+      cv.style.boxShadow = 'none';
+      cv.style.overflow = 'hidden';
+    }
+
+    if (visivel(v) && v.paused){
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    }
+  }
+
+  corrigir();
+  setInterval(corrigir, 300);
+  document.addEventListener('click', corrigir, true);
+  document.addEventListener('loadeddata', corrigir, true);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) corrigir(); });
+})();
+</script>
