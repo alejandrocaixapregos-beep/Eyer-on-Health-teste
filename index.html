@@ -3224,6 +3224,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script>
 (function(){
+  var SRC = 'video.mp4';
+
   function visivel(el){
     if(!el) return false;
     var r = el.getBoundingClientRect();
@@ -3231,69 +3233,72 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
   }
 
-  function prepararInicio(comSom){
+  function forcarVideo(){
     var cv = document.getElementById('cv');
     if(!cv) return;
 
-    cv.style.background = 'transparent';
-    cv.style.border = 'none';
+    cv.style.setProperty('background', '#000', 'important');
+    cv.style.setProperty('border', 'none', 'important');
+    cv.style.setProperty('box-shadow', 'none', 'important');
+    cv.style.setProperty('padding', '0', 'important');
+    cv.style.setProperty('overflow', 'hidden', 'important');
 
     var v = cv.querySelector('video');
     if(!v){
       cv.innerHTML = '';
       v = document.createElement('video');
-      v.setAttribute('src', 'video.mp4');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
-      v.setAttribute('loop', '');
-      v.setAttribute('preload', 'auto');
-      v.playsInline = true;
-      v.loop = true;
-      v.autoplay = true;
-      v.controls = false;
-      v.removeAttribute('controls');
-      v.removeAttribute('poster');
       cv.appendChild(v);
     }
 
+    // Sem caixa/barra de controles
     v.controls = false;
     v.removeAttribute('controls');
     v.removeAttribute('poster');
 
-    if(visivel(cv) || visivel(v)){
-      if(comSom){
-        v.muted = false;
-        var p = v.play();
-        if(p && p.catch){
-          p.catch(function(){
-            v.muted = true;
-            v.play().catch(function(){});
-          });
-        }
-      } else if(v.paused){
-        v.muted = true;
-        v.play().catch(function(){});
-      }
+    // Obrigatório para tocar sozinho no celular e no PC
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.loop = true;
+    v.setAttribute('loop', '');
+    v.autoplay = true;
+    v.setAttribute('autoplay', '');
+    v.preload = 'auto';
+
+    // Corrige o nome do arquivo mesmo que já exista um vídeo antigo errado dentro do #cv
+    if(v.getAttribute('src') !== SRC){
+      v.setAttribute('src', SRC);
+      v.load();
+    }
+
+    v.style.setProperty('width', '100%', 'important');
+    v.style.setProperty('height', '100%', 'important');
+    v.style.setProperty('object-fit', 'cover', 'important');
+    v.style.setProperty('border', '0', 'important');
+    v.style.setProperty('display', 'block', 'important');
+    v.style.setProperty('background', '#000', 'important');
+
+    if(visivel(cv) && v.paused){
+      v.muted = true;
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
     }
   }
 
-  prepararInicio(false);
-  setTimeout(function(){ prepararInicio(false); }, 400);
-  setTimeout(function(){ prepararInicio(false); }, 1200);
+  forcarVideo();
+  setTimeout(forcarVideo, 300);
+  setTimeout(forcarVideo, 1000);
 
   document.addEventListener('click', function(){
-    prepararInicio(true);
-  }, true);
-
-  document.addEventListener('click', function(e){
-    if(e.target && e.target.tagName === 'VIDEO'){
-      e.target.muted = !e.target.muted;
-      if(e.target.paused) e.target.play().catch(function(){});
-    }
-  });
+    setTimeout(forcarVideo, 150);
+    setTimeout(forcarVideo, 600);
+  }, false);
 
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden) prepararInicio(false);
+    if(!document.hidden) forcarVideo();
   });
 })();
 </script>
