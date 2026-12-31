@@ -3104,7 +3104,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       "O Eyer on Health funciona no iPhone e no Android. É uma ferramenta de organização e acompanhamento, e não substitui a avaliação de profissionais de saúde. Obrigado por conhecer o Eyer on Health!"
     ],
     en: [
-      "Hello and welcome to Eyer on Health. I will introduce the main features of the app.",
+         "Hello and welcome to Eyer on Health. I will introduce the main features of the app.",
       "On the Dashboard, you can find a summary of the health information you have recorded, all in one place.",
       "In Measure, you can record and follow information such as heart rate, blood pressure, blood glucose and sleep. When a compatible integration is configured, some data may also arrive automatically.",
       "In Medicines, you can organize medications and schedules. Vaccines keeps your vaccination records, and Exams stores results and documents for later reference.",
@@ -3174,8 +3174,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $("eyerPresenterPlay").addEventListener("click",speak);
     $("eyerPresenterStop").addEventListener("click",stop);
 
-    // A própria fotografia inicia a apresentação:
-    // mouse no computador e toque em celulares/tablets.
     const portrait = document.querySelector(".dl-person");
     if (portrait) {
       portrait.style.cursor = "pointer";
@@ -3206,390 +3204,99 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-</body>
-</html>
-<script>
-ocarFotoPorVideo, 150); });
-})();
-</script>
+<style>
+  #cv{
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+  #cv video{
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+    border:0 !important;
+    border-radius:12px !important;
+    display:block !important;
+    background:transparent !important;
+  }
+  video::-webkit-media-controls{display:none !important;}
+</style>
 <script>
 (function(){
-  // Tenta os nomes possíveis do arquivo no repositório
-  var NOMES = [
-    'apreseta.mp4',
-    'apresentacao.mp4',
-    'apresenta%C3%A7%C3%A3o.mp4',
-    'apresentação.mp4'
-  ];
-  var indiceNome = 0;
-
-  function estaVisivel(el){
-    if (!el) return false;
+  function visivel(el){
+    if(!el) return false;
     var r = el.getBoundingClientRect();
-    var st = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
+    var s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
   }
 
-  function acharVideo(){
-    return document.querySelector(
-      '#t-inicio video, #dl-inicio video, .dl-page video, #cv video, video'
-    );
-  }
-
-  function acharImagem(){
-    return document.querySelector(
-      '#t-inicio #cv img, #dl-inicio #cv img, #cv img, #t-inicio img, #dl-inicio img, .dl-page img, main img'
-    );
-  }
-
-  function aplicarModoAutoplay(v){
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute('muted', '');
-    v.playsInline = true;
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    v.autoplay = true;
-    v.setAttribute('autoplay', '');
-    v.loop = true;
-    v.setAttribute('loop', '');
-    v.controls = true;
-    v.setAttribute('controls', '');
-    v.preload = 'auto';
-  }
-
-  function tocarSeVisivel(v){
-    if (!v) return;
-    if (estaVisivel(v)) {
-      v.muted = true;
-      var p = v.play();
-      if (p && p.catch) p.catch(function(){});
-    }
-  }
-
-  function prepararVideo(){
-    var v = acharVideo();
-
-    if (!v) {
-      var img = acharImagem();
-      if (img) {
-        v = document.createElement('video');
-        aplicarModoAutoplay(v);
-        v.src = NOMES[indiceNome];
-        v.style.cssText = 'width:100%;height:100%;object-fit:cover;border:0;border-radius:10px;display:block;';
-        img.parentNode.replaceChild(v, img);
-      }
-    }
-
-    if (!v) return;
-
-    // Se ainda não tem src, coloca
-    if (!v.getAttribute('src')) {
-      v.src = NOMES[indiceNome];
-    }
-
-    aplicarModoAutoplay(v);
-    tocarSeVisivel(v);
-  }
-
-  // Se o vídeo der erro (nome errado), tenta o próximo nome da lista
-  document.addEventListener('error', function(e){
-    if (e.target && e.target.tagName === 'VIDEO') {
-      indiceNome++;
-      if (indiceNome < NOMES.length) {
-        e.target.src = NOMES[indiceNome];
-        e.target.load();
-        tocarSeVisivel(e.target);
-      }
-    }
-  }, true);
-
-  // Quando os dados carregarem, toca se estiver visível
-  document.addEventListener('loadeddata', function(e){
-    if (e.target && e.target.tagName === 'VIDEO') {
-      tocarSeVisivel(e.target);
-    }
-  }, true);
-
-  // Ao clicar em qualquer aba/botão, garante que o vídeo toque quando a aba Início abrir
-  document.addEventListener('click', function(){
-    setTimeout(prepararVideo, 80);
-    setTimeout(prepararVideo, 300);
-    setTimeout(prepararVideo, 700);
-  }, true);
-
-  // Ao voltar para o app
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden) prepararVideo();
-  });
-
-  // Observa troca de abas (classe .on / display)
-  var mo = new MutationObserver(function(){ prepararVideo(); });
-  if (document.body) {
-    mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class','style','hidden'] });
-  }
-
-  // Inicial
-  prepararVideo();
-  setTimeout(prepararVideo, 300);
-  setTimeout(prepararVideo, 1000);
-})();
-</script>
-<script>
-(function(){
-  var SRC = 'video.mp4?v=2'; // ?v=2 evita pegar o vídeo antigo do cache
-
-  function mostrarVideo(){
+  function prepararInicio(comSom){
     var cv = document.getElementById('cv');
-    var v = document.querySelector('#cv video, #t-inicio video, #dl-inicio video, video');
+    if(!cv) return;
 
-    if (!v && cv) {
+    cv.style.background = 'transparent';
+    cv.style.border = 'none';
+
+    var v = cv.querySelector('video');
+    if(!v){
       cv.innerHTML = '';
       v = document.createElement('video');
+      v.setAttribute('src', 'video.mp4');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('loop', '');
+      v.setAttribute('preload', 'auto');
+      v.playsInline = true;
+      v.loop = true;
+      v.autoplay = true;
+      v.controls = false;
+      v.removeAttribute('controls');
+      v.removeAttribute('poster');
       cv.appendChild(v);
     }
-    if (!v) return;
 
-    // Tira a caixa/controles do player
-    v.removeAttribute('controls');
     v.controls = false;
-    v.style.width = '100%';
-    v.style.height = '100%';
-    v.style.objectFit = 'cover';
-    v.style.border = '0';
-    v.style.outline = 'none';
-    v.style.background = 'transparent';
-    v.style.display = 'block';
-
-    if (cv) {
-      cv.style.background = 'transparent';
-      cv.style.border = 'none';
-      cv.style.overflow = 'hidden';
-    }
-
-    // Configuração para tocar sozinho no navegador/celular
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute('muted', '');
-    v.loop = true;
-    v.setAttribute('loop', '');
-    v.autoplay = true;
-    v.setAttribute('autoplay', '');
-    v.playsInline = true;
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    v.preload = 'auto';
-
-    if (v.getAttribute('src') !== SRC) {
-      v.setAttribute('src', SRC);
-      v.load();
-    }
-
-    // Toca o vídeo quando a aba estiver aberta
-    var r = v.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      var p = v.play();
-      if (p && p.catch) p.catch(function(){});
-    }
-  }
-
-  // Tocar/parar som ao clicar no vídeo (navegador só deixa iniciar mudo)
-  document.addEventListener('click', function(e){
-    var v = document.querySelector('#cv video, video');
-    if (v && e.target === v) {
-      v.muted = !v.muted;
-      if (v.paused) v.play().catch(function(){});
-    }
-    setTimeout(mostrarVideo, 100);
-  }, true);
-
-  document.addEventListener('touchstart', function(){ setTimeout(mostrarVideo, 100); }, true);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) mostrarVideo(); });
-
-  var obs = new MutationObserver(function(){ mostrarVideo(); });
-  if (document.body) obs.observe(document.body, { attributes:true, subtree:true, attributeFilter:['class','style','hidden'] });
-
-  mostrarVideo();
-  setTimeout(mostrarVideo, 300);
-  setTimeout(mostrarVideo, 1000);
-})();
-</script>
-<script>
-(function(){
-  var SRC = new URL('video.mp4', location.href).href + '?v=' + Date.now();
-
-  function visivel(el){
-    if(!el) return false;
-    var r = el.getBoundingClientRect();
-    var s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
-  }
-
-  function acharInicio(){
-    var els = document.querySelectorAll('section, .dl-page');
-    for(var i=0;i<els.length;i++){
-      var e = els[i];
-      if(!visivel(e)) continue;
-      var t = e.innerText || '';
-      if(t.indexOf('Baixar para iPhone') !== -1 || t.indexOf('Conheça o Eyer on Health') !== -1){
-        return e;
-      }
-    }
-    return null;
-  }
-
-  function aplicarVideo(sec){
-    if(!sec) return;
-    var v = sec.querySelector('video');
-
-    if(!v){
-      var img = sec.querySelector('#cv') || sec.querySelector('img');
-      v = document.createElement('video');
-      if(img && img.parentNode){
-        img.parentNode.replaceChild(v, img);
-      } else {
-        sec.appendChild(v);
-      }
-    }
-
     v.removeAttribute('controls');
-    v.controls = false;
     v.removeAttribute('poster');
-    v.innerHTML = '';
-    v.setAttribute('src', SRC);
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute('muted','');
-    v.loop = true;
-    v.setAttribute('loop','');
-    v.autoplay = true;
-    v.setAttribute('autoplay','');
-    v.playsInline = true;
-    v.setAttribute('playsinline','');
-    v.setAttribute('webkit-playsinline','');
-    v.preload = 'auto';
-    v.style.cssText = 'width:100%;height:auto;max-height:70vh;object-fit:cover;border:0;border-radius:12px;display:block;background:transparent;outline:none;';
 
-    if(v.parentElement){
-      v.parentElement.style.background = 'transparent';
-      v.parentElement.style.border = 'none';
-    }
-
-    if(v.paused){
-      var p = v.play();
-      if(p && p.catch) p.catch(function(){});
+    if(visivel(cv) || visivel(v)){
+      if(comSom){
+        v.muted = false;
+        var p = v.play();
+        if(p && p.catch){
+          p.catch(function(){
+            v.muted = true;
+            v.play().catch(function(){});
+          });
+        }
+      } else if(v.paused){
+        v.muted = true;
+        v.play().catch(function(){});
+      }
     }
   }
 
-  function rodar(){
-    var sec = acharInicio();
-    if(sec) aplicarVideo(sec);
-  }
-
-  rodar();
-  setTimeout(rodar, 300);
-  setTimeout(rodar, 1000);
+  prepararInicio(false);
+  setTimeout(function(){ prepararInicio(false); }, 400);
+  setTimeout(function(){ prepararInicio(false); }, 1200);
 
   document.addEventListener('click', function(){
-    setTimeout(rodar, 100);
-    setTimeout(rodar, 400);
+    prepararInicio(true);
   }, true);
 
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.tagName === 'VIDEO'){
+      e.target.muted = !e.target.muted;
+      if(e.target.paused) e.target.play().catch(function(){});
+    }
+  });
+
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden) rodar();
+    if(!document.hidden) prepararInicio(false);
   });
 })();
 </script>
-<script>
-(function(){
-  var SRC = 'video.mp4?v=12';
 
-  function visivel(el){
-    if(!el) return false;
-    var r = el.getBoundingClientRect();
-    var s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
-  }
-
-  function corrigir(){
-    var vids = document.querySelectorAll('video');
-    var v = null;
-
-    for (var i = 0; i < vids.length; i++){
-      if (visivel(vids[i])) { v = vids[i]; break; }
-    }
-    if (!v && vids.length) v = vids[0];
-
-    if (!v){
-      var secs = document.querySelectorAll('section, .dl-page');
-      for (var j = 0; j < secs.length; j++){
-        var sec = secs[j];
-        if (!visivel(sec)) continue;
-        var txt = sec.innerText || '';
-        if (txt.indexOf('Baixar para iPhone') !== -1 || txt.indexOf('Conheça o Eyer') !== -1){
-          var img = sec.querySelector('img');
-          if (img && img.parentNode){
-            v = document.createElement('video');
-            img.parentNode.replaceChild(v, img);
-          }
-          break;
-        }
-      }
-    }
-
-    if (!v) return;
-
-    var atual = v.getAttribute('src') || '';
-    if (atual.indexOf('video.mp4') === -1){
-      v.setAttribute('src', SRC);
-      v.load();
-    } else if (v.readyState === 0 && !v.error){
-      v.load();
-    }
-
-    v.controls = false;
-    v.removeAttribute('controls');
-    v.removeAttribute('poster');
-    v.setAttribute('disablepictureinpicture','');
-
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute('muted','');
-    v.loop = true;
-    v.setAttribute('loop','');
-    v.autoplay = true;
-    v.setAttribute('autoplay','');
-    v.playsInline = true;
-    v.setAttribute('playsinline','');
-    v.setAttribute('webkit-playsinline','');
-    v.preload = 'auto';
-
-    v.style.cssText = 'width:100%;height:auto;max-height:75vh;object-fit:cover;border:0;border-radius:12px;display:block;background:transparent;outline:none;box-shadow:none;opacity:1;';
-
-    var p = v.parentElement;
-    if (p){
-      p.style.background = 'transparent';
-      p.style.border = 'none';
-      p.style.boxShadow = 'none';
-    }
-    var cv = v.closest('#cv');
-    if (cv){
-      cv.style.background = 'transparent';
-      cv.style.border = 'none';
-      cv.style.boxShadow = 'none';
-      cv.style.overflow = 'hidden';
-    }
-
-    if (visivel(v) && v.paused){
-      var pr = v.play();
-      if (pr && pr.catch) pr.catch(function(){});
-    }
-  }
-
-  corrigir();
-  setInterval(corrigir, 300);
-  document.addEventListener('click', corrigir, true);
-  document.addEventListener('loadeddata', corrigir, true);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) corrigir(); });
-})();
-</script>
+</body>
+</html>
