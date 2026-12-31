@@ -3209,23 +3209,129 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </body>
 </html>
 <script>
+ocarFotoPorVideo, 150); });
+})();
+</script>
+<script>
 (function(){
-  function trocarFotoPorVideo(){
-    var img = document.querySelector('#t-inicio #cv img, #dl-inicio #cv img, #cv img, #t-inicio img, #dl-inicio img');
-    if (!img || img.dataset.videoTrocado) return;
-    img.dataset.videoTrocado = "1";
-    var v = document.createElement('video');
-    v.src = 'apresenta%C3%A7%C3%A3o.mp4';
-    v.autoplay = true;
-    v.muted = true;
-    v.loop = true;
-    v.playsInline = true;
-    v.controls = true;
-    v.setAttribute('playsinline', '');
-    v.style.cssText = 'width:100%;height:100%;object-fit:cover;border:0;border-radius:10px;display:block;';
-    img.parentNode.replaceChild(v, img);
+  // Tenta os nomes possíveis do arquivo no repositório
+  var NOMES = [
+    'apreseta.mp4',
+    'apresentacao.mp4',
+    'apresenta%C3%A7%C3%A3o.mp4',
+    'apresentação.mp4'
+  ];
+  var indiceNome = 0;
+
+  function estaVisivel(el){
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var st = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
   }
-  trocarFotoPorVideo();
-  document.addEventListener('click', function(){ setTimeout(trocarFotoPorVideo, 150); });
+
+  function acharVideo(){
+    return document.querySelector(
+      '#t-inicio video, #dl-inicio video, .dl-page video, #cv video, video'
+    );
+  }
+
+  function acharImagem(){
+    return document.querySelector(
+      '#t-inicio #cv img, #dl-inicio #cv img, #cv img, #t-inicio img, #dl-inicio img, .dl-page img, main img'
+    );
+  }
+
+  function aplicarModoAutoplay(v){
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.autoplay = true;
+    v.setAttribute('autoplay', '');
+    v.loop = true;
+    v.setAttribute('loop', '');
+    v.controls = true;
+    v.setAttribute('controls', '');
+    v.preload = 'auto';
+  }
+
+  function tocarSeVisivel(v){
+    if (!v) return;
+    if (estaVisivel(v)) {
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+  }
+
+  function prepararVideo(){
+    var v = acharVideo();
+
+    if (!v) {
+      var img = acharImagem();
+      if (img) {
+        v = document.createElement('video');
+        aplicarModoAutoplay(v);
+        v.src = NOMES[indiceNome];
+        v.style.cssText = 'width:100%;height:100%;object-fit:cover;border:0;border-radius:10px;display:block;';
+        img.parentNode.replaceChild(v, img);
+      }
+    }
+
+    if (!v) return;
+
+    // Se ainda não tem src, coloca
+    if (!v.getAttribute('src')) {
+      v.src = NOMES[indiceNome];
+    }
+
+    aplicarModoAutoplay(v);
+    tocarSeVisivel(v);
+  }
+
+  // Se o vídeo der erro (nome errado), tenta o próximo nome da lista
+  document.addEventListener('error', function(e){
+    if (e.target && e.target.tagName === 'VIDEO') {
+      indiceNome++;
+      if (indiceNome < NOMES.length) {
+        e.target.src = NOMES[indiceNome];
+        e.target.load();
+        tocarSeVisivel(e.target);
+      }
+    }
+  }, true);
+
+  // Quando os dados carregarem, toca se estiver visível
+  document.addEventListener('loadeddata', function(e){
+    if (e.target && e.target.tagName === 'VIDEO') {
+      tocarSeVisivel(e.target);
+    }
+  }, true);
+
+  // Ao clicar em qualquer aba/botão, garante que o vídeo toque quando a aba Início abrir
+  document.addEventListener('click', function(){
+    setTimeout(prepararVideo, 80);
+    setTimeout(prepararVideo, 300);
+    setTimeout(prepararVideo, 700);
+  }, true);
+
+  // Ao voltar para o app
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) prepararVideo();
+  });
+
+  // Observa troca de abas (classe .on / display)
+  var mo = new MutationObserver(function(){ prepararVideo(); });
+  if (document.body) {
+    mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class','style','hidden'] });
+  }
+
+  // Inicial
+  prepararVideo();
+  setTimeout(prepararVideo, 300);
+  setTimeout(prepararVideo, 1000);
 })();
 </script>
