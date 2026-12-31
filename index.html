@@ -3414,3 +3414,89 @@ ocarFotoPorVideo, 150); });
   setTimeout(mostrarVideo, 1000);
 })();
 </script>
+<script>
+(function(){
+  var SRC = new URL('video.mp4', location.href).href + '?v=' + Date.now();
+
+  function visivel(el){
+    if(!el) return false;
+    var r = el.getBoundingClientRect();
+    var s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+  }
+
+  function acharInicio(){
+    var els = document.querySelectorAll('section, .dl-page');
+    for(var i=0;i<els.length;i++){
+      var e = els[i];
+      if(!visivel(e)) continue;
+      var t = e.innerText || '';
+      if(t.indexOf('Baixar para iPhone') !== -1 || t.indexOf('Conheça o Eyer on Health') !== -1){
+        return e;
+      }
+    }
+    return null;
+  }
+
+  function aplicarVideo(sec){
+    if(!sec) return;
+    var v = sec.querySelector('video');
+
+    if(!v){
+      var img = sec.querySelector('#cv') || sec.querySelector('img');
+      v = document.createElement('video');
+      if(img && img.parentNode){
+        img.parentNode.replaceChild(v, img);
+      } else {
+        sec.appendChild(v);
+      }
+    }
+
+    v.removeAttribute('controls');
+    v.controls = false;
+    v.removeAttribute('poster');
+    v.innerHTML = '';
+    v.setAttribute('src', SRC);
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted','');
+    v.loop = true;
+    v.setAttribute('loop','');
+    v.autoplay = true;
+    v.setAttribute('autoplay','');
+    v.playsInline = true;
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    v.preload = 'auto';
+    v.style.cssText = 'width:100%;height:auto;max-height:70vh;object-fit:cover;border:0;border-radius:12px;display:block;background:transparent;outline:none;';
+
+    if(v.parentElement){
+      v.parentElement.style.background = 'transparent';
+      v.parentElement.style.border = 'none';
+    }
+
+    if(v.paused){
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+  }
+
+  function rodar(){
+    var sec = acharInicio();
+    if(sec) aplicarVideo(sec);
+  }
+
+  rodar();
+  setTimeout(rodar, 300);
+  setTimeout(rodar, 1000);
+
+  document.addEventListener('click', function(){
+    setTimeout(rodar, 100);
+    setTimeout(rodar, 400);
+  }, true);
+
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) rodar();
+  });
+})();
+</script>
